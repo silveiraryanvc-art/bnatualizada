@@ -1,0 +1,8 @@
+{
+  "name": "Remix FUT BN — Futebol de Rua ",
+  "description": "Jogo 3D de futebol de rua brasileiro com escalação animada na calçada, modos 1v1/2v2/3v3, overall real de cada amigo e personalização da rua por foto.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
