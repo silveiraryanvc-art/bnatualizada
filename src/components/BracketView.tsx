@@ -101,7 +101,7 @@ export const BracketView: React.FC<BracketViewProps> = ({
       height: node.height,
     };
 
-    // 1. Empty waiting slot (iconic crisp broadcast white leaf with bold crimson border)
+    // 1. Empty waiting slot (sleek dark translucent slot)
     if (node.status === 'empty') {
       return (
         <div
@@ -109,7 +109,7 @@ export const BracketView: React.FC<BracketViewProps> = ({
           data-testid={`bracket-slot-empty-${node.key}`}
           style={boxStyle}
           aria-label="Vaga a definir"
-          className={`absolute flex items-center justify-center ${leafRadius} border-2 border-[#C92A2A] bg-[#F8FAFC] shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_6px_16px_rgba(0,0,0,0.5)]`}
+          className={`absolute flex items-center justify-center ${leafRadius} border border-dashed border-white/[0.16] bg-[#12161E]`}
         />
       );
     }
@@ -121,7 +121,7 @@ export const BracketView: React.FC<BracketViewProps> = ({
           key={node.key}
           data-testid={`bracket-slot-bye-${node.key}`}
           style={boxStyle}
-          className={`absolute flex items-center justify-center ${leafRadius} border border-dashed border-white/15 bg-white/[0.025] font-mono-num text-[9.5px] tracking-widest text-[#56606E] uppercase`}
+          className={`absolute flex items-center justify-center ${leafRadius} border border-dashed border-white/[0.08] bg-white/[0.015] font-mono-num text-[9.5px] tracking-widest text-[#4B5563] uppercase`}
         >
           BYE
         </div>
@@ -134,37 +134,30 @@ export const BracketView: React.FC<BracketViewProps> = ({
     const cardSurfaceStyle: React.CSSProperties = isEliminated
       ? {
           ...boxStyle,
-          background: 'linear-gradient(150deg, #525964 0%, #3A4049 100%)',
+          background: '#171B22',
         }
       : {
           ...boxStyle,
-          background: `linear-gradient(150deg, ${team.color}66 0%, #171D28 60%, #0B0F16 100%)`,
+          background: `linear-gradient(155deg, ${team.color}36 0%, #141820 55%, #0D1014 100%)`,
         };
 
     const borderClasses = isSwapSelected
-      ? 'border-2 border-[#F59E0B] ring-2 ring-[#F59E0B]/60'
+      ? 'border-2 border-white ring-2 ring-white/25'
       : swapMode && node.isSwapEligible
-        ? 'border-2 border-[#F59E0B]/55 hover:border-[#F59E0B]'
+        ? 'border border-white/40 hover:border-white'
         : isFinalWinner
-          ? 'border-2 border-[#F5B31A] shadow-[0_0_24px_rgba(245,179,26,0.34)]'
+          ? 'border border-[#D4AF37]/80'
           : isEliminated
-            ? 'border border-white/15 grayscale opacity-55'
+            ? 'border border-white/[0.08] grayscale opacity-50'
             : isHoveredMatch
-              ? 'border-2 border-[#1CE86B] shadow-[0_0_20px_rgba(28,232,107,0.28)]'
+              ? 'border border-[#22C55E]/80'
               : node.status === 'winner'
-                ? 'border-2 border-white/55 shadow-[0_6px_18px_rgba(0,0,0,0.6)]'
-                : 'border border-white/25 shadow-[0_6px_16px_rgba(0,0,0,0.52)]';
+                ? 'border border-white/[0.28]'
+                : 'border border-white/[0.12]';
 
     const innerContent = (
       <div className="flex h-full w-full flex-col items-center justify-center gap-0.5 px-1.5 text-center">
         <div className="relative flex items-center justify-center">
-          {!isEliminated && (
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute h-8 w-8 rounded-full blur-md"
-              style={{ backgroundColor: `${team.color}66` }}
-            />
-          )}
           <ClubShieldBadge
             shortName={team.shortName}
             clubName={team.name}
@@ -173,9 +166,9 @@ export const BracketView: React.FC<BracketViewProps> = ({
           />
         </div>
         <span
-          className={`max-w-full truncate font-display font-bold leading-tight tracking-wide ${
+          className={`max-w-full truncate font-display font-semibold leading-tight tracking-wide ${
             compact ? 'text-[9.5px]' : 'text-[10.5px]'
-          } ${isEliminated ? 'text-[#C5CCD6]' : 'text-[#F6F8FB]'}`}
+          } ${isEliminated ? 'text-[#9AA4B2]' : 'text-[#F2F4F7]'}`}
         >
           {team.name}
         </span>
@@ -211,7 +204,7 @@ export const BracketView: React.FC<BracketViewProps> = ({
           onMouseEnter={() => setHoveredFixtureId(node.fixtureId)}
           onMouseLeave={() => setHoveredFixtureId((prev) => (prev === node.fixtureId ? null : prev))}
           style={cardSurfaceStyle}
-          className={`absolute flex cursor-pointer items-center justify-center overflow-hidden ${leafRadius} transition-transform duration-150 hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-[#1CE86B] ${borderClasses}`}
+          className={`absolute flex cursor-pointer items-center justify-center overflow-hidden ${leafRadius} transition-transform duration-150 hover:scale-[1.03] ${borderClasses}`}
         >
           {innerContent}
         </button>
@@ -239,7 +232,7 @@ export const BracketView: React.FC<BracketViewProps> = ({
       {champion && (
         <div
           data-testid="tournament-champion-banner"
-          className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#F5B31A]/50 bg-gradient-to-r from-[#221A0B] via-[#12161E] to-[#221A0B] p-4 shadow-[0_12px_36px_rgba(245,179,26,0.14)] sm:p-5"
+          className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#D4AF37]/30 bg-gradient-to-r from-[#17150E] via-[#101318] to-[#17150E] p-4 sm:p-5"
         >
           <div className="flex items-center gap-3.5 min-w-0">
             <ClubShieldBadge
@@ -249,11 +242,11 @@ export const BracketView: React.FC<BracketViewProps> = ({
               size="lg"
             />
             <div className="min-w-0">
-              <div className="flex items-center gap-1.5 font-mono-num text-[11px] font-bold tracking-[0.14em] text-[#F5B31A] uppercase">
-                <TrophyBracketIcon className="h-4 w-4" />
+              <div className="flex items-center gap-1.5 font-mono-num text-[11px] font-semibold tracking-[0.12em] text-[#D4AF37] uppercase">
+                <TrophyBracketIcon className="h-3.5 w-3.5" />
                 Campeão
               </div>
-              <div className="mt-0.5 truncate font-display text-2xl font-black text-white uppercase sm:text-3xl">
+              <div className="mt-0.5 truncate font-display text-2xl font-extrabold text-white uppercase sm:text-3xl">
                 {champion.name}
               </div>
             </div>
@@ -261,15 +254,11 @@ export const BracketView: React.FC<BracketViewProps> = ({
         </div>
       )}
 
-      {/* Top Controls Bar: Pre-match Rearrange + Distinct Color Hierarchy */}
+      {/* Top Controls Bar */}
       {(canRearrange || hasAnyReadyUnplayed) && (
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs text-[#8F99A8]">
-            {swapMode
-              ? 'Toque em 2 clubes da 1ª fase para trocar de lugar'
-              : hasAnyReadyUnplayed
-                ? 'Toque em um confronto ou em VS para lançar o placar'
-                : ''}
+          <span className="text-xs text-[#7F8A9A]">
+            {swapMode ? 'Toque em 2 clubes para trocar' : ''}
           </span>
 
           {canRearrange && (
@@ -281,14 +270,14 @@ export const BracketView: React.FC<BracketViewProps> = ({
                   setSwapMode((prev) => !prev);
                   setSelectedSwapTeamId(null);
                 }}
-                className={`inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-xl border px-3.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+                className={`inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-xl border px-3.5 text-xs font-medium transition-colors whitespace-nowrap ${
                   swapMode
-                    ? 'border-[#F59E0B] bg-[#F59E0B] text-[#171107]'
-                    : 'border-[#F59E0B]/35 bg-[#221A0B] text-[#FCD34D] hover:bg-[#2F230E]'
+                    ? 'border-white bg-[#F2F4F7] text-[#0A0C0F]'
+                    : 'border-white/[0.09] bg-white/[0.04] text-[#DCE2EA] hover:bg-white/[0.08] hover:text-white'
                 }`}
               >
                 <SwitchPlayerIcon className="h-3.5 w-3.5" />
-                <span>{swapMode ? 'Concluir Troca' : 'Trocar Confrontos'}</span>
+                <span>{swapMode ? 'Concluir' : 'Trocar'}</span>
               </button>
 
               <button
@@ -299,9 +288,9 @@ export const BracketView: React.FC<BracketViewProps> = ({
                   setSelectedSwapTeamId(null);
                   onShuffleBracket();
                 }}
-                className="btn-carbon inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold whitespace-nowrap"
+                className="btn-carbon inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-xl px-3.5 text-xs font-medium whitespace-nowrap"
               >
-                <ShuffleCleanIcon className="h-3.5 w-3.5 text-[#1CE86B]" />
+                <ShuffleCleanIcon className="h-3.5 w-3.5 text-[#9AA4B2]" />
                 Sortear Chaves
               </button>
             </div>
@@ -309,28 +298,28 @@ export const BracketView: React.FC<BracketViewProps> = ({
         </div>
       )}
 
-      {/* Mobile Quick Stage Jump + Full-Tree Fit Toggle (< md, only when wider than mobile screen) */}
+      {/* Mobile Quick Stage Jump + Full-Tree Fit Toggle */}
       {layout.width > 360 && (
         <div className="flex items-center justify-between gap-1.5 md:hidden">
-          <div className="inline-flex items-center gap-1 rounded-xl border border-white/[0.08] bg-[#13171F] p-1">
+          <div className="inline-flex items-center gap-0.5 rounded-xl border border-white/[0.07] bg-white/[0.03] p-1">
             <button
               type="button"
               onClick={() => scrollBracketTo('left')}
-              className="min-h-[34px] cursor-pointer rounded-lg px-2.5 text-[11px] font-semibold text-[#C6CFD9] hover:bg-white/[0.06] hover:text-white"
+              className="min-h-[34px] cursor-pointer rounded-lg px-2.5 text-[11px] font-medium text-[#9AA4B2] hover:bg-white/[0.06] hover:text-white"
             >
               Lado A
             </button>
             <button
               type="button"
               onClick={() => scrollBracketTo('center')}
-              className="min-h-[34px] cursor-pointer rounded-lg px-2.5 text-[11px] font-bold text-[#F5B31A] hover:bg-[#F5B31A]/15"
+              className="min-h-[34px] cursor-pointer rounded-lg px-2.5 text-[11px] font-semibold text-[#D4AF37] hover:bg-white/[0.06]"
             >
               Final
             </button>
             <button
               type="button"
               onClick={() => scrollBracketTo('right')}
-              className="min-h-[34px] cursor-pointer rounded-lg px-2.5 text-[11px] font-semibold text-[#C6CFD9] hover:bg-white/[0.06] hover:text-white"
+              className="min-h-[34px] cursor-pointer rounded-lg px-2.5 text-[11px] font-medium text-[#9AA4B2] hover:bg-white/[0.06] hover:text-white"
             >
               Lado B
             </button>
@@ -340,10 +329,10 @@ export const BracketView: React.FC<BracketViewProps> = ({
             type="button"
             data-testid="mobile-bracket-fit-btn"
             onClick={() => setMobileZoomFit((prev) => !prev)}
-            className={`min-h-[36px] cursor-pointer rounded-xl border px-3 text-[11px] font-semibold transition-colors whitespace-nowrap ${
+            className={`min-h-[36px] cursor-pointer rounded-xl border px-3 text-[11px] font-medium transition-colors whitespace-nowrap ${
               mobileZoomFit
-                ? 'border-[#1CE86B]/60 bg-[#0A2518] text-[#1CE86B]'
-                : 'border-white/[0.08] bg-[#13171F] text-[#C6CFD9]'
+                ? 'border-white/[0.25] bg-white/[0.1] text-white'
+                : 'border-white/[0.07] bg-white/[0.03] text-[#9AA4B2]'
             }`}
           >
             {mobileZoomFit ? 'Zoom 100%' : 'Ver Tudo'}
@@ -351,14 +340,10 @@ export const BracketView: React.FC<BracketViewProps> = ({
         </div>
       )}
 
-      {/* Symmetrical Broadcast Bracket Arena */}
+      {/* Quiet Obsidian Bracket Canvas */}
       <div
         ref={scrollContainerRef}
-        className="street-scroll overflow-x-auto rounded-2xl border border-white/[0.1] bg-[#07090C] shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_20px_50px_rgba(0,0,0,0.55)]"
-        style={{
-          backgroundImage:
-            'radial-gradient(ellipse at 50% 44%, rgba(255,255,255,0.048) 0%, rgba(28,232,107,0.02) 38%, rgba(7,9,12,0.98) 74%)',
-        }}
+        className="street-scroll overflow-x-auto rounded-2xl border border-white/[0.07] bg-[#0B0E12]"
       >
         <div
           className={`px-2 py-3 sm:px-4 sm:py-5 ${mobileZoomFit ? 'flex justify-center' : 'min-w-fit'}`}
@@ -389,15 +374,15 @@ export const BracketView: React.FC<BracketViewProps> = ({
                 <div
                   key={`${col.side}-${col.round}-${idx}`}
                   style={{ left: col.x, top: 12 }}
-                  className={`pointer-events-none absolute -translate-x-1/2 font-mono-num text-[10px] font-bold tracking-[0.16em] uppercase whitespace-nowrap ${
-                    col.side === 'center' ? 'text-[#F5B31A]' : 'text-[#7F8C9D]'
+                  className={`pointer-events-none absolute -translate-x-1/2 font-mono-num text-[10px] font-semibold tracking-[0.14em] uppercase whitespace-nowrap ${
+                    col.side === 'center' ? 'text-[#D4AF37]' : 'text-[#647082]'
                   }`}
                 >
                   {col.label}
                 </div>
               ))}
 
-              {/* Crisp White Orthogonal SVG Tree Connectors */}
+              {/* Subtle Orthogonal SVG Tree Connectors */}
               <svg
                 width={layout.width}
                 height={layout.height}
@@ -409,9 +394,9 @@ export const BracketView: React.FC<BracketViewProps> = ({
                     key={conn.id}
                     d={conn.d}
                     fill="none"
-                    stroke={conn.active ? '#FFFFFF' : '#E2E8F0'}
-                    strokeOpacity={conn.active ? 0.98 : 0.78}
-                    strokeWidth={conn.active ? 2.4 : 2}
+                    stroke={conn.active ? '#E2E8F0' : '#475569'}
+                    strokeOpacity={conn.active ? 0.72 : 0.48}
+                    strokeWidth={conn.active ? 1.8 : 1.4}
                     strokeLinecap="square"
                     strokeLinejoin="miter"
                   />
@@ -446,14 +431,14 @@ export const BracketView: React.FC<BracketViewProps> = ({
                       setHoveredFixtureId((prev) => (prev === marker.fixtureId ? null : prev))
                     }
                     style={{ left: marker.x, top: marker.y }}
-                    className={`absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-md border px-1.5 py-0.5 font-mono-num text-[10.5px] font-bold tabular-nums shadow-[0_2px_10px_rgba(0,0,0,0.8)] transition-all duration-150 ${
+                    className={`absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-md border px-1.5 py-0.5 font-mono-num text-[10.5px] font-semibold tabular-nums transition-colors duration-150 ${
                       marker.played
                         ? isHovered
-                          ? 'border-[#1CE86B] bg-[#0B1611] text-[#1CE86B]'
-                          : 'border-white/35 bg-[#0B0E14] text-[#F4F6F9]'
+                          ? 'border-white/40 bg-[#1A2029] text-white'
+                          : 'border-white/[0.16] bg-[#101318] text-[#F2F4F7]'
                         : isHovered
-                          ? 'border-[#1CE86B] bg-[#1CE86B] text-[#06130B]'
-                          : 'border-[#1CE86B]/55 bg-[#0A1C13] text-[#1CE86B]'
+                          ? 'border-white bg-[#F2F4F7] text-[#0A0C0F]'
+                          : 'border-white/[0.16] bg-[#141820] text-[#CBD5E1]'
                     }`}
                   >
                     {marker.played
@@ -463,7 +448,7 @@ export const BracketView: React.FC<BracketViewProps> = ({
                 );
               })}
 
-              {/* Iconic Golden FINAL Plate */}
+              {/* Brushed Champagne FINAL Plate */}
               {layout.finalBadge && (() => {
                 const fb = layout.finalBadge;
                 const hasPenalties =
@@ -478,7 +463,7 @@ export const BracketView: React.FC<BracketViewProps> = ({
                   height: fb.height,
                 };
                 const badgeClasses =
-                  'absolute -translate-x-1/2 -translate-y-1/2 inline-flex items-center justify-center rounded-lg border border-[#FDE68A]/65 bg-gradient-to-b from-[#FCC738] via-[#E59C12] to-[#B76E07] px-3 font-display text-xs font-black tracking-[0.09em] text-[#171107] uppercase shadow-[0_6px_22px_rgba(229,156,18,0.34)] whitespace-nowrap';
+                  'absolute -translate-x-1/2 -translate-y-1/2 inline-flex items-center justify-center rounded-lg border border-[#D4AF37]/50 bg-[#1A160B] px-3 font-display text-[11px] font-bold tracking-[0.1em] text-[#E7C96A] uppercase whitespace-nowrap';
 
                 if (fb.isReady) {
                   return (
@@ -492,7 +477,7 @@ export const BracketView: React.FC<BracketViewProps> = ({
                         setHoveredFixtureId((prev) => (prev === fb.fixtureId ? null : prev))
                       }
                       style={badgeStyle}
-                      className={`${badgeClasses} cursor-pointer transition-transform duration-150 hover:scale-[1.04] hover:brightness-110`}
+                      className={`${badgeClasses} cursor-pointer transition-colors duration-150 hover:bg-[#D4AF37] hover:text-[#0A0C0F]`}
                     >
                       {label}
                     </button>

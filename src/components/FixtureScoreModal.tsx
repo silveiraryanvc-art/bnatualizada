@@ -8,12 +8,12 @@ import type {
   TournamentTeam,
 } from '../game/types';
 import {
-  AssistPassIcon,
   CheckMarkIcon,
   CloseCrossIcon,
   ClubShieldBadge,
   CountryFlagIcon,
-  SoccerBallMiniIcon,
+  SoccerBallColorIcon,
+  SoccerCleatColorIcon,
 } from './GameIcons';
 import { MatchTimerBar } from './MatchTimerBar';
 
@@ -276,7 +276,7 @@ export const FixtureScoreModal: React.FC<FixtureScoreModalProps> = ({
     const isSynced = teamScore > 0 && assignedGoals === teamScore;
 
     return (
-      <div className="flex flex-col gap-2.5 rounded-2xl border border-white/[0.08] bg-[#10151B] p-3.5 sm:p-4">
+      <div className="flex flex-col gap-2.5 rounded-2xl border border-white/[0.07] bg-[#0D1014] p-3.5 sm:p-4">
         {/* Club Header */}
         <div className="flex items-center justify-between gap-2 border-b border-white/[0.06] pb-2.5">
           <div className="flex items-center gap-2 min-w-0">
@@ -287,7 +287,7 @@ export const FixtureScoreModal: React.FC<FixtureScoreModalProps> = ({
               size="xs"
             />
             <span
-              className="truncate font-display text-sm font-bold tracking-tight uppercase sm:text-base"
+              className="truncate font-display text-sm font-bold tracking-tight uppercase"
               style={{ color: teamColor }}
             >
               {team.name}
@@ -295,24 +295,24 @@ export const FixtureScoreModal: React.FC<FixtureScoreModalProps> = ({
           </div>
 
           <span
-            className={`shrink-0 rounded-lg px-2 py-0.5 font-mono-num text-[10px] font-bold uppercase ${
+            className={`shrink-0 font-mono-num text-[11px] font-semibold ${
               isSynced
-                ? 'bg-[#0A2518] text-[#1CE86B]'
+                ? 'text-[#4ADE80]'
                 : teamScore > 0
-                  ? 'bg-[#221A0B] text-[#FCD34D]'
-                  : 'bg-white/[0.05] text-[#7D8C84]'
+                  ? 'text-[#CBD5E1]'
+                  : 'text-[#647082]'
             }`}
           >
             {teamScore === 0
               ? '0 gols'
               : isSynced
                 ? `✓ ${assignedGoals} ${assignedGoals === 1 ? 'gol' : 'gols'}`
-                : `${assignedGoals}/${teamScore} gols`}
+                : `${assignedGoals}/${teamScore}`}
           </span>
         </div>
 
-        {/* Clean Player Cards with Capsule Dropdown Triggers (Gols & Ass) */}
-        <div className="flex flex-col gap-2.5">
+        {/* Clean Player Rows with Dropdown Triggers */}
+        <div className="flex flex-col gap-2">
           {team.playerIds.map((pid) => {
             const player = rosterMap.get(pid);
             if (!player) return null;
@@ -323,23 +323,23 @@ export const FixtureScoreModal: React.FC<FixtureScoreModalProps> = ({
             return (
               <div
                 key={pid}
-                className="flex flex-col gap-2.5 rounded-2xl border border-white/[0.08] bg-[#121722] px-3.5 py-3"
+                className="flex flex-col gap-2 rounded-xl border border-white/[0.06] bg-[#13171E] px-3 py-2.5"
               >
                 {/* Player Name & Position */}
                 <div className="flex items-center justify-between gap-2 min-w-0">
-                  <div className="flex min-w-0 items-center gap-2.5">
+                  <div className="flex min-w-0 items-center gap-2">
                     <CountryFlagIcon code={player.nationality} size="sm" />
-                    <span className="truncate font-display text-sm font-bold leading-tight text-[#F4F6F9] sm:text-[15px]">
+                    <span className="truncate font-display text-sm font-semibold leading-tight text-[#F2F4F7]">
                       {player.name}
                     </span>
                   </div>
-                  <span className="shrink-0 font-mono-num text-[10px] font-bold tracking-[0.08em] text-[#7A8494] uppercase">
+                  <span className="shrink-0 font-mono-num text-[10px] font-semibold tracking-[0.08em] text-[#647082] uppercase">
                     {posShort}
                   </span>
                 </div>
 
-                {/* Sleek Dropdown-Style Pill Triggers (1 for Gols, 1 for Assistências) */}
-                <div className={`grid gap-2.5 ${hasAssists ? 'grid-cols-2' : 'grid-cols-1'}`}>
+                {/* Dropdown-Style Pill Triggers */}
+                <div className={`grid gap-2 ${hasAssists ? 'grid-cols-2' : 'grid-cols-1'}`}>
                   <button
                     type="button"
                     data-testid={`player-goals-btn-${pid}`}
@@ -351,28 +351,29 @@ export const FixtureScoreModal: React.FC<FixtureScoreModalProps> = ({
                         playerId: pid,
                       })
                     }
-                    className={`flex min-h-[46px] w-full cursor-pointer items-center justify-between gap-2 rounded-full border px-4 text-left transition-all active:scale-[0.98] ${
+                    className={`flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-1.5 rounded-xl border px-2.5 text-left transition-colors active:scale-[0.98] sm:gap-2 sm:px-3.5 ${
                       gCount > 0
-                        ? 'border-[#1CE86B]/55 bg-[#0A2215] text-[#1CE86B]'
-                        : 'border-[#2B354B] bg-[#090D17] text-[#D8E0EB] hover:border-white/35 hover:bg-[#0E1422]'
+                        ? 'border-[#22C55E]/40 bg-[#22C55E]/10 text-[#F2F4F7]'
+                        : 'border-white/[0.08] bg-[#0D1014] text-[#9AA4B2] hover:border-white/20 hover:text-white'
                     }`}
                   >
-                    <span className="flex items-center gap-1.5 truncate text-[13px] font-semibold sm:text-sm">
-                      <span className={gCount > 0 ? 'text-[#86EFAC]' : 'text-[#9BA6B8]'}>
-                        Gols:
+                    <span className="flex items-center gap-1.5 truncate text-[12px] font-semibold sm:text-[13px]">
+                      <SoccerBallColorIcon className="h-[18px] w-[18px]" />
+                      <span className={gCount > 0 ? 'text-[#86EFAC]' : 'text-[#8B95A5]'}>
+                        Gols
                       </span>
                       <span
                         data-testid={`scorer-goals-${pid}`}
-                        className={`font-mono-num text-[15px] font-extrabold ${
-                          gCount > 0 ? 'text-[#1CE86B]' : 'text-white'
+                        className={`font-mono-num text-[14px] font-bold ${
+                          gCount > 0 ? 'text-[#4ADE80]' : 'text-[#F2F4F7]'
                         }`}
                       >
                         {gCount}
                       </span>
                     </span>
                     <SelectChevronsIcon
-                      className={`h-4 w-4 shrink-0 ${
-                        gCount > 0 ? 'text-[#1CE86B]' : 'text-[#CBD5E1]'
+                      className={`h-3.5 w-3.5 shrink-0 ${
+                        gCount > 0 ? 'text-[#4ADE80]' : 'text-[#647082]'
                       }`}
                     />
                   </button>
@@ -389,28 +390,29 @@ export const FixtureScoreModal: React.FC<FixtureScoreModalProps> = ({
                           playerId: pid,
                         })
                       }
-                      className={`flex min-h-[46px] w-full cursor-pointer items-center justify-between gap-2 rounded-full border px-4 text-left transition-all active:scale-[0.98] ${
+                      className={`flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-1.5 rounded-xl border px-2.5 text-left transition-colors active:scale-[0.98] sm:gap-2 sm:px-3.5 ${
                         aCount > 0
-                          ? 'border-[#38BDF8]/55 bg-[#0A1E2D] text-[#7DD3FC]'
-                          : 'border-[#2B354B] bg-[#090D17] text-[#D8E0EB] hover:border-white/35 hover:bg-[#0E1422]'
+                          ? 'border-[#38BDF8]/40 bg-[#38BDF8]/10 text-[#F2F4F7]'
+                          : 'border-white/[0.08] bg-[#0D1014] text-[#9AA4B2] hover:border-white/20 hover:text-white'
                       }`}
                     >
-                      <span className="flex items-center gap-1.5 truncate text-[13px] font-semibold sm:text-sm">
-                        <span className={aCount > 0 ? 'text-[#7DD3FC]' : 'text-[#9BA6B8]'}>
-                          Ass:
+                      <span className="flex items-center gap-1.5 truncate text-[12px] font-semibold sm:text-[13px]">
+                        <SoccerCleatColorIcon className="h-[18px] w-[18px]" />
+                        <span className={aCount > 0 ? 'text-[#7DD3FC]' : 'text-[#8B95A5]'}>
+                          Ass
                         </span>
                         <span
                           data-testid={`scorer-assists-${pid}`}
-                          className={`font-mono-num text-[15px] font-extrabold ${
-                            aCount > 0 ? 'text-[#7DD3FC]' : 'text-white'
+                          className={`font-mono-num text-[14px] font-bold ${
+                            aCount > 0 ? 'text-[#38BDF8]' : 'text-[#F2F4F7]'
                           }`}
                         >
                           {aCount}
                         </span>
                       </span>
                       <SelectChevronsIcon
-                        className={`h-4 w-4 shrink-0 ${
-                          aCount > 0 ? 'text-[#7DD3FC]' : 'text-[#CBD5E1]'
+                        className={`h-3.5 w-3.5 shrink-0 ${
+                          aCount > 0 ? 'text-[#7DD3FC]' : 'text-[#647082]'
                         }`}
                       />
                     </button>
@@ -453,30 +455,26 @@ export const FixtureScoreModal: React.FC<FixtureScoreModalProps> = ({
       aria-modal="true"
       aria-label="Placar da Partida"
     >
-      <div className="stadium-shell animate-sheet-up relative flex max-h-[94dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-3xl border border-[#1CE86B]/22 sm:max-h-[92dvh] sm:rounded-3xl">
+      <div className="animate-sheet-up relative flex max-h-[94dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-3xl border border-white/[0.08] bg-[#101318] shadow-[0_24px_70px_rgba(0,0,0,0.72)] sm:max-h-[92dvh] sm:rounded-3xl">
         {/* Scrollable Body */}
         <div className="street-scroll flex-1 overflow-y-auto p-3.5 sm:p-5">
-          {/* Broadcast Stadium Pitch Hero Card (Inspired by Arena Pitch Layout) */}
-          <div className="relative overflow-hidden rounded-2xl border border-[#1CE86B]/22 bg-[#0B1210] px-4 py-4 shadow-[inset_0_1px_0_rgba(28,232,107,0.12)] sm:px-6 sm:py-5">
-            {/* Perfect Geometric Stadium Pitch Markings */}
+          {/* Calm Stadium Pitch Hero Card */}
+          <div className="relative overflow-hidden rounded-2xl border border-white/[0.07] bg-[#0C120F] px-4 py-4 sm:px-6 sm:py-5">
+            {/* Subtle Pitch Markings */}
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-              {/* Vertical Halfway Line */}
-              <div className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-[#1CE86B]/[0.15]" />
-              {/* Perfect Center Circle */}
-              <div className="absolute left-1/2 top-[48%] h-36 w-36 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#1CE86B]/[0.16] sm:h-44 sm:w-44" />
-              {/* Left Penalty Box */}
-              <div className="absolute left-0 top-[48%] h-32 w-7 -translate-y-1/2 border-y border-r border-[#1CE86B]/[0.12] sm:h-36 sm:w-9" />
-              {/* Right Penalty Box */}
-              <div className="absolute right-0 top-[48%] h-32 w-7 -translate-y-1/2 border-y border-l border-[#1CE86B]/[0.12] sm:h-36 sm:w-9" />
+              <div className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-white/[0.06]" />
+              <div className="absolute left-1/2 top-[48%] h-36 w-36 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/[0.06] sm:h-44 sm:w-44" />
+              <div className="absolute left-0 top-[48%] h-32 w-7 -translate-y-1/2 border-y border-r border-white/[0.05] sm:h-36 sm:w-9" />
+              <div className="absolute right-0 top-[48%] h-32 w-7 -translate-y-1/2 border-y border-l border-white/[0.05] sm:h-36 sm:w-9" />
             </div>
 
-            {/* Top Bar inside Pitch Card */}
+            {/* Top Bar */}
             <div className="relative z-10 flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <div className="truncate font-mono-num text-[10.5px] font-bold tracking-[0.14em] text-[#1CE86B] uppercase sm:text-[11px]">
+                <div className="truncate font-mono-num text-[10.5px] font-semibold tracking-[0.12em] text-[#8B95A5] uppercase sm:text-[11px]">
                   {modalEyebrow}
                 </div>
-                <div className="mt-1 text-xs font-medium text-[#9AA4B2] sm:text-sm">
+                <div className="mt-0.5 text-xs font-medium text-[#647082]">
                   {roundSubtitle}
                 </div>
               </div>
@@ -485,13 +483,13 @@ export const FixtureScoreModal: React.FC<FixtureScoreModalProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label="Fechar"
-                className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-white/12 bg-[#0E1614]/90 text-[#C6CFD9] transition-colors hover:border-white/25 hover:text-white"
+                className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-[#9AA4B2] transition-colors hover:bg-white/[0.08] hover:text-white"
               >
                 <CloseCrossIcon className="h-4 w-4" />
               </button>
             </div>
 
-            {/* Center Matchup: Big Official Crests + Glowing VS Circle + Tap-to-Pick Scores */}
+            {/* Center Matchup */}
             <div className="relative z-10 mt-4 grid grid-cols-[1fr_auto_1fr] items-center gap-1.5 sm:mt-5 sm:gap-5">
               {/* Home Club */}
               <div className="flex flex-col items-center gap-2 text-center min-w-0">
@@ -502,20 +500,19 @@ export const FixtureScoreModal: React.FC<FixtureScoreModalProps> = ({
                   size="lg"
                 />
                 <span
-                  className="max-w-full truncate font-display text-[15px] font-extrabold tracking-tight uppercase sm:text-xl"
+                  className="max-w-full truncate font-display text-[15px] font-bold tracking-tight uppercase sm:text-lg"
                   style={{ color: homeColor }}
                 >
                   {homeTeam.name}
                 </span>
 
-                {/* Big Interactive Score Control */}
                 <div className="mt-1 flex items-center gap-1 sm:gap-2">
                   <button
                     type="button"
                     data-testid="home-score-dec"
                     aria-label={`Diminuir placar de ${homeTeam.name}`}
                     onClick={() => setScoreValue('home', homeScore - 1)}
-                    className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-white/12 bg-[#121A18] font-mono-num text-lg text-[#C6CFD9] transition-colors hover:border-white/25 hover:text-white sm:h-11 sm:w-11"
+                    className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-white/[0.08] bg-[#151921] font-mono-num text-lg text-[#CBD5E1] transition-colors hover:border-white/20 hover:text-white sm:h-11 sm:w-11"
                   >
                     −
                   </button>
@@ -524,11 +521,11 @@ export const FixtureScoreModal: React.FC<FixtureScoreModalProps> = ({
                     data-testid="home-score-picker-btn"
                     aria-label={`Escolher placar de ${homeTeam.name}`}
                     onClick={() => setActivePopup({ type: 'score', side: 'home' })}
-                    className="flex h-11 min-w-[48px] cursor-pointer flex-col items-center justify-center rounded-xl border border-[#1CE86B]/35 bg-[#091812] px-2 transition-all hover:border-[#1CE86B]/80 hover:bg-[#0D231A] active:scale-[0.97] sm:h-14 sm:min-w-[64px] sm:px-2.5"
+                    className="flex h-11 min-w-[48px] cursor-pointer flex-col items-center justify-center rounded-xl border border-white/[0.14] bg-[#0A0C0F] px-2 transition-colors hover:border-white/30 active:scale-[0.97] sm:h-13 sm:min-w-[60px] sm:px-2.5"
                   >
                     <span
                       data-testid="home-score-value"
-                      className="font-mono-num text-2xl font-extrabold leading-none text-white sm:text-3xl"
+                      className="font-mono-num text-2xl font-bold leading-none text-[#F2F4F7] sm:text-3xl"
                     >
                       {homeScore}
                     </span>
@@ -538,16 +535,16 @@ export const FixtureScoreModal: React.FC<FixtureScoreModalProps> = ({
                     data-testid="home-score-inc"
                     aria-label={`Aumentar placar de ${homeTeam.name}`}
                     onClick={() => setScoreValue('home', homeScore + 1)}
-                    className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-[#1CE86B]/40 bg-[#0A2518] font-mono-num text-lg font-bold text-[#1CE86B] transition-colors hover:bg-[#1CE86B] hover:text-[#06130B] sm:h-11 sm:w-11"
+                    className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-white/[0.08] bg-[#151921] font-mono-num text-lg font-semibold text-[#F2F4F7] transition-colors hover:border-transparent hover:bg-[#F2F4F7] hover:text-[#0A0C0F] sm:h-11 sm:w-11"
                   >
                     +
                   </button>
                 </div>
               </div>
 
-              {/* Center Glowing VS Circle */}
+              {/* Center VS */}
               <div className="flex flex-col items-center justify-center">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#1CE86B]/35 bg-[#08150F] font-mono-num text-[11px] font-extrabold tracking-[0.08em] text-[#1CE86B] shadow-[0_0_24px_rgba(28,232,107,0.18)] sm:h-12 sm:w-12 sm:text-sm">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.1] bg-[#0A0C0F] font-mono-num text-[11px] font-semibold tracking-[0.06em] text-[#8B95A5] sm:h-11 sm:w-11 sm:text-xs">
                   VS
                 </div>
               </div>
@@ -561,20 +558,19 @@ export const FixtureScoreModal: React.FC<FixtureScoreModalProps> = ({
                   size="lg"
                 />
                 <span
-                  className="max-w-full truncate font-display text-[15px] font-extrabold tracking-tight uppercase sm:text-xl"
+                  className="max-w-full truncate font-display text-[15px] font-bold tracking-tight uppercase sm:text-lg"
                   style={{ color: awayColor }}
                 >
                   {awayTeam.name}
                 </span>
 
-                {/* Big Interactive Score Control */}
                 <div className="mt-1 flex items-center gap-1 sm:gap-2">
                   <button
                     type="button"
                     data-testid="away-score-dec"
                     aria-label={`Diminuir placar de ${awayTeam.name}`}
                     onClick={() => setScoreValue('away', awayScore - 1)}
-                    className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-white/12 bg-[#121A18] font-mono-num text-lg text-[#C6CFD9] transition-colors hover:border-white/25 hover:text-white sm:h-11 sm:w-11"
+                    className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-white/[0.08] bg-[#151921] font-mono-num text-lg text-[#CBD5E1] transition-colors hover:border-white/20 hover:text-white sm:h-11 sm:w-11"
                   >
                     −
                   </button>
@@ -583,11 +579,11 @@ export const FixtureScoreModal: React.FC<FixtureScoreModalProps> = ({
                     data-testid="away-score-picker-btn"
                     aria-label={`Escolher placar de ${awayTeam.name}`}
                     onClick={() => setActivePopup({ type: 'score', side: 'away' })}
-                    className="flex h-11 min-w-[48px] cursor-pointer flex-col items-center justify-center rounded-xl border border-[#1CE86B]/35 bg-[#091812] px-2 transition-all hover:border-[#1CE86B]/80 hover:bg-[#0D231A] active:scale-[0.97] sm:h-14 sm:min-w-[64px] sm:px-2.5"
+                    className="flex h-11 min-w-[48px] cursor-pointer flex-col items-center justify-center rounded-xl border border-white/[0.14] bg-[#0A0C0F] px-2 transition-colors hover:border-white/30 active:scale-[0.97] sm:h-13 sm:min-w-[60px] sm:px-2.5"
                   >
                     <span
                       data-testid="away-score-value"
-                      className="font-mono-num text-2xl font-extrabold leading-none text-white sm:text-3xl"
+                      className="font-mono-num text-2xl font-bold leading-none text-[#F2F4F7] sm:text-3xl"
                     >
                       {awayScore}
                     </span>
@@ -597,7 +593,7 @@ export const FixtureScoreModal: React.FC<FixtureScoreModalProps> = ({
                     data-testid="away-score-inc"
                     aria-label={`Aumentar placar de ${awayTeam.name}`}
                     onClick={() => setScoreValue('away', awayScore + 1)}
-                    className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-[#1CE86B]/40 bg-[#0A2518] font-mono-num text-lg font-bold text-[#1CE86B] transition-colors hover:bg-[#1CE86B] hover:text-[#06130B] sm:h-11 sm:w-11"
+                    className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-white/[0.08] bg-[#151921] font-mono-num text-lg font-semibold text-[#F2F4F7] transition-colors hover:border-transparent hover:bg-[#F2F4F7] hover:text-[#0A0C0F] sm:h-11 sm:w-11"
                   >
                     +
                   </button>
@@ -605,16 +601,16 @@ export const FixtureScoreModal: React.FC<FixtureScoreModalProps> = ({
               </div>
             </div>
 
-            {/* "Também na Rodada" — Matching Reference Card */}
+            {/* "Também na Rodada" */}
             {roundSiblings.length > 0 && (
               <div
                 data-testid="also-in-round-section"
-                className="relative z-10 mt-5 border-t border-[#1CE86B]/14 pt-3.5"
+                className="relative z-10 mt-5 border-t border-white/[0.06] pt-3.5"
               >
-                <div className="mb-2 font-mono-num text-[10px] font-bold tracking-[0.14em] text-[#7F9489] uppercase">
+                <div className="mb-2 font-mono-num text-[10px] font-semibold tracking-[0.12em] text-[#647082] uppercase">
                   Também na Rodada
                 </div>
-                <div className="flex flex-col gap-1.5">
+                <div className="flex flex-col gap-1">
                   {roundSiblings.map((sib) => {
                     const sibHomeColor = getReadableClubColor(
                       sib.homeTeam.color,
@@ -633,7 +629,7 @@ export const FixtureScoreModal: React.FC<FixtureScoreModalProps> = ({
                         onClick={() => onSelectFixture?.(sib.fixture.id)}
                         className={`flex w-full items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-left transition-colors ${
                           canSwitch
-                            ? 'cursor-pointer hover:bg-[#1CE86B]/[0.07]'
+                            ? 'cursor-pointer hover:bg-white/[0.04]'
                             : 'cursor-default'
                         }`}
                       >
@@ -650,7 +646,7 @@ export const FixtureScoreModal: React.FC<FixtureScoreModalProps> = ({
                           >
                             {sib.homeTeam.name}
                           </span>
-                          <span className="shrink-0 font-mono-num text-[11px] font-bold text-[#6E8077]">
+                          <span className="shrink-0 font-mono-num text-[11px] font-semibold text-[#647082]">
                             {sib.fixture.played
                               ? `${sib.fixture.homeGoals} × ${sib.fixture.awayGoals}`
                               : '×'}
@@ -669,7 +665,7 @@ export const FixtureScoreModal: React.FC<FixtureScoreModalProps> = ({
                           />
                         </div>
                         {sib.fixture.played && (
-                          <span className="shrink-0 rounded-md bg-[#0A2518] px-1.5 py-0.5 font-mono-num text-[10px] font-bold text-[#1CE86B]">
+                          <span className="shrink-0 font-mono-num text-[10px] font-semibold text-[#4ADE80]">
                             OK
                           </span>
                         )}
@@ -681,16 +677,16 @@ export const FixtureScoreModal: React.FC<FixtureScoreModalProps> = ({
             )}
           </div>
 
-          {/* Embedded Match Referee Timer + +1m Stoppage Time + Offline Whistle */}
+          {/* Embedded Match Referee Timer */}
           <MatchTimerBar />
 
-          {/* Penalty Shootout Winner Selector for Knockout / Final Draws */}
+          {/* Penalty Shootout Winner Selector */}
           {needsPenaltyPick && (
             <div
               data-testid="penalty-winner-picker"
-              className="mt-3.5 rounded-2xl border border-[#FACC15]/35 bg-[#1B1910] p-3.5"
+              className="mt-3.5 rounded-2xl border border-[#D4AF37]/30 bg-[#15130D] p-3.5"
             >
-              <div className="mb-2.5 text-center font-display text-xs font-bold tracking-[0.06em] text-[#FDE047] uppercase">
+              <div className="mb-2.5 text-center font-display text-xs font-semibold tracking-[0.06em] text-[#E7C96A] uppercase">
                 Vencedor nos Pênaltis
               </div>
               <div className="grid grid-cols-2 gap-2.5">
@@ -698,10 +694,10 @@ export const FixtureScoreModal: React.FC<FixtureScoreModalProps> = ({
                   type="button"
                   data-testid="penalty-winner-home"
                   onClick={() => setPenaltyWinner(homeTeam.id)}
-                  className={`flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl border px-3 text-xs font-bold transition-colors ${
+                  className={`flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl border px-3 text-xs font-semibold transition-colors ${
                     penaltyWinnerTeamId === homeTeam.id
-                      ? 'border-[#1CE86B] bg-[#0A2518] text-[#1CE86B]'
-                      : 'border-white/[0.1] bg-[#13171F] text-[#C6CFD9] hover:border-white/25'
+                      ? 'border-white/25 bg-white/[0.12] text-[#F2F4F7]'
+                      : 'border-white/[0.08] bg-[#0D1014] text-[#9AA4B2] hover:border-white/20 hover:text-white'
                   }`}
                 >
                   <ClubShieldBadge
@@ -716,10 +712,10 @@ export const FixtureScoreModal: React.FC<FixtureScoreModalProps> = ({
                   type="button"
                   data-testid="penalty-winner-away"
                   onClick={() => setPenaltyWinner(awayTeam.id)}
-                  className={`flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl border px-3 text-xs font-bold transition-colors ${
+                  className={`flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl border px-3 text-xs font-semibold transition-colors ${
                     penaltyWinnerTeamId === awayTeam.id
-                      ? 'border-[#1CE86B] bg-[#0A2518] text-[#1CE86B]'
-                      : 'border-white/[0.1] bg-[#13171F] text-[#C6CFD9] hover:border-white/25'
+                      ? 'border-white/25 bg-white/[0.12] text-[#F2F4F7]'
+                      : 'border-white/[0.08] bg-[#0D1014] text-[#9AA4B2] hover:border-white/20 hover:text-white'
                   }`}
                 >
                   <ClubShieldBadge
@@ -734,15 +730,12 @@ export const FixtureScoreModal: React.FC<FixtureScoreModalProps> = ({
             </div>
           )}
 
-          {/* Spacious Goals & Assists Section */}
+          {/* Goals & Assists Section */}
           <div className="mt-4">
             <div className="mb-2.5 flex items-center justify-between gap-2 px-0.5">
-              <h3 className="font-display text-sm font-bold tracking-wide text-[#F4F6F9] uppercase">
+              <h3 className="font-display text-sm font-bold tracking-wide text-[#F2F4F7] uppercase">
                 Gols & Assistências
               </h3>
-              <span className="font-mono-num text-[10.5px] text-[#7A8494]">
-                Toque para escolher o número
-              </span>
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -767,11 +760,11 @@ export const FixtureScoreModal: React.FC<FixtureScoreModalProps> = ({
         </div>
 
         {/* Sticky Footer CTA */}
-        <div className="flex items-center justify-between gap-3 border-t border-white/[0.08] bg-[#0D1015] px-4 pt-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:justify-end sm:px-5 sm:py-4">
+        <div className="flex items-center justify-between gap-3 border-t border-white/[0.06] bg-[#0A0C0F] px-4 pt-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:justify-end sm:px-5 sm:py-4">
           <button
             type="button"
             onClick={onClose}
-            className="btn-carbon min-h-[50px] flex-1 cursor-pointer rounded-xl px-5 text-sm font-semibold sm:flex-none"
+            className="btn-carbon min-h-[48px] flex-1 cursor-pointer rounded-xl px-5 text-sm font-semibold sm:flex-none"
           >
             Cancelar
           </button>
@@ -780,10 +773,10 @@ export const FixtureScoreModal: React.FC<FixtureScoreModalProps> = ({
             data-testid="save-fixture-score-btn"
             disabled={isInvalidDraw}
             onClick={handleSave}
-            className={`flex min-h-[50px] flex-[1.6] cursor-pointer items-center justify-center gap-2 rounded-xl px-6 font-display text-[15px] font-extrabold tracking-[0.04em] uppercase sm:flex-none ${
+            className={`flex min-h-[48px] flex-[1.6] cursor-pointer items-center justify-center gap-2 rounded-xl px-6 font-display text-[14px] font-extrabold tracking-[0.04em] uppercase transition-colors sm:flex-none ${
               isInvalidDraw
-                ? 'cursor-not-allowed bg-[#1A2029] text-[#5B6961]'
-                : 'btn-emerald'
+                ? 'cursor-not-allowed bg-white/[0.06] text-[#647082]'
+                : 'bg-[#F2F4F7] text-[#0A0C0F] hover:bg-white'
             }`}
           >
             <CheckMarkIcon className="h-4 w-4" />
@@ -801,24 +794,24 @@ export const FixtureScoreModal: React.FC<FixtureScoreModalProps> = ({
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="animate-sheet-up flex max-h-[88dvh] w-full max-w-sm flex-col overflow-hidden rounded-3xl border border-white/15 bg-[#0D121E] shadow-[0_24px_70px_rgba(0,0,0,0.85)]"
+              className="animate-sheet-up flex max-h-[88dvh] w-full max-w-sm flex-col overflow-hidden rounded-3xl border border-white/[0.1] bg-[#101318] shadow-[0_24px_70px_rgba(0,0,0,0.8)]"
             >
               {/* Pop-up Header */}
-              <div className="flex items-center justify-between gap-3 border-b border-white/[0.08] bg-[#090D16] px-4 py-3.5 sm:px-5">
+              <div className="flex items-center justify-between gap-3 border-b border-white/[0.06] bg-[#0D1014] px-4 py-3.5 sm:px-5">
                 {activePopup.type === 'goals' && popupPlayer ? (
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#1CE86B]/35 bg-[#0A2215] text-[#1CE86B]">
-                      <SoccerBallMiniIcon className="h-4 w-4" />
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-[#151921]">
+                      <SoccerBallColorIcon className="h-5 w-5" />
                     </div>
                     <div className="min-w-0">
-                      <div className="font-mono-num text-[10px] font-bold tracking-[0.12em] text-[#1CE86B] uppercase">
-                        Gols na partida
+                      <div className="font-mono-num text-[10px] font-semibold tracking-[0.12em] text-[#8B95A5] uppercase">
+                        Gols
                       </div>
                       <div className="flex items-center gap-1.5 min-w-0">
-                        <span className="truncate font-display text-base font-extrabold leading-tight text-white">
+                        <span className="truncate font-display text-base font-bold leading-tight text-[#F2F4F7]">
                           {popupPlayer.name}
                         </span>
-                        <span className="text-[#5C6675]">·</span>
+                        <span className="text-[#4E5866]">·</span>
                         <span
                           className="truncate text-xs font-semibold"
                           style={{ color: popupTeamColor }}
@@ -830,18 +823,18 @@ export const FixtureScoreModal: React.FC<FixtureScoreModalProps> = ({
                   </div>
                 ) : activePopup.type === 'assists' && popupPlayer ? (
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#38BDF8]/35 bg-[#0A1E2D] text-[#7DD3FC]">
-                      <AssistPassIcon className="h-4 w-4" />
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-[#151921]">
+                      <SoccerCleatColorIcon className="h-5 w-5" />
                     </div>
                     <div className="min-w-0">
-                      <div className="font-mono-num text-[10px] font-bold tracking-[0.12em] text-[#7DD3FC] uppercase">
-                        Assistências na partida
+                      <div className="font-mono-num text-[10px] font-semibold tracking-[0.12em] text-[#8B95A5] uppercase">
+                        Assistências
                       </div>
                       <div className="flex items-center gap-1.5 min-w-0">
-                        <span className="truncate font-display text-base font-extrabold leading-tight text-white">
+                        <span className="truncate font-display text-base font-bold leading-tight text-[#F2F4F7]">
                           {popupPlayer.name}
                         </span>
-                        <span className="text-[#5C6675]">·</span>
+                        <span className="text-[#4E5866]">·</span>
                         <span
                           className="truncate text-xs font-semibold"
                           style={{ color: popupTeamColor }}
@@ -860,11 +853,11 @@ export const FixtureScoreModal: React.FC<FixtureScoreModalProps> = ({
                       size="sm"
                     />
                     <div className="min-w-0">
-                      <div className="font-mono-num text-[10px] font-bold tracking-[0.12em] text-[#1CE86B] uppercase">
-                        Placar da Partida
+                      <div className="font-mono-num text-[10px] font-semibold tracking-[0.12em] text-[#8B95A5] uppercase">
+                        Placar
                       </div>
                       <div
-                        className="truncate font-display text-lg font-extrabold leading-tight uppercase"
+                        className="truncate font-display text-lg font-bold leading-tight uppercase"
                         style={{ color: popupTeamColor }}
                       >
                         {popupTeam.name}
@@ -901,10 +894,10 @@ export const FixtureScoreModal: React.FC<FixtureScoreModalProps> = ({
                               setScoreValue(activePopup.side, num);
                               setActivePopup(null);
                             }}
-                            className={`flex h-13 cursor-pointer items-center justify-center rounded-2xl border font-mono-num text-xl font-extrabold transition-all active:scale-95 ${
+                            className={`flex h-12 cursor-pointer items-center justify-center rounded-xl border font-mono-num text-lg font-bold transition-colors active:scale-95 ${
                               selected
-                                ? 'border-[#1CE86B] bg-[#1CE86B] text-[#06130B] shadow-[0_0_20px_rgba(28,232,107,0.35)]'
-                                : 'border-white/[0.1] bg-[#181F2A] text-white hover:border-[#1CE86B]/55 hover:bg-[#10251A]'
+                                ? 'border-transparent bg-[#F2F4F7] text-[#0A0C0F]'
+                                : 'border-white/[0.07] bg-[#151921] text-[#F2F4F7] hover:border-white/20 hover:bg-white/[0.08]'
                             }`}
                           >
                             {num}
@@ -914,8 +907,8 @@ export const FixtureScoreModal: React.FC<FixtureScoreModalProps> = ({
                     </div>
 
                     {/* Fine Stepper for scores > 11 */}
-                    <div className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-[#0C1016] px-3.5 py-2.5">
-                      <span className="text-xs font-medium text-[#8F99A8]">Outro placar</span>
+                    <div className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-[#0D1014] px-3.5 py-2.5">
+                      <span className="text-xs font-medium text-[#8B95A5]">Outro placar</span>
                       <div className="flex items-center gap-2">
                         <button
                           type="button"
@@ -929,7 +922,7 @@ export const FixtureScoreModal: React.FC<FixtureScoreModalProps> = ({
                         >
                           −
                         </button>
-                        <span className="w-8 text-center font-mono-num text-base font-bold text-white">
+                        <span className="w-8 text-center font-mono-num text-base font-bold text-[#F2F4F7]">
                           {activePopup.side === 'home' ? homeScore : awayScore}
                         </span>
                         <button
@@ -940,7 +933,7 @@ export const FixtureScoreModal: React.FC<FixtureScoreModalProps> = ({
                               (activePopup.side === 'home' ? homeScore : awayScore) + 1,
                             )
                           }
-                          className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-[#1CE86B]/45 bg-[#0A2518] font-mono-num text-base font-bold text-[#1CE86B]"
+                          className="btn-carbon flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg font-mono-num text-base font-semibold text-[#F2F4F7]"
                         >
                           +
                         </button>
@@ -963,10 +956,10 @@ export const FixtureScoreModal: React.FC<FixtureScoreModalProps> = ({
                               setPlayerGoalsExact(activePopup.side, activePopup.playerId, num);
                               setActivePopup(null);
                             }}
-                            className={`flex h-12 cursor-pointer items-center justify-center rounded-xl border font-mono-num text-lg font-extrabold transition-all active:scale-95 ${
+                            className={`flex h-12 cursor-pointer items-center justify-center rounded-xl border font-mono-num text-lg font-bold transition-colors active:scale-95 ${
                               selected
-                                ? 'border-[#1CE86B] bg-[#1CE86B] text-[#06130B] shadow-[0_0_16px_rgba(28,232,107,0.35)]'
-                                : 'border-white/[0.1] bg-[#151C29] text-white hover:border-[#1CE86B]/55 hover:bg-[#0D2318]'
+                                ? 'border-transparent bg-[#F2F4F7] text-[#0A0C0F]'
+                                : 'border-white/[0.07] bg-[#151921] text-[#F2F4F7] hover:border-white/20 hover:bg-white/[0.08]'
                             }`}
                           >
                             {num}
@@ -976,8 +969,8 @@ export const FixtureScoreModal: React.FC<FixtureScoreModalProps> = ({
                     </div>
 
                     <div className="flex items-center justify-between gap-2 pt-0.5">
-                      <span className="font-mono-num text-xs text-[#8F99A8]">
-                        Atual: <strong className="text-[#1CE86B]">{popupPlayerGoals}</strong>
+                      <span className="font-mono-num text-xs text-[#8B95A5]">
+                        Atual: <strong className="text-[#F2F4F7]">{popupPlayerGoals}</strong>
                       </span>
                       <button
                         type="button"
@@ -989,7 +982,7 @@ export const FixtureScoreModal: React.FC<FixtureScoreModalProps> = ({
                           );
                           setActivePopup(null);
                         }}
-                        className="cursor-pointer rounded-full border border-[#1CE86B]/35 bg-[#0A2217] px-3.5 py-1.5 font-mono-num text-xs font-bold text-[#1CE86B] transition-colors hover:bg-[#1CE86B] hover:text-[#06130B]"
+                        className="btn-carbon cursor-pointer rounded-xl px-3.5 py-2 font-mono-num text-xs font-semibold text-[#F2F4F7]"
                       >
                         +1 Gol ({popupPlayerGoals + 1})
                       </button>
@@ -1011,10 +1004,10 @@ export const FixtureScoreModal: React.FC<FixtureScoreModalProps> = ({
                               setPlayerAssistsExact(activePopup.side, activePopup.playerId, num);
                               setActivePopup(null);
                             }}
-                            className={`flex h-12 cursor-pointer items-center justify-center rounded-xl border font-mono-num text-lg font-extrabold transition-all active:scale-95 ${
+                            className={`flex h-12 cursor-pointer items-center justify-center rounded-xl border font-mono-num text-lg font-bold transition-colors active:scale-95 ${
                               selected
-                                ? 'border-[#38BDF8] bg-[#38BDF8] text-[#05131E] shadow-[0_0_16px_rgba(56,189,248,0.35)]'
-                                : 'border-white/[0.1] bg-[#151C29] text-white hover:border-[#38BDF8]/55 hover:bg-[#0D2130]'
+                                ? 'border-transparent bg-[#F2F4F7] text-[#0A0C0F]'
+                                : 'border-white/[0.07] bg-[#151921] text-[#F2F4F7] hover:border-white/20 hover:bg-white/[0.08]'
                             }`}
                           >
                             {num}
@@ -1024,8 +1017,8 @@ export const FixtureScoreModal: React.FC<FixtureScoreModalProps> = ({
                     </div>
 
                     <div className="flex items-center justify-between gap-2 pt-0.5">
-                      <span className="font-mono-num text-xs text-[#8F99A8]">
-                        Atual: <strong className="text-[#7DD3FC]">{popupPlayerAssists}</strong>
+                      <span className="font-mono-num text-xs text-[#8B95A5]">
+                        Atual: <strong className="text-[#F2F4F7]">{popupPlayerAssists}</strong>
                       </span>
                       <button
                         type="button"
@@ -1037,7 +1030,7 @@ export const FixtureScoreModal: React.FC<FixtureScoreModalProps> = ({
                           );
                           setActivePopup(null);
                         }}
-                        className="cursor-pointer rounded-full border border-[#38BDF8]/35 bg-[#0D202E] px-3.5 py-1.5 font-mono-num text-xs font-bold text-[#7DD3FC] transition-colors hover:bg-[#38BDF8] hover:text-[#05131E]"
+                        className="btn-carbon cursor-pointer rounded-xl px-3.5 py-2 font-mono-num text-xs font-semibold text-[#F2F4F7]"
                       >
                         +1 Ass ({popupPlayerAssists + 1})
                       </button>

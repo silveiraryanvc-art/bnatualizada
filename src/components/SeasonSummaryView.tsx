@@ -22,21 +22,21 @@ interface SeasonSummaryViewProps {
 
 const RANK_STYLES = [
   {
-    ring: 'border-[#FACC15]/45 bg-gradient-to-b from-[#201C0E] to-[#13171F]',
-    medal: 'bg-[#FACC15] text-[#090B0E]',
-    accentText: 'text-[#FACC15]',
+    ring: 'border-[#D4AF37]/30 bg-[#121316]',
+    medal: 'bg-[#D4AF37] text-[#0A0C0F]',
+    accentText: 'text-[#D4AF37]',
     label: '1º',
   },
   {
-    ring: 'border-[#CBD5E1]/30 bg-gradient-to-b from-[#1A2029] to-[#13171F]',
-    medal: 'bg-[#CBD5E1] text-[#090B0E]',
-    accentText: 'text-[#E2E8F0]',
+    ring: 'border-white/[0.1] bg-[#101318]',
+    medal: 'bg-[#CBD5E1] text-[#0A0C0F]',
+    accentText: 'text-[#CBD5E1]',
     label: '2º',
   },
   {
-    ring: 'border-[#F59E0B]/30 bg-gradient-to-b from-[#1E1710] to-[#13171F]',
-    medal: 'bg-[#D97706] text-[#090B0E]',
-    accentText: 'text-[#FBBF24]',
+    ring: 'border-white/[0.07] bg-[#101318]',
+    medal: 'bg-[#B4835A] text-[#0A0C0F]',
+    accentText: 'text-[#C2926A]',
     label: '3º',
   },
 ] as const;
@@ -76,7 +76,7 @@ export const SeasonSummaryView: React.FC<SeasonSummaryViewProps> = ({
 
   const championReadableColor = champion
     ? getReadableClubColor(champion.color, champion.trimColor)
-    : '#FACC15';
+    : '#D4AF37';
 
   const finalHome = finalFixture ? teamById.get(finalFixture.homeTeamId) : undefined;
   const finalAway = finalFixture ? teamById.get(finalFixture.awayTeamId) : undefined;
@@ -88,20 +88,18 @@ export const SeasonSummaryView: React.FC<SeasonSummaryViewProps> = ({
       data-testid="season-summary-view"
       className="flex flex-col gap-5 sm:gap-6"
     >
-      {/* ================================================================= */}
-      {/* 1. CAMPEÃO DA TEMPORADA — HERO CELEBRATION                        */}
-      {/* ================================================================= */}
+      {/* 1. Champion Hero */}
       {champion && (
         <section
           data-testid="summary-champion-hero"
           aria-label="Campeão da Temporada"
-          className="relative overflow-hidden rounded-2xl border border-[#FACC15]/40 bg-gradient-to-br from-[#1E1C10] via-[#13171F] to-[#0E1A15] p-5 sm:p-7"
+          className="relative overflow-hidden rounded-2xl border border-[#D4AF37]/30 bg-gradient-to-br from-[#17150E] via-[#101318] to-[#0E1116] p-5 sm:p-7"
         >
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-col gap-4">
-              <div className="flex items-center gap-2 font-mono-num text-[11px] font-extrabold tracking-[0.14em] text-[#FACC15] uppercase">
-                <TrophyBracketIcon className="h-4 w-4 shrink-0" />
-                <span>Campeão da Temporada · {tournamentName}</span>
+              <div className="flex items-center gap-2 font-mono-num text-[11px] font-semibold tracking-[0.12em] text-[#D4AF37] uppercase">
+                <TrophyBracketIcon className="h-3.5 w-3.5 shrink-0" />
+                <span>Campeão · {tournamentName}</span>
               </div>
 
               <div className="flex items-center gap-4">
@@ -113,57 +111,42 @@ export const SeasonSummaryView: React.FC<SeasonSummaryViewProps> = ({
                 />
                 <div className="min-w-0">
                   <h2
-                    className="truncate font-display text-3xl font-black tracking-tight uppercase leading-none sm:text-4xl"
+                    className="truncate font-display text-3xl font-extrabold tracking-tight uppercase leading-none sm:text-4xl"
                     style={{ color: championReadableColor }}
                   >
                     {champion.name}
                   </h2>
 
                   {finalFixture && finalFixture.played && finalHome && finalAway && (
-                    <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-[#C6CFD9] sm:text-sm">
-                      <span className="font-mono-num text-[11px] font-bold tracking-[0.06em] text-[#9AA4B2] uppercase">
+                    <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-[#9AA4B2] sm:text-sm">
+                      <span className="font-mono-num text-[10px] font-semibold tracking-[0.08em] uppercase">
                         Final
                       </span>
-                      <span className="font-display font-bold text-[#F4F6F9]">
-                        {finalHome.name}
-                      </span>
-                      <span className="rounded-md bg-[#0B0E13] px-2 py-0.5 font-mono-num text-xs font-extrabold text-[#FACC15]">
+                      <span className="font-semibold text-[#F2F4F7]">{finalHome.name}</span>
+                      <span className="font-mono-num font-bold text-[#D4AF37]">
                         {finalFixture.homeGoals} × {finalFixture.awayGoals}
                       </span>
-                      <span className="font-display font-bold text-[#F4F6F9]">
-                        {finalAway.name}
-                      </span>
+                      <span className="font-semibold text-[#F2F4F7]">{finalAway.name}</span>
                       {finalFixture.penaltyWinnerTeamId && (
-                        <span className="font-mono-num text-[11px] font-bold text-[#FDE047] uppercase">
-                          (Pênaltis)
-                        </span>
+                        <span className="font-mono-num text-[11px] text-[#D4AF37]">(Pên.)</span>
                       )}
                     </div>
                   )}
 
                   {runnerUp && (
-                    <p className="mt-1 text-xs text-[#9AA4B2]">
-                      Vice-campeão:{' '}
-                      <strong className="font-semibold text-[#E2E8F0]">{runnerUp.name}</strong>
+                    <p className="mt-1 text-xs text-[#7F8A9A]">
+                      Vice: <span className="font-medium text-[#CBD5E1]">{runnerUp.name}</span>
                     </p>
                   )}
                 </div>
               </div>
             </div>
 
-            {/* Champion Squad Mini FIFA Cards */}
             {championPlayers.length > 0 && (
               <div className="flex flex-wrap items-center justify-center gap-2.5 sm:justify-start lg:justify-end">
                 {championPlayers.map((player) => (
-                  <div
-                    key={player.id}
-                    className="w-[104px] shrink-0 sm:w-[114px]"
-                  >
-                    <FifaPlayerCard
-                      player={player}
-                      team={champion}
-                      compact
-                    />
+                  <div key={player.id} className="w-[100px] shrink-0 sm:w-[110px]">
+                    <FifaPlayerCard player={player} team={champion} compact />
                   </div>
                 ))}
               </div>
@@ -172,9 +155,7 @@ export const SeasonSummaryView: React.FC<SeasonSummaryViewProps> = ({
         </section>
       )}
 
-      {/* ================================================================= */}
-      {/* 2. TOP 3 DA CLASSIFICAÇÃO / PÓDIO DOS CLUBES                      */}
-      {/* ================================================================= */}
+      {/* 2. Top 3 Clubs */}
       {topTeams.length > 0 && (
         <section
           data-testid="summary-top-teams"
@@ -182,20 +163,13 @@ export const SeasonSummaryView: React.FC<SeasonSummaryViewProps> = ({
           className="flex flex-col gap-3"
         >
           <div className="flex items-center justify-between gap-2">
-            <div>
-              <h3 className="font-display text-lg font-extrabold tracking-[0.03em] text-[#F4F6F9] uppercase sm:text-xl">
-                {format === 'league' ? 'Top 3 da Classificação' : 'Pódio do Torneio'}
-              </h3>
-              <p className="text-xs text-[#8F99A8]">
-                {format === 'league'
-                  ? 'Os clubes que mais se destacaram na tabela geral'
-                  : 'Os três melhores clubes da competição'}
-              </p>
-            </div>
+            <h3 className="font-display text-lg font-bold tracking-tight text-[#F2F4F7]">
+              {format === 'league' ? 'Top 3 da Tabela' : 'Pódio'}
+            </h3>
             <button
               type="button"
               onClick={() => onNavigateTab('primary')}
-              className="min-h-[36px] shrink-0 cursor-pointer rounded-lg px-2.5 text-xs font-semibold text-[#1CE86B] transition-colors hover:bg-[#1CE86B]/10"
+              className="min-h-[34px] shrink-0 cursor-pointer rounded-lg px-2.5 text-xs font-medium text-[#9AA4B2] transition-colors hover:bg-white/[0.06] hover:text-white"
             >
               {format === 'league' ? 'Ver tabela' : 'Ver chave'}
             </button>
@@ -213,21 +187,14 @@ export const SeasonSummaryView: React.FC<SeasonSummaryViewProps> = ({
                   className={`flex flex-col gap-3.5 rounded-2xl border p-4 ${style.ring}`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span
-                        className={`inline-flex h-7 w-7 items-center justify-center rounded-full font-mono-num text-xs font-black ${style.medal}`}
-                      >
-                        {style.label}
-                      </span>
-                      <span
-                        className={`font-mono-num text-[11px] font-bold tracking-[0.08em] uppercase ${style.accentText}`}
-                      >
-                        {entry.badge}
-                      </span>
-                    </div>
-                    <span className="font-mono-num text-lg font-black text-[#F4F6F9]">
+                    <span
+                      className={`inline-flex h-6 w-6 items-center justify-center rounded-full font-mono-num text-[11px] font-bold ${style.medal}`}
+                    >
+                      {style.label}
+                    </span>
+                    <span className="font-mono-num text-base font-bold text-[#F2F4F7]">
                       {standing.points}
-                      <span className="ml-0.5 text-[11px] font-semibold text-[#8F99A8]">pts</span>
+                      <span className="ml-1 text-[11px] font-normal text-[#7F8A9A]">pts</span>
                     </span>
                   </div>
 
@@ -240,49 +207,43 @@ export const SeasonSummaryView: React.FC<SeasonSummaryViewProps> = ({
                     />
                     <div className="min-w-0">
                       <div
-                        className="truncate font-display text-base font-extrabold uppercase leading-tight sm:text-lg"
+                        className="truncate font-display text-base font-bold uppercase leading-tight"
                         style={{ color: readableColor }}
                       >
                         {entry.team.name}
                       </div>
-                      <div className="mt-0.5 font-mono-num text-xs text-[#9AA4B2]">
+                      <div className="mt-0.5 font-mono-num text-xs text-[#7F8A9A]">
                         {standing.wins}V · {standing.draws}E · {standing.losses}D
                       </div>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2 border-t border-white/[0.07] pt-2.5 text-center">
+                  <div className="grid grid-cols-3 gap-2 border-t border-white/[0.06] pt-2.5 text-center">
                     <div>
-                      <div className="font-mono-num text-sm font-bold text-[#F4F6F9]">
+                      <div className="font-mono-num text-sm font-semibold text-[#F2F4F7]">
                         {standing.played}
                       </div>
-                      <div className="text-[10px] font-semibold tracking-[0.06em] text-[#7D8896] uppercase">
-                        Jogos
-                      </div>
+                      <div className="text-[10px] text-[#6E7887] uppercase">Jogos</div>
                     </div>
                     <div>
-                      <div className="font-mono-num text-sm font-bold text-[#1CE86B]">
+                      <div className="font-mono-num text-sm font-semibold text-[#F2F4F7]">
                         {standing.goalsFor}
                       </div>
-                      <div className="text-[10px] font-semibold tracking-[0.06em] text-[#7D8896] uppercase">
-                        Gols Pró
-                      </div>
+                      <div className="text-[10px] text-[#6E7887] uppercase">Gols</div>
                     </div>
                     <div>
                       <div
-                        className={`font-mono-num text-sm font-bold ${
+                        className={`font-mono-num text-sm font-semibold ${
                           standing.goalDiff > 0
-                            ? 'text-[#1CE86B]'
+                            ? 'text-[#4ADE80]'
                             : standing.goalDiff < 0
                               ? 'text-[#F87171]'
-                              : 'text-[#C6CFD9]'
+                              : 'text-[#9AA4B2]'
                         }`}
                       >
                         {standing.goalDiff > 0 ? `+${standing.goalDiff}` : standing.goalDiff}
                       </div>
-                      <div className="text-[10px] font-semibold tracking-[0.06em] text-[#7D8896] uppercase">
-                        Saldo
-                      </div>
+                      <div className="text-[10px] text-[#6E7887] uppercase">SG</div>
                     </div>
                   </div>
                 </div>
@@ -292,57 +253,42 @@ export const SeasonSummaryView: React.FC<SeasonSummaryViewProps> = ({
         </section>
       )}
 
-      {/* ================================================================= */}
-      {/* 3. MÁQUINAS DE FAZER GOL & OS GARÇONS (TOP 3 GOLS / TOP 3 ASS.)   */}
-      {/* ================================================================= */}
+      {/* 3. Top 3 Scorers & Assisters */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {/* TOP 3 ARTILHEIROS */}
+        {/* Top 3 Artilheiros */}
         <section
           data-testid="summary-top-scorers"
-          aria-label="Máquinas de Fazer Gol"
-          className="flex flex-col gap-3 rounded-2xl border border-white/[0.08] bg-[#13171F] p-4 sm:p-5"
+          aria-label="Artilheiros"
+          className="overflow-hidden rounded-2xl border border-white/[0.07] bg-[#101318]"
         >
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FACC15]/14 text-[#FACC15]">
-                <SoccerBallMiniIcon className="h-4 w-4" />
-              </div>
-              <div>
-                <h3 className="font-display text-base font-extrabold tracking-[0.03em] text-[#F4F6F9] uppercase sm:text-lg">
-                  Máquinas de Fazer Gol
-                </h3>
-                <p className="text-xs text-[#8F99A8]">Top 3 Artilheiros da Temporada</p>
-              </div>
-            </div>
+          <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-3 sm:px-5">
+            <h3 className="flex items-center gap-2 font-display text-base font-bold text-[#F2F4F7]">
+              <SoccerBallMiniIcon className="h-4 w-4 text-[#9AA4B2]" />
+              Artilheiros
+            </h3>
+            <span className="font-mono-num text-[11px] text-[#6E7887] uppercase">Top 3</span>
           </div>
 
           {topScorers.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-white/[0.08] bg-[#0D1015] px-4 py-6 text-center text-xs text-[#8F99A8]">
-              Nenhum gol individual registrado nesta temporada.
+            <div className="px-4 py-6 text-center text-xs text-[#6E7887]">
+              Nenhum gol registrado.
             </div>
           ) : (
-            <div className="flex flex-col gap-2">
+            <div className="divide-y divide-white/[0.05]">
               {topScorers.map((row, idx) => {
                 const style = RANK_STYLES[idx] ?? RANK_STYLES[2];
                 const profile = rosterMap.get(row.playerId);
                 const team = teamById.get(row.teamId);
-                const teamColor = team
-                  ? getReadableClubColor(team.color, team.trimColor)
-                  : '#C6CFD9';
 
                 return (
                   <div
                     key={row.playerId}
                     data-testid={`summary-scorer-${idx + 1}`}
-                    className={`flex items-center justify-between gap-3 rounded-xl border px-3.5 py-3 ${
-                      idx === 0
-                        ? 'border-[#FACC15]/35 bg-[#1B190E]'
-                        : 'border-white/[0.06] bg-[#0D1015]'
-                    }`}
+                    className="flex items-center justify-between gap-3 px-4 py-3 sm:px-5"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <span
-                        className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-mono-num text-xs font-black ${style.medal}`}
+                        className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono-num text-[11px] font-bold ${style.medal}`}
                       >
                         {style.label}
                       </span>
@@ -350,11 +296,11 @@ export const SeasonSummaryView: React.FC<SeasonSummaryViewProps> = ({
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5 min-w-0">
                           <CountryFlagIcon code={profile?.nationality ?? 'BR'} size="xs" />
-                          <span className="truncate font-display text-[15px] font-bold text-[#F4F6F9]">
+                          <span className="truncate text-sm font-semibold text-[#F2F4F7]">
                             {row.playerName}
                           </span>
                         </div>
-                        <div className="mt-0.5 flex items-center gap-1.5 min-w-0">
+                        <div className="mt-0.5 flex items-center gap-1.5 min-w-0 text-xs text-[#7F8A9A]">
                           {team && (
                             <ClubShieldBadge
                               shortName={team.shortName}
@@ -363,26 +309,20 @@ export const SeasonSummaryView: React.FC<SeasonSummaryViewProps> = ({
                               size="xs"
                             />
                           )}
-                          <span
-                            className="truncate text-xs font-semibold"
-                            style={{ color: teamColor }}
-                          >
-                            {row.teamName}
-                          </span>
-                          {idx === 0 && (
-                            <span className="hidden font-mono-num text-[10px] font-bold text-[#FACC15] uppercase sm:inline">
-                              · Chuteira de Ouro
-                            </span>
-                          )}
+                          <span className="truncate">{row.teamName}</span>
                         </div>
                       </div>
                     </div>
 
                     <div className="shrink-0 text-right">
-                      <div className="font-mono-num text-xl font-black leading-none text-[#1CE86B]">
+                      <div
+                        className={`font-mono-num text-xl font-bold leading-none ${
+                          idx === 0 ? 'text-[#D4AF37]' : 'text-[#F2F4F7]'
+                        }`}
+                      >
                         {row.goals}
                       </div>
-                      <div className="mt-0.5 text-[10px] font-semibold tracking-[0.06em] text-[#8F99A8] uppercase">
+                      <div className="mt-0.5 text-[10px] text-[#6E7887] uppercase">
                         {row.goals === 1 ? 'gol' : 'gols'}
                       </div>
                     </div>
@@ -393,53 +333,37 @@ export const SeasonSummaryView: React.FC<SeasonSummaryViewProps> = ({
           )}
         </section>
 
-        {/* TOP 3 ASSISTÊNCIAS (OS GARÇONS) */}
+        {/* Top 3 Assistências */}
         <section
           data-testid="summary-top-assisters"
-          aria-label="Os Garçons"
-          className="flex flex-col gap-3 rounded-2xl border border-white/[0.08] bg-[#13171F] p-4 sm:p-5"
+          aria-label="Assistências"
+          className="overflow-hidden rounded-2xl border border-white/[0.07] bg-[#101318]"
         >
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#38BDF8]/14 font-display text-sm font-black text-[#38BDF8]">
-                A
-              </div>
-              <div>
-                <h3 className="font-display text-base font-extrabold tracking-[0.03em] text-[#F4F6F9] uppercase sm:text-lg">
-                  Os Garçons
-                </h3>
-                <p className="text-xs text-[#8F99A8]">Top 3 Líderes em Assistências</p>
-              </div>
-            </div>
+          <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-3 sm:px-5">
+            <h3 className="font-display text-base font-bold text-[#F2F4F7]">Garçons</h3>
+            <span className="font-mono-num text-[11px] text-[#6E7887] uppercase">Top 3</span>
           </div>
 
           {topAssisters.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-white/[0.08] bg-[#0D1015] px-4 py-6 text-center text-xs text-[#8F99A8]">
-              Nenhuma assistência registrada nesta temporada.
+            <div className="px-4 py-6 text-center text-xs text-[#6E7887]">
+              Nenhuma assistência registrada.
             </div>
           ) : (
-            <div className="flex flex-col gap-2">
+            <div className="divide-y divide-white/[0.05]">
               {topAssisters.map((row, idx) => {
                 const style = RANK_STYLES[idx] ?? RANK_STYLES[2];
                 const profile = rosterMap.get(row.playerId);
                 const team = teamById.get(row.teamId);
-                const teamColor = team
-                  ? getReadableClubColor(team.color, team.trimColor)
-                  : '#C6CFD9';
 
                 return (
                   <div
                     key={row.playerId}
                     data-testid={`summary-assister-${idx + 1}`}
-                    className={`flex items-center justify-between gap-3 rounded-xl border px-3.5 py-3 ${
-                      idx === 0
-                        ? 'border-[#38BDF8]/35 bg-[#0E1924]'
-                        : 'border-white/[0.06] bg-[#0D1015]'
-                    }`}
+                    className="flex items-center justify-between gap-3 px-4 py-3 sm:px-5"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <span
-                        className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-mono-num text-xs font-black ${style.medal}`}
+                        className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono-num text-[11px] font-bold ${style.medal}`}
                       >
                         {style.label}
                       </span>
@@ -447,11 +371,11 @@ export const SeasonSummaryView: React.FC<SeasonSummaryViewProps> = ({
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5 min-w-0">
                           <CountryFlagIcon code={profile?.nationality ?? 'BR'} size="xs" />
-                          <span className="truncate font-display text-[15px] font-bold text-[#F4F6F9]">
+                          <span className="truncate text-sm font-semibold text-[#F2F4F7]">
                             {row.playerName}
                           </span>
                         </div>
-                        <div className="mt-0.5 flex items-center gap-1.5 min-w-0">
+                        <div className="mt-0.5 flex items-center gap-1.5 min-w-0 text-xs text-[#7F8A9A]">
                           {team && (
                             <ClubShieldBadge
                               shortName={team.shortName}
@@ -460,28 +384,20 @@ export const SeasonSummaryView: React.FC<SeasonSummaryViewProps> = ({
                               size="xs"
                             />
                           )}
-                          <span
-                            className="truncate text-xs font-semibold"
-                            style={{ color: teamColor }}
-                          >
-                            {row.teamName}
-                          </span>
-                          {idx === 0 && (
-                            <span className="hidden font-mono-num text-[10px] font-bold text-[#38BDF8] uppercase sm:inline">
-                              · Rei das Assistências
-                            </span>
-                          )}
+                          <span className="truncate">{row.teamName}</span>
                         </div>
                       </div>
                     </div>
 
                     <div className="shrink-0 text-right">
-                      <div className="font-mono-num text-xl font-black leading-none text-[#38BDF8]">
+                      <div
+                        className={`font-mono-num text-xl font-bold leading-none ${
+                          idx === 0 ? 'text-[#D4AF37]' : 'text-[#F2F4F7]'
+                        }`}
+                      >
                         {row.assists}
                       </div>
-                      <div className="mt-0.5 text-[10px] font-semibold tracking-[0.06em] text-[#8F99A8] uppercase">
-                        {row.assists === 1 ? 'ass.' : 'ass.'}
-                      </div>
+                      <div className="mt-0.5 text-[10px] text-[#6E7887] uppercase">ass.</div>
                     </div>
                   </div>
                 );
@@ -491,44 +407,40 @@ export const SeasonSummaryView: React.FC<SeasonSummaryViewProps> = ({
         </section>
       </div>
 
-      {/* ================================================================= */}
-      {/* 4. DESTAQUES DA TEMPORADA (MVP, MELHOR ATAQUE, MELHOR DEFESA)     */}
-      {/* ================================================================= */}
+      {/* 4. Highlights (MVP, Melhor Ataque, Melhor Defesa) */}
       <section
         data-testid="summary-highlights"
         aria-label="Destaques da Temporada"
         className="grid grid-cols-1 gap-3 sm:grid-cols-3"
       >
-        {/* CRAQUE DA TEMPORADA (MVP) */}
-        <div className="flex flex-col justify-between gap-3 rounded-2xl border border-white/[0.08] bg-[#13171F] p-4">
-          <span className="font-mono-num text-[11px] font-bold tracking-[0.08em] text-[#FACC15] uppercase">
-            Craque da Temporada
+        <div className="flex flex-col justify-between gap-3 rounded-2xl border border-white/[0.07] bg-[#101318] p-4">
+          <span className="font-mono-num text-[11px] font-medium tracking-[0.06em] text-[#7F8A9A] uppercase">
+            Craque
           </span>
           {mvp ? (
             <div className="flex items-center justify-between gap-2 min-w-0">
               <div className="min-w-0">
-                <div className="truncate font-display text-lg font-extrabold text-[#F4F6F9]">
+                <div className="truncate font-display text-base font-bold text-[#F2F4F7]">
                   {mvp.playerName}
                 </div>
-                <div className="mt-0.5 truncate text-xs text-[#9AA4B2]">{mvp.teamName}</div>
+                <div className="mt-0.5 truncate text-xs text-[#7F8A9A]">{mvp.teamName}</div>
               </div>
               <div className="shrink-0 text-right">
-                <div className="font-mono-num text-lg font-black text-[#FACC15]">
+                <div className="font-mono-num text-lg font-bold text-[#D4AF37]">
                   {mvp.goals + mvp.assists}
                 </div>
-                <div className="font-mono-num text-[10px] text-[#8F99A8]">
+                <div className="font-mono-num text-[10px] text-[#6E7887]">
                   {mvp.goals}G · {mvp.assists}A
                 </div>
               </div>
             </div>
           ) : (
-            <div className="text-xs text-[#7D8896]">Sem dados</div>
+            <div className="text-xs text-[#647082]">—</div>
           )}
         </div>
 
-        {/* MELHOR ATAQUE */}
-        <div className="flex flex-col justify-between gap-3 rounded-2xl border border-white/[0.08] bg-[#13171F] p-4">
-          <span className="font-mono-num text-[11px] font-bold tracking-[0.08em] text-[#1CE86B] uppercase">
+        <div className="flex flex-col justify-between gap-3 rounded-2xl border border-white/[0.07] bg-[#101318] p-4">
+          <span className="font-mono-num text-[11px] font-medium tracking-[0.06em] text-[#7F8A9A] uppercase">
             Melhor Ataque
           </span>
           {bestAttack ? (
@@ -541,37 +453,28 @@ export const SeasonSummaryView: React.FC<SeasonSummaryViewProps> = ({
                   size="sm"
                 />
                 <div className="min-w-0">
-                  <div
-                    className="truncate font-display text-base font-extrabold uppercase"
-                    style={{
-                      color: getReadableClubColor(
-                        bestAttack.team.color,
-                        bestAttack.team.trimColor,
-                      ),
-                    }}
-                  >
+                  <div className="truncate font-display text-sm font-bold text-[#F2F4F7] uppercase">
                     {bestAttack.team.name}
                   </div>
-                  <div className="text-[11px] text-[#8F99A8]">
+                  <div className="text-[11px] text-[#7F8A9A]">
                     {bestAttack.matches} {bestAttack.matches === 1 ? 'jogo' : 'jogos'}
                   </div>
                 </div>
               </div>
               <div className="shrink-0 text-right">
-                <div className="font-mono-num text-lg font-black text-[#1CE86B]">
+                <div className="font-mono-num text-lg font-bold text-[#F2F4F7]">
                   {bestAttack.value}
                 </div>
-                <div className="text-[10px] text-[#8F99A8] uppercase">gols</div>
+                <div className="text-[10px] text-[#6E7887] uppercase">gols</div>
               </div>
             </div>
           ) : (
-            <div className="text-xs text-[#7D8896]">Sem dados</div>
+            <div className="text-xs text-[#647082]">—</div>
           )}
         </div>
 
-        {/* MELHOR DEFESA */}
-        <div className="flex flex-col justify-between gap-3 rounded-2xl border border-white/[0.08] bg-[#13171F] p-4">
-          <span className="font-mono-num text-[11px] font-bold tracking-[0.08em] text-[#38BDF8] uppercase">
+        <div className="flex flex-col justify-between gap-3 rounded-2xl border border-white/[0.07] bg-[#101318] p-4">
+          <span className="font-mono-num text-[11px] font-medium tracking-[0.06em] text-[#7F8A9A] uppercase">
             Melhor Defesa
           </span>
           {bestDefense ? (
@@ -584,59 +487,49 @@ export const SeasonSummaryView: React.FC<SeasonSummaryViewProps> = ({
                   size="sm"
                 />
                 <div className="min-w-0">
-                  <div
-                    className="truncate font-display text-base font-extrabold uppercase"
-                    style={{
-                      color: getReadableClubColor(
-                        bestDefense.team.color,
-                        bestDefense.team.trimColor,
-                      ),
-                    }}
-                  >
+                  <div className="truncate font-display text-sm font-bold text-[#F2F4F7] uppercase">
                     {bestDefense.team.name}
                   </div>
-                  <div className="text-[11px] text-[#8F99A8]">
+                  <div className="text-[11px] text-[#7F8A9A]">
                     {bestDefense.matches} {bestDefense.matches === 1 ? 'jogo' : 'jogos'}
                   </div>
                 </div>
               </div>
               <div className="shrink-0 text-right">
-                <div className="font-mono-num text-lg font-black text-[#38BDF8]">
+                <div className="font-mono-num text-lg font-bold text-[#F2F4F7]">
                   {bestDefense.value}
                 </div>
-                <div className="text-[10px] text-[#8F99A8] uppercase">sofridos</div>
+                <div className="text-[10px] text-[#6E7887] uppercase">sofridos</div>
               </div>
             </div>
           ) : (
-            <div className="text-xs text-[#7D8896]">Sem dados</div>
+            <div className="text-xs text-[#647082]">—</div>
           )}
         </div>
       </section>
 
-      {/* ================================================================= */}
-      {/* 5. NÚMEROS DA TEMPORADA + NOVA TEMPORADA CTA                      */}
-      {/* ================================================================= */}
-      <div className="flex flex-col gap-4 rounded-2xl border border-white/[0.08] bg-[#101318] p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
-        <div className="grid grid-cols-3 gap-4 sm:flex sm:items-center sm:gap-7">
+      {/* 5. Totals + New Season CTA */}
+      <div className="flex flex-col gap-4 rounded-2xl border border-white/[0.07] bg-[#101318] p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+        <div className="grid grid-cols-3 gap-4 sm:flex sm:items-center sm:gap-8">
           <div>
-            <div className="font-mono-num text-lg font-extrabold text-[#F4F6F9]">
+            <div className="font-mono-num text-lg font-bold text-[#F2F4F7]">
               {totals.matchesPlayed}
             </div>
-            <div className="text-[11px] text-[#8F99A8]">
+            <div className="text-[11px] text-[#7F8A9A]">
               {totals.matchesPlayed === 1 ? 'Jogo' : 'Jogos'}
             </div>
           </div>
           <div>
-            <div className="font-mono-num text-lg font-extrabold text-[#1CE86B]">
+            <div className="font-mono-num text-lg font-bold text-[#F2F4F7]">
               {totals.totalGoals}
             </div>
-            <div className="text-[11px] text-[#8F99A8]">Gols</div>
+            <div className="text-[11px] text-[#7F8A9A]">Gols</div>
           </div>
           <div>
-            <div className="font-mono-num text-lg font-extrabold text-[#FACC15]">
+            <div className="font-mono-num text-lg font-bold text-[#F2F4F7]">
               {avgFormatted}
             </div>
-            <div className="text-[11px] text-[#8F99A8]">Gols / jogo</div>
+            <div className="text-[11px] text-[#7F8A9A]">Média / jogo</div>
           </div>
         </div>
 
@@ -644,10 +537,10 @@ export const SeasonSummaryView: React.FC<SeasonSummaryViewProps> = ({
           type="button"
           data-testid="summary-new-season-btn"
           onClick={onStartNewSeason}
-          className="btn-emerald inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-5 font-display text-sm font-extrabold tracking-[0.04em] uppercase sm:w-auto"
+          className="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#F2F4F7] px-5 text-sm font-semibold text-[#0A0C0F] transition-colors hover:bg-white sm:w-auto"
         >
           <ResetArcIcon className="h-4 w-4" />
-          Começar Nova Temporada
+          Nova Temporada
         </button>
       </div>
     </div>

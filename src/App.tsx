@@ -135,24 +135,28 @@ export function App() {
   ];
 
   return (
-    <div className="flex h-dvh w-full flex-col overflow-hidden bg-[#0B0D10] text-[#F4F6F9]">
-      {/* Top Broadcast Navigation Bar (2 destinations: Torneio | Elenco + Mode switcher) */}
-      <header className="z-30 shrink-0 border-b border-white/[0.08] bg-[#0D1015]/95 backdrop-blur-md">
-        <div className="mx-auto flex h-[56px] max-w-6xl items-center justify-between gap-3 px-4 sm:h-[64px] sm:px-6">
-          {/* Left: Brand Wordmark */}
+    <div className="flex h-dvh w-full flex-col overflow-hidden bg-[#0A0C0F] text-[#F2F4F7]">
+      {/* Minimalist Top Navigation Bar */}
+      <header className="z-30 shrink-0 border-b border-white/[0.06] bg-[#0A0C0F]/92 backdrop-blur-md">
+        <div className="mx-auto flex h-[56px] max-w-6xl items-center justify-between gap-3 px-4 sm:h-[62px] sm:px-6">
+          {/* Left: Refined Brand Mark */}
           <div className="flex items-center gap-2.5 shrink-0">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1CE86B] font-display text-sm font-extrabold tracking-tight text-[#06130B] sm:h-9 sm:w-9 sm:text-[15px]">
+            <span className="relative flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.12] bg-[#141820] font-display text-[13px] font-extrabold tracking-tight text-white sm:h-9 sm:w-9 sm:text-sm">
               BN
+              <span
+                aria-hidden="true"
+                className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-[#22C55E]"
+              />
             </span>
-            <span className="font-display text-lg font-extrabold tracking-tight text-[#F4F6F9] uppercase whitespace-nowrap sm:text-xl">
+            <span className="font-display text-[17px] font-bold tracking-tight text-[#F2F4F7] uppercase whitespace-nowrap sm:text-lg">
               Arena BN
             </span>
           </div>
 
-          {/* Center: Desktop Section Nav (Torneio | Elenco) */}
+          {/* Right: Desktop Segmented Nav */}
           <nav
             aria-label="Navegação principal"
-            className="hidden items-center gap-1 rounded-xl border border-white/[0.08] bg-[#13171F] p-1 md:flex"
+            className="hidden items-center gap-0.5 rounded-xl border border-white/[0.07] bg-white/[0.03] p-1 md:flex"
           >
             {navItems.map((item) => {
               const active = activeView === item.key;
@@ -162,10 +166,10 @@ export function App() {
                   type="button"
                   data-testid={`nav-${item.key}`}
                   onClick={() => setActiveView(item.key)}
-                  className={`inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-2 rounded-lg px-4 text-[13px] font-medium transition-colors whitespace-nowrap ${
+                  className={`inline-flex min-h-[36px] shrink-0 cursor-pointer items-center gap-2 rounded-lg px-4 text-[13px] transition-colors whitespace-nowrap ${
                     active
-                      ? 'bg-[#0A2518] font-semibold text-[#1CE86B]'
-                      : 'text-[#9AA4B2] hover:text-white'
+                      ? 'bg-white/[0.1] font-semibold text-white'
+                      : 'font-medium text-[#8B95A5] hover:text-[#E2E8F0]'
                   }`}
                 >
                   {item.icon}
@@ -174,28 +178,6 @@ export function App() {
               );
             })}
           </nav>
-
-          {/* Right: Ergonomic 1v1 | 2v2 | 3v3 Mode Switcher */}
-          <div
-            data-testid="header-mode-bar"
-            className="flex items-center gap-0.5 rounded-xl border border-white/[0.08] bg-[#141820] p-1 shrink-0"
-          >
-            {(['1v1', '2v2', '3v3'] as MatchMode[]).map((m) => (
-              <button
-                key={m}
-                type="button"
-                data-testid={`header-mode-${m}`}
-                onClick={() => handleChangeMode(m)}
-                className={`min-h-[36px] shrink-0 cursor-pointer rounded-lg px-3 font-mono-num text-xs font-bold transition-colors whitespace-nowrap ${
-                  mode === m
-                    ? 'bg-[#1CE86B] text-[#06130B]'
-                    : 'text-[#9AA4B2] hover:text-white'
-                }`}
-              >
-                {m}
-              </button>
-            ))}
-          </div>
         </div>
       </header>
 
@@ -217,10 +199,10 @@ export function App() {
         )}
       </main>
 
-      {/* Mobile Bottom Tab Bar (2 destinations: Torneio | Elenco) */}
+      {/* Minimalist Mobile Bottom Tab Bar */}
       <nav
         aria-label="Navegação móvel"
-        className="z-30 shrink-0 border-t border-white/[0.08] bg-[#0D1015]/98 px-4 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden"
+        className="z-30 shrink-0 border-t border-white/[0.07] bg-[#0A0C0F]/96 px-4 pt-1 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden"
       >
         <div className="grid grid-cols-2 gap-2">
           {navItems.map((item) => {
@@ -231,12 +213,16 @@ export function App() {
                 type="button"
                 data-testid={`mobile-nav-${item.key}`}
                 onClick={() => setActiveView(item.key)}
-                className={`flex min-h-[46px] cursor-pointer flex-col items-center justify-center gap-0.5 rounded-xl text-xs font-medium transition-colors ${
-                  active
-                    ? 'bg-[#0A2518] font-bold text-[#1CE86B]'
-                    : 'text-[#9AA4B2] hover:text-white'
+                className={`relative flex min-h-[48px] cursor-pointer flex-col items-center justify-center gap-1 rounded-xl text-[11px] font-medium transition-colors ${
+                  active ? 'text-white' : 'text-[#6E7887] hover:text-[#CBD5E1]'
                 }`}
               >
+                {active && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-0 h-[2px] w-8 rounded-full bg-[#22C55E]"
+                  />
+                )}
                 {item.icon}
                 <span>{item.label}</span>
               </button>

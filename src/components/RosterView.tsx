@@ -172,26 +172,21 @@ export const RosterView: React.FC<RosterViewProps> = ({ roster, onSaveRoster }) 
   const renderRankingCard = () => (
     <div
       data-testid="squad-ranking-card"
-      className="flex flex-col rounded-2xl border border-white/[0.08] bg-[#13171F] p-4 sm:p-5"
+      className="flex flex-col overflow-hidden rounded-2xl border border-white/[0.07] bg-[#101318]"
     >
-      <div className="flex items-baseline justify-between gap-2 border-b border-white/[0.06] pb-3.5">
-        <div>
-          <h2 className="font-display text-[17px] font-bold tracking-tight text-[#F4F6F9]">
-            Ranking Geral do Elenco
-          </h2>
-          <p
-            data-testid="squad-average-value"
-            className="mt-1 font-mono-num text-xs text-[#9AA4B2]"
-          >
-            Média do elenco: <span className="font-bold text-[#E4ECE7]">{squadAverage}</span>
-          </p>
-        </div>
-        <span className="font-mono-num text-xs font-semibold text-[#7A8494]">
-          {rankedRoster.length} jog.
+      <div className="flex items-baseline justify-between gap-2 border-b border-white/[0.06] px-4 py-3.5 sm:px-5">
+        <h2 className="font-display text-base font-bold tracking-tight text-[#F2F4F7]">
+          Ranking
+        </h2>
+        <span
+          data-testid="squad-average-value"
+          className="font-mono-num text-xs text-[#7F8A9A]"
+        >
+          Média {squadAverage}
         </span>
       </div>
 
-      <div className="mt-3 flex flex-col gap-1.5">
+      <div className="divide-y divide-white/[0.04]">
         {rankedRoster.map((item, rankIdx) => {
           const isSelected = item.player.id === current?.id;
           const pTheme = TIER_THEMES[item.tier];
@@ -204,38 +199,33 @@ export const RosterView: React.FC<RosterViewProps> = ({ roster, onSaveRoster }) 
                 setActiveId(item.player.id);
                 if (mobilePanel === 'ranking') setMobilePanel('edit');
               }}
-              className={`grid min-h-[46px] w-full cursor-pointer grid-cols-[26px_1fr_34px_78px_28px] items-center gap-2 rounded-xl border px-2.5 py-2 text-left transition-all ${
-                isSelected
-                  ? 'border-[#1CE86B]/70 bg-[#0B2318] shadow-[0_0_0_1px_rgba(28,232,107,0.22)]'
-                  : 'border-transparent hover:border-white/[0.08] hover:bg-white/[0.03]'
+              className={`grid min-h-[46px] w-full cursor-pointer grid-cols-[26px_1fr_34px_68px_28px] items-center gap-2 px-4 py-2 text-left transition-colors sm:px-5 ${
+                isSelected ? 'bg-white/[0.07]' : 'hover:bg-white/[0.03]'
               }`}
             >
               <span
-                className={`font-mono-num text-xs font-semibold ${
-                  isSelected ? 'text-[#1CE86B]' : 'text-[#8F99A8]'
+                className={`font-mono-num text-xs ${
+                  isSelected ? 'font-bold text-white' : 'text-[#6E7887]'
                 }`}
               >
                 {rankIdx + 1}º
               </span>
-              <span className="truncate font-display text-[14px] font-semibold text-[#F4F6F9]">
+              <span className="truncate text-sm font-medium text-[#F2F4F7]">
                 {item.player.name}
               </span>
-              <span className="text-center font-mono-num text-xs font-semibold text-[#9AA4B2]">
+              <span className="text-center font-mono-num text-[11px] text-[#7F8A9A]">
                 {getPositionShort(item.player.position)}
               </span>
-              <span
-                className="inline-flex items-center justify-center rounded-full border px-2 py-0.5 text-[10.5px] font-bold leading-none whitespace-nowrap"
-                style={{
-                  backgroundColor: pTheme.pillBg,
-                  borderColor: `${pTheme.badgeBorder}44`,
-                  color: pTheme.pillText,
-                }}
-              >
+              <span className="inline-flex items-center justify-end gap-1.5 text-[11px] text-[#9AA4B2] whitespace-nowrap">
+                <span
+                  className="h-1.5 w-1.5 shrink-0 rounded-full"
+                  style={{ backgroundColor: pTheme.badgeBg }}
+                />
                 {getOverallTierLabel(item.tier)}
               </span>
               <span
                 data-testid={`ranking-ovr-${item.player.id}`}
-                className="text-right font-mono-num text-[15px] font-extrabold text-white"
+                className="text-right font-mono-num text-sm font-bold text-white"
               >
                 {item.ovr}
               </span>
@@ -255,14 +245,14 @@ export const RosterView: React.FC<RosterViewProps> = ({ roster, onSaveRoster }) 
       {/* Section Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#1CE86B]/14 text-[#1CE86B]">
-            <TuneOvrIcon className="h-5 w-5" />
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-[#CBD5E1]">
+            <TuneOvrIcon className="h-4 w-4" />
           </div>
           <div className="min-w-0">
-            <h1 className="font-display text-[22px] font-bold tracking-tight text-[#F4F6F9] uppercase leading-none sm:text-3xl">
-              Elenco & Overall
+            <h1 className="font-display text-xl font-bold tracking-tight text-[#F2F4F7] leading-none sm:text-2xl">
+              Elenco
             </h1>
-            <p className="mt-1 font-mono-num text-xs text-[#9AA4B2]">
+            <p className="mt-1 font-mono-num text-xs text-[#7F8A9A]">
               {roster.length} jogadores · Média {squadAverage}
             </p>
           </div>
@@ -275,7 +265,7 @@ export const RosterView: React.FC<RosterViewProps> = ({ roster, onSaveRoster }) 
               data-testid="remove-player-btn"
               aria-label={`Remover ${current.name}`}
               onClick={() => handleRemovePlayer(current.id)}
-              className="flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-xl border border-[#F87171]/40 bg-[#271216] px-3.5 text-[13px] font-semibold text-[#FCA5A5] transition-colors hover:border-[#F87171]/70 hover:bg-[#38181E] whitespace-nowrap sm:px-4"
+              className="flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-xl border border-white/[0.08] px-3 text-xs font-medium text-[#8B95A5] transition-colors hover:border-[#F87171]/35 hover:bg-[#F87171]/10 hover:text-[#FCA5A5] whitespace-nowrap"
             >
               <CloseCrossIcon className="h-3.5 w-3.5" />
               <span>Remover</span>
@@ -287,18 +277,17 @@ export const RosterView: React.FC<RosterViewProps> = ({ roster, onSaveRoster }) 
               type="button"
               data-testid="add-player-btn"
               onClick={() => setShowNewPlayerModal(true)}
-              className="btn-emerald flex min-h-[44px] shrink-0 cursor-pointer items-center gap-1.5 rounded-xl px-4 text-[13px] font-bold tracking-[0.04em] uppercase whitespace-nowrap sm:gap-2 sm:px-4.5"
+              className="flex min-h-[40px] shrink-0 cursor-pointer items-center gap-1.5 rounded-xl bg-[#F2F4F7] px-4 text-xs font-semibold text-[#0A0C0F] transition-colors hover:bg-white whitespace-nowrap"
             >
-              <PlusCleanIcon className="h-4 w-4" />
+              <PlusCleanIcon className="h-3.5 w-3.5" />
               <span>Novo</span>
-              <span className="hidden sm:inline">Jogador</span>
             </button>
           )}
         </div>
       </div>
 
-      {/* Player Selector Strip (ranked order, auto-scrolls to active player) */}
-      <div className="street-scroll flex items-center gap-2 overflow-x-auto pb-1.5">
+      {/* Player Selector Strip */}
+      <div className="street-scroll flex items-center gap-1.5 overflow-x-auto pb-1">
         {rankedRoster.map(({ player: p, ovr: pOvr, tier: pTier }) => {
           const pTheme = TIER_THEMES[pTier];
           const isActive = p.id === current?.id;
@@ -311,16 +300,16 @@ export const RosterView: React.FC<RosterViewProps> = ({ roster, onSaveRoster }) 
               type="button"
               data-testid={`roster-player-${p.id}`}
               onClick={() => setActiveId(p.id)}
-              className={`flex min-h-[44px] shrink-0 cursor-pointer items-center gap-2 rounded-xl px-4 text-[13px] transition-all whitespace-nowrap ${
+              className={`flex min-h-[40px] shrink-0 cursor-pointer items-center gap-2 rounded-xl border px-3 text-xs transition-colors whitespace-nowrap ${
                 isActive
-                  ? 'btn-emerald font-bold'
-                  : 'border border-white/[0.08] bg-[#161B23] font-medium text-[#C6CFD9] hover:border-white/[0.2] hover:text-white'
+                  ? 'border-white/30 bg-[#F2F4F7] font-semibold text-[#0A0C0F]'
+                  : 'border-white/[0.07] bg-[#101318] font-medium text-[#9AA4B2] hover:border-white/[0.16] hover:text-white'
               }`}
             >
               <CountryFlagIcon code={p.nationality} size="xs" />
               <span>{p.name}</span>
               <span
-                className="font-mono-num rounded px-1.5 py-0.5 text-[11px] font-bold leading-none"
+                className="font-mono-num rounded px-1.5 py-0.5 text-[10.5px] font-bold leading-none"
                 style={{
                   backgroundColor: pTheme.badgeBg,
                   color: pTheme.badgeText,
@@ -333,28 +322,28 @@ export const RosterView: React.FC<RosterViewProps> = ({ roster, onSaveRoster }) 
         })}
       </div>
 
-      {/* Mobile Compact Summary + 3-Way Switcher (Editar | Ranking | Cartinha) */}
+      {/* Mobile Compact Summary + 3-Way Switcher */}
       {current && (
-        <div className="flex flex-col gap-3 rounded-2xl border border-white/[0.08] bg-[#13171F] p-3.5 sm:flex-row sm:items-center sm:justify-between lg:hidden">
+        <div className="flex flex-col gap-3 rounded-2xl border border-white/[0.07] bg-[#101318] p-3.5 sm:flex-row sm:items-center sm:justify-between lg:hidden">
           <div className="flex items-center gap-3 min-w-0">
             <span
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl font-mono-num text-[15px] font-black"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl font-mono-num text-sm font-extrabold"
               style={{ backgroundColor: tierTheme.badgeBg, color: tierTheme.badgeText }}
             >
               {ovr}
             </span>
             <div className="min-w-0">
-              <div className="truncate font-display text-[16px] font-bold leading-tight text-white">
+              <div className="truncate font-display text-[15px] font-bold leading-tight text-white">
                 {current.name}
               </div>
-              <div className="mt-0.5 font-mono-num text-xs text-[#9AA4B2]">
+              <div className="mt-0.5 font-mono-num text-xs text-[#7F8A9A]">
                 {getPositionShort(current.position)} · {getOverallTierLabel(tier)}
                 {currentBonus > 0 ? ` · +${currentBonus}` : ''}
               </div>
             </div>
           </div>
 
-          <div className="grid w-full grid-cols-3 gap-1 rounded-xl border border-white/[0.06] bg-[#0D1015] p-1 sm:inline-flex sm:w-auto sm:shrink-0">
+          <div className="grid w-full grid-cols-3 gap-0.5 rounded-xl border border-white/[0.07] bg-white/[0.03] p-1 sm:inline-flex sm:w-auto sm:shrink-0">
             {(
               [
                 ['edit', 'Editar'],
@@ -367,10 +356,10 @@ export const RosterView: React.FC<RosterViewProps> = ({ roster, onSaveRoster }) 
                 type="button"
                 data-testid={`mobile-roster-tab-${key}`}
                 onClick={() => setMobilePanel(key)}
-                className={`min-h-[42px] cursor-pointer rounded-lg px-3 text-[13px] font-bold transition-colors ${
+                className={`min-h-[38px] cursor-pointer rounded-lg px-3 text-xs font-medium transition-colors ${
                   mobilePanel === key
-                    ? 'bg-[#1CE86B] text-[#06130B]'
-                    : 'text-[#9AA4B2] hover:text-white'
+                    ? 'bg-white/[0.12] font-semibold text-white'
+                    : 'text-[#8B95A5] hover:text-white'
                 }`}
               >
                 {label}
@@ -383,41 +372,41 @@ export const RosterView: React.FC<RosterViewProps> = ({ roster, onSaveRoster }) 
       {/* Mobile Ranking View */}
       {mobilePanel === 'ranking' && <div className="lg:hidden">{renderRankingCard()}</div>}
 
-      {/* Main Editor Grid: 3-column on desktop xl so Card + Dynamic Sliders + 12-player Ranking Geral all shine above the fold */}
+      {/* Main Editor Grid */}
       {current && (
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[290px_1fr] xl:grid-cols-[276px_1fr_344px]">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[290px_1fr] xl:grid-cols-[276px_1fr_320px]">
           {/* Column 1: Live FIFA Card + Stat Summary + Radar */}
           <div
-            className={`flex-col items-center gap-4 rounded-2xl border border-white/[0.07] bg-[#13171F] p-4 sm:p-5 ${
+            className={`flex-col items-center gap-4 rounded-2xl border border-white/[0.07] bg-[#101318] p-4 sm:p-5 ${
               mobilePanel === 'card' ? 'flex' : 'hidden lg:flex'
             }`}
           >
             <FifaPlayerCard player={current} />
 
-            {/* Compact Stat Summary Panel (Matching Reference) */}
-            <div className="w-full rounded-xl border border-white/[0.07] bg-[#0D1016] p-3.5">
+            {/* Compact Stat Summary Panel */}
+            <div className="w-full rounded-xl border border-white/[0.06] bg-[#0D1014] p-3.5">
               <div className="flex items-start justify-between gap-2 border-b border-white/[0.06] pb-2.5">
                 <div>
                   <div className="flex items-baseline gap-2">
                     <span
                       data-testid="active-player-ovr"
-                      className="font-mono-num text-3xl font-extrabold leading-none text-white"
+                      className="font-mono-num text-3xl font-bold leading-none text-white"
                     >
                       {ovr}
                     </span>
-                    <span className="font-mono-num text-xs font-bold text-[#8F99A8]">
+                    <span className="font-mono-num text-xs font-semibold text-[#7F8A9A]">
                       {getPositionShort(current.position)}
                     </span>
                     {currentBonus > 0 && (
-                      <span className="rounded bg-[#1CE86B]/18 px-1.5 py-0.5 font-mono-num text-[10px] font-bold text-[#1CE86B]">
+                      <span className="font-mono-num text-xs font-semibold text-[#D4AF37]">
                         +{currentBonus}
                       </span>
                     )}
                   </div>
-                  <div className="mt-1 font-display text-sm font-bold text-[#F4F6F9]">
+                  <div className="mt-1 font-display text-sm font-bold text-[#F2F4F7]">
                     {current.name}
                   </div>
-                  <div className="text-[11px] text-[#7A8494]">
+                  <div className="text-[11px] text-[#7F8A9A]">
                     {getPositionFullLabel(current.position)}
                   </div>
                 </div>
@@ -481,18 +470,18 @@ export const RosterView: React.FC<RosterViewProps> = ({ roster, onSaveRoster }) 
             }`}
           >
             {/* Dynamic Position + Weighted Sliders + Craque Bonus Card */}
-            <div className="rounded-2xl border border-white/[0.07] bg-[#13171F] p-4 sm:p-6">
+            <div className="rounded-2xl border border-white/[0.07] bg-[#101318] p-4 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-white/[0.06] pb-3.5">
                 <div>
-                  <span className="font-display text-[15px] font-bold tracking-[0.04em] text-[#F4F6F9] uppercase sm:text-base">
-                    Posição (pesos dinâmicos)
+                  <span className="font-display text-base font-bold text-[#F2F4F7]">
+                    Atributos
                   </span>
-                  <p className="mt-1 text-xs text-[#9AA4B2]">
-                    {getPositionFullLabel(current.position)} · Overall ponderado estilo FIFA
+                  <p className="mt-0.5 text-xs text-[#7F8A9A]">
+                    {getPositionFullLabel(current.position)}
                   </p>
                 </div>
                 <span
-                  className="rounded-xl px-3.5 py-1.5 font-mono-num text-sm font-extrabold"
+                  className="rounded-lg px-3 py-1 font-mono-num text-xs font-bold"
                   style={{
                     backgroundColor: tierTheme.badgeBg,
                     color: tierTheme.badgeText,
@@ -502,8 +491,8 @@ export const RosterView: React.FC<RosterViewProps> = ({ roster, onSaveRoster }) 
                 </span>
               </div>
 
-              {/* 5 Dynamic Position Pills (RUA | ATA | MEI | ZAG | GOL) */}
-              <div className="mt-4 grid grid-cols-5 gap-1.5 rounded-2xl border border-white/[0.07] bg-[#0B0E14] p-1.5">
+              {/* 5 Dynamic Position Tabs */}
+              <div className="mt-4 grid grid-cols-5 gap-1 rounded-xl border border-white/[0.07] bg-white/[0.03] p-1">
                 {ALL_PLAYER_POSITIONS.map((pos) => {
                   const active = current.position === pos;
                   return (
@@ -512,16 +501,16 @@ export const RosterView: React.FC<RosterViewProps> = ({ roster, onSaveRoster }) 
                       type="button"
                       data-testid={`pos-btn-${getPositionShort(pos)}`}
                       onClick={() => updateCurrent((p) => ({ ...p, position: pos }))}
-                      className={`flex min-h-[46px] cursor-pointer flex-col items-center justify-center rounded-xl px-1.5 transition-all ${
+                      className={`flex min-h-[42px] cursor-pointer flex-col items-center justify-center rounded-lg px-1.5 transition-colors ${
                         active
-                          ? 'bg-[#1CE86B] font-bold text-[#06130B] shadow-[0_0_16px_rgba(28,232,107,0.28)]'
-                          : 'text-[#9AA4B2] hover:bg-white/[0.05] hover:text-white'
+                          ? 'bg-[#F2F4F7] font-bold text-[#0A0C0F]'
+                          : 'text-[#8B95A5] hover:bg-white/[0.06] hover:text-white'
                       }`}
                     >
-                      <span className="font-mono-num text-[13px] font-extrabold leading-none">
+                      <span className="font-mono-num text-xs font-bold leading-none">
                         {getPositionShort(pos)}
                       </span>
-                      <span className="mt-1 hidden text-[10.5px] leading-none opacity-85 sm:inline">
+                      <span className="mt-1 hidden text-[10px] leading-none opacity-75 sm:inline">
                         {pos === 'Zagueiro' ? 'Fixo' : pos}
                       </span>
                     </button>
@@ -529,27 +518,23 @@ export const RosterView: React.FC<RosterViewProps> = ({ roster, onSaveRoster }) 
                 })}
               </div>
 
-              {/* 6 Weighted Live Attribute Sliders (40-99) */}
-              <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-x-7 sm:gap-y-6">
+              {/* 6 Weighted Live Attribute Sliders */}
+              <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-x-7 sm:gap-y-5">
                 {dynamicAttrs.map(({ key, label, code, weightPercent }) => {
                   const val = current.stats[key];
-                  const statTier = getOverallTier(val);
-                  const statColor = TIER_THEMES[statTier].radarStroke;
                   return (
-                    <label key={key} className="flex flex-col gap-2.5">
-                      <div className="flex items-center justify-between text-[13px] sm:text-sm">
-                        <span className="flex items-center gap-2 font-medium text-[#E4ECE7]">
+                    <label key={key} className="flex flex-col gap-2">
+                      <div className="flex items-center justify-between text-[13px]">
+                        <span className="flex items-center gap-2 font-medium text-[#DCE2EA]">
                           <span data-testid={`stat-label-${key}`}>
                             {label} ({code})
                           </span>
                           <span
                             data-testid={`stat-weight-${key}`}
-                            className={`font-mono-num rounded-md px-1.5 py-0.5 text-[11px] font-bold ${
+                            className={`font-mono-num text-[11px] ${
                               weightPercent >= 25
-                                ? 'bg-[#1CE86B]/16 text-[#1CE86B]'
-                                : weightPercent === 0
-                                  ? 'bg-white/[0.04] text-[#647081]'
-                                  : 'bg-white/[0.06] text-[#9AA4B2]'
+                                ? 'font-semibold text-[#4ADE80]'
+                                : 'text-[#647082]'
                             }`}
                           >
                             {weightPercent}%
@@ -557,8 +542,7 @@ export const RosterView: React.FC<RosterViewProps> = ({ roster, onSaveRoster }) 
                         </span>
                         <span
                           data-testid={`stat-val-${key}`}
-                          className="font-mono-num text-base font-extrabold"
-                          style={{ color: statColor }}
+                          className="font-mono-num text-sm font-bold text-[#F2F4F7]"
                         >
                           {val}
                         </span>
@@ -583,18 +567,11 @@ export const RosterView: React.FC<RosterViewProps> = ({ roster, onSaveRoster }) 
                 })}
               </div>
 
-              {/* Optional Craque Bonus (+0 to +3, capped at 99) */}
+              {/* Optional Craque Bonus */}
               <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.06] pt-4">
-                <div>
-                  <span className="font-display text-[13px] font-bold tracking-[0.04em] text-[#E4ECE7] uppercase">
-                    Bônus de Craque
-                  </span>
-                  <p className="mt-0.5 text-xs text-[#9AA4B2]">
-                    Soma de 0 a +3 pontos no Overall final (máx. 99)
-                  </p>
-                </div>
+                <span className="text-sm font-medium text-[#DCE2EA]">Bônus de Craque</span>
 
-                <div className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.08] bg-[#0B0E14] p-1">
+                <div className="inline-flex items-center gap-0.5 rounded-xl border border-white/[0.07] bg-white/[0.03] p-1">
                   {CRAQUE_BONUS_OPTIONS.map((b) => {
                     const active = currentBonus === b;
                     return (
@@ -603,10 +580,10 @@ export const RosterView: React.FC<RosterViewProps> = ({ roster, onSaveRoster }) 
                         type="button"
                         data-testid={`craque-bonus-${b}`}
                         onClick={() => updateCurrent((p) => ({ ...p, craqueBonus: b }))}
-                        className={`min-h-[42px] min-w-[48px] cursor-pointer rounded-lg px-3 font-mono-num text-[13px] font-extrabold transition-colors ${
+                        className={`min-h-[38px] min-w-[44px] cursor-pointer rounded-lg px-3 font-mono-num text-xs font-semibold transition-colors ${
                           active
-                            ? 'bg-[#FACC15] text-[#1A1202] shadow-[0_0_14px_rgba(250,204,21,0.3)]'
-                            : 'text-[#9AA4B2] hover:bg-white/[0.06] hover:text-white'
+                            ? 'bg-[#F2F4F7] text-[#0A0C0F]'
+                            : 'text-[#8B95A5] hover:bg-white/[0.06] hover:text-white'
                         }`}
                       >
                         +{b}
@@ -618,16 +595,16 @@ export const RosterView: React.FC<RosterViewProps> = ({ roster, onSaveRoster }) 
             </div>
 
             {/* Identity Card */}
-            <div className="rounded-2xl border border-white/[0.07] bg-[#13171F] p-4 sm:p-6">
-              <div className="border-b border-white/[0.06] pb-3.5">
-                <span className="font-display text-[15px] font-bold tracking-[0.04em] text-[#E4ECE7] uppercase sm:text-base">
-                  Identidade do Jogador
+            <div className="rounded-2xl border border-white/[0.07] bg-[#101318] p-4 sm:p-6">
+              <div className="border-b border-white/[0.06] pb-3">
+                <span className="font-display text-base font-bold text-[#F2F4F7]">
+                  Perfil
                 </span>
               </div>
 
-              <div className="mt-4 grid grid-cols-[1fr_96px] gap-3.5 sm:grid-cols-[1fr_108px] sm:gap-4">
+              <div className="mt-4 grid grid-cols-[1fr_92px] gap-3.5 sm:grid-cols-[1fr_104px] sm:gap-4">
                 <label className="flex flex-col gap-1.5">
-                  <span className="text-xs font-medium text-[#9AA4B2]">Nome</span>
+                  <span className="text-xs font-medium text-[#7F8A9A]">Nome</span>
                   <input
                     type="text"
                     data-testid="edit-player-name-input"
@@ -641,12 +618,12 @@ export const RosterView: React.FC<RosterViewProps> = ({ roster, onSaveRoster }) 
                       }
                     }}
                     onBlur={() => commitName(nameDraft)}
-                    className="h-12 rounded-xl border border-white/[0.1] bg-[#0D1015] px-3.5 text-base font-medium text-[#F4F6F9] focus:border-[#1CE86B]/60 focus:outline-none sm:h-11 sm:text-sm"
+                    className="h-11 rounded-xl border border-white/[0.08] bg-[#0B0E12] px-3.5 text-sm font-medium text-[#F2F4F7] focus:border-white/[0.28] focus:outline-none"
                   />
                 </label>
 
                 <label className="flex flex-col gap-1.5">
-                  <span className="text-xs font-medium text-[#9AA4B2]">Número</span>
+                  <span className="text-xs font-medium text-[#7F8A9A]">Número</span>
                   <input
                     type="number"
                     inputMode="numeric"
@@ -661,7 +638,7 @@ export const RosterView: React.FC<RosterViewProps> = ({ roster, onSaveRoster }) 
                       }
                     }}
                     onBlur={() => commitNumber(numberDraft)}
-                    className="font-mono-num h-12 rounded-xl border border-white/[0.1] bg-[#0D1015] px-3 text-center text-base font-semibold text-[#F4F6F9] focus:border-[#1CE86B]/60 focus:outline-none sm:h-11 sm:text-sm"
+                    className="font-mono-num h-11 rounded-xl border border-white/[0.08] bg-[#0B0E12] px-3 text-center text-sm font-semibold text-[#F2F4F7] focus:border-white/[0.28] focus:outline-none"
                   />
                 </label>
               </div>
@@ -669,8 +646,8 @@ export const RosterView: React.FC<RosterViewProps> = ({ roster, onSaveRoster }) 
               <div className="mt-4 grid grid-cols-1 gap-3.5 border-t border-white/[0.06] pt-4 sm:grid-cols-3">
                 {/* País */}
                 <label className="flex flex-col gap-1.5">
-                  <span className="text-xs font-medium text-[#9AA4B2]">País</span>
-                  <div className="flex items-center gap-2 rounded-xl border border-white/[0.1] bg-[#0D1015] px-3">
+                  <span className="text-xs font-medium text-[#7F8A9A]">País</span>
+                  <div className="flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#0B0E12] px-3">
                     <CountryFlagIcon code={current.nationality} size="sm" />
                     <select
                       aria-label="País de origem do jogador"
@@ -681,10 +658,10 @@ export const RosterView: React.FC<RosterViewProps> = ({ roster, onSaveRoster }) 
                           nationality: e.target.value as CountryCode,
                         }))
                       }
-                      className="h-12 w-full cursor-pointer bg-transparent text-base text-[#F4F6F9] focus:outline-none sm:h-11 sm:text-sm"
+                      className="h-11 w-full cursor-pointer bg-transparent text-sm text-[#F2F4F7] focus:outline-none"
                     >
                       {COUNTRY_CODES.map((code) => (
-                        <option key={code} value={code} className="bg-[#0D1015] text-[#F4F6F9]">
+                        <option key={code} value={code} className="bg-[#0B0E12] text-[#F2F4F7]">
                           {COUNTRY_META[code].name}
                         </option>
                       ))}
@@ -694,11 +671,11 @@ export const RosterView: React.FC<RosterViewProps> = ({ roster, onSaveRoster }) 
 
                 {/* Tom de Pele */}
                 <label className="flex flex-col gap-1.5">
-                  <span className="text-xs font-medium text-[#9AA4B2]">Tom de Pele</span>
-                  <div className="flex items-center gap-2 rounded-xl border border-white/[0.1] bg-[#0D1015] px-3">
+                  <span className="text-xs font-medium text-[#7F8A9A]">Tom de Pele</span>
+                  <div className="flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#0B0E12] px-3">
                     <span
                       aria-hidden="true"
-                      className="h-4 w-4 shrink-0 rounded-full border border-white/20"
+                      className="h-3.5 w-3.5 shrink-0 rounded-full border border-white/20"
                       style={{ backgroundColor: current.appearance.skinColor }}
                     />
                     <select
@@ -711,10 +688,10 @@ export const RosterView: React.FC<RosterViewProps> = ({ roster, onSaveRoster }) 
                           appearance: { ...p.appearance, skinColor: e.target.value },
                         }))
                       }
-                      className="h-12 w-full cursor-pointer bg-transparent text-base text-[#F4F6F9] focus:outline-none sm:h-11 sm:text-sm"
+                      className="h-11 w-full cursor-pointer bg-transparent text-sm text-[#F2F4F7] focus:outline-none"
                     >
                       {SKIN_TONE_PRESETS.map((tone) => (
-                        <option key={tone.id} value={tone.hex} className="bg-[#0D1015] text-[#F4F6F9]">
+                        <option key={tone.id} value={tone.hex} className="bg-[#0B0E12] text-[#F2F4F7]">
                           {tone.label}
                         </option>
                       ))}
@@ -724,7 +701,7 @@ export const RosterView: React.FC<RosterViewProps> = ({ roster, onSaveRoster }) 
 
                 {/* Corte / Estilo */}
                 <label className="flex flex-col gap-1.5">
-                  <span className="text-xs font-medium text-[#9AA4B2]">Corte / Estilo</span>
+                  <span className="text-xs font-medium text-[#7F8A9A]">Estilo</span>
                   <select
                     data-testid="hair-style-select"
                     aria-label="Corte e estilo do jogador"
@@ -735,10 +712,10 @@ export const RosterView: React.FC<RosterViewProps> = ({ roster, onSaveRoster }) 
                         appearance: { ...p.appearance, hairStyle: e.target.value as HairStyle },
                       }))
                     }
-                    className="h-12 w-full cursor-pointer rounded-xl border border-white/[0.1] bg-[#0D1015] px-3 text-base text-[#F4F6F9] focus:border-[#1CE86B]/60 focus:outline-none sm:h-11 sm:text-sm"
+                    className="h-11 w-full cursor-pointer rounded-xl border border-white/[0.08] bg-[#0B0E12] px-3 text-sm text-[#F2F4F7] focus:border-white/[0.28] focus:outline-none"
                   >
                     {HAIR_STYLE_OPTIONS.map((opt) => (
-                      <option key={opt.id} value={opt.id} className="bg-[#0D1015] text-[#F4F6F9]">
+                      <option key={opt.id} value={opt.id} className="bg-[#0B0E12] text-[#F2F4F7]">
                         {opt.label}
                       </option>
                     ))}
@@ -746,16 +723,9 @@ export const RosterView: React.FC<RosterViewProps> = ({ roster, onSaveRoster }) 
                 </label>
               </div>
 
-              {/* Optional Real Player Portrait Photo Uploader (Matching Reference) */}
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-dashed border-white/[0.12] bg-[#0D1015]/80 px-4 py-3">
-                <div className="min-w-0">
-                  <div className="text-[13px] font-semibold text-[#E4ECE7]">
-                    Foto Real do Jogador (Opcional)
-                  </div>
-                  <div className="mt-0.5 text-xs text-[#8F99A8]">
-                    PNG sem fundo ou foto de retrato
-                  </div>
-                </div>
+              {/* Optional Photo Uploader */}
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.06] pt-4">
+                <span className="text-xs font-medium text-[#9AA4B2]">Foto do jogador</span>
                 <div className="flex items-center gap-2 shrink-0">
                   {current.appearance.photoUrl && (
                     <button
@@ -766,13 +736,13 @@ export const RosterView: React.FC<RosterViewProps> = ({ roster, onSaveRoster }) 
                           appearance: { ...p.appearance, photoUrl: undefined },
                         }))
                       }
-                      className="min-h-[42px] cursor-pointer rounded-xl border border-[#F87171]/35 bg-[#271216] px-3 text-xs font-semibold text-[#FCA5A5] hover:bg-[#38181E]"
+                      className="min-h-[38px] cursor-pointer rounded-lg border border-white/[0.08] px-3 text-xs font-medium text-[#FCA5A5] hover:bg-[#F87171]/10"
                     >
-                      Remover foto
+                      Remover
                     </button>
                   )}
-                  <label className="inline-flex min-h-[42px] cursor-pointer items-center justify-center rounded-xl border border-white/[0.14] bg-[#181E28] px-4 text-xs font-semibold text-white transition-colors hover:border-[#1CE86B]/50 hover:bg-[#1F2734]">
-                    <span>Escolher</span>
+                  <label className="inline-flex min-h-[38px] cursor-pointer items-center justify-center rounded-lg border border-white/[0.1] bg-white/[0.05] px-3.5 text-xs font-medium text-white transition-colors hover:bg-white/[0.1]">
+                    <span>Enviar foto</span>
                     <input
                       type="file"
                       accept="image/*"

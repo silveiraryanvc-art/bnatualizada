@@ -65,17 +65,17 @@ export const ArtilhariaBoard: React.FC<ArtilhariaBoardProps> = ({
   }, [sortedRows, metric]);
 
   return (
-    <div data-testid="artilharia-board" className="mx-auto flex w-full max-w-2xl flex-col gap-4">
-      {/* Metric Switcher */}
-      <div className="flex items-center justify-center">
-        <div className="inline-flex items-center gap-1 rounded-xl border border-white/[0.08] bg-[#101318] p-1">
+    <div data-testid="artilharia-board" className="mx-auto flex w-full max-w-2xl flex-col gap-5">
+      {/* Centered Metric Switcher (Gols | Assistências) */}
+      <div className="flex justify-center">
+        <div className="inline-flex items-center gap-1 rounded-2xl border border-white/[0.08] bg-[#10141B] p-1">
           <button
             type="button"
             data-testid="artilharia-metric-goals"
             onClick={() => setMetric('goals')}
-            className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg px-5 text-[13px] font-bold transition-colors whitespace-nowrap sm:text-sm ${
+            className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl px-5 text-sm font-bold transition-colors whitespace-nowrap sm:px-6 ${
               metric === 'goals'
-                ? 'bg-[#D9F928] text-[#0B0D10]'
+                ? 'bg-[#D9F928] text-[#090B0E]'
                 : 'text-[#9AA4B2] hover:text-white'
             }`}
           >
@@ -86,9 +86,9 @@ export const ArtilhariaBoard: React.FC<ArtilhariaBoardProps> = ({
             type="button"
             data-testid="artilharia-metric-assists"
             onClick={() => setMetric('assists')}
-            className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg px-5 text-[13px] font-bold transition-colors whitespace-nowrap sm:text-sm ${
+            className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl px-5 text-sm font-semibold transition-colors whitespace-nowrap sm:px-6 ${
               metric === 'assists'
-                ? 'bg-[#D9F928] text-[#0B0D10]'
+                ? 'bg-[#D9F928] font-bold text-[#090B0E]'
                 : 'text-[#9AA4B2] hover:text-white'
             }`}
           >
@@ -97,33 +97,33 @@ export const ArtilhariaBoard: React.FC<ArtilhariaBoardProps> = ({
         </div>
       </div>
 
-      {/* Broadcast Artilharia Poster Frame */}
-      <div className="relative overflow-hidden rounded-2xl border border-white/[0.1] bg-gradient-to-b from-[#11151D] via-[#0D1016] to-[#0A0D12] p-3.5 shadow-[0_20px_50px_rgba(0,0,0,0.55)] sm:p-6">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#D9F928]/[0.06] blur-3xl"
-        />
-
-        {/* Two-line Championship Headline */}
-        <div className="relative z-10 mb-3 text-center">
-          <div className="font-display text-lg font-black tracking-[0.04em] text-white uppercase leading-none sm:text-2xl">
-            {metric === 'goals' ? 'Artilharia do' : 'Garçons do'}
+      {/* Broadcast Poster Card */}
+      <div
+        className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-[#10141B] px-4 py-6 sm:px-7 sm:py-8"
+        style={{
+          backgroundImage:
+            'radial-gradient(circle at 82% 8%, rgba(217, 249, 40, 0.08) 0%, rgba(16, 20, 27, 0) 48%)',
+        }}
+      >
+        {/* Centered Stacked Poster Heading */}
+        <div className="mb-5 text-center sm:mb-6">
+          <div className="font-display text-lg font-extrabold tracking-[0.04em] text-[#F2F4F7] uppercase sm:text-[22px]">
+            {metric === 'goals' ? 'Artilharia do' : 'Assistências do'}
           </div>
-          <div className="mt-1 font-display text-2xl font-black tracking-[0.02em] text-[#D9F928] uppercase leading-none sm:text-4xl">
+          <h2 className="mt-0.5 font-display text-2xl font-black tracking-[0.02em] text-[#D9F928] uppercase sm:text-[32px] leading-tight">
             {tournament.name}
-          </div>
+          </h2>
         </div>
 
-        {/* Column Header ("GOLS" / "ASS") */}
-        <div className="relative z-10 mb-1.5 grid grid-cols-[1fr_58px] items-end gap-2 sm:grid-cols-[1fr_72px] sm:gap-2.5">
-          <div />
-          <div className="text-center font-display text-xs font-extrabold tracking-[0.08em] text-[#E6EBF2] uppercase">
+        {/* Column Header aligned over the right yellow score tiles */}
+        <div className="mb-2 flex justify-end">
+          <span className="w-[62px] text-center font-display text-[11px] font-extrabold tracking-[0.08em] text-[#F2F4F7] uppercase sm:w-[72px] sm:text-xs">
             {metric === 'goals' ? 'Gols' : 'Ass'}
-          </div>
+          </span>
         </div>
 
-        {/* Rows List */}
-        <div className="relative z-10 flex flex-col gap-2">
+        {/* Capsule Rows + Right Volt Score Blocks */}
+        <div className="flex flex-col gap-3">
           {sortedRows.map((row, idx) => {
             const rankNum = displayRanks[idx];
             const player = rosterMap.get(row.playerId);
@@ -146,39 +146,41 @@ export const ArtilhariaBoard: React.FC<ArtilhariaBoardProps> = ({
                   onClick={() =>
                     setSelectedPlayerId((prev) => (prev === row.playerId ? null : row.playerId))
                   }
-                  className="group grid w-full cursor-pointer grid-cols-[1fr_58px] items-stretch gap-2 text-left sm:grid-cols-[1fr_72px] sm:gap-2.5"
+                  className="group flex w-full cursor-pointer items-stretch gap-2.5 text-left transition-transform active:scale-[0.99] sm:gap-3"
                 >
-                  {/* Dark Broadcast Capsule */}
+                  {/* Bordered Player Capsule */}
                   <div
-                    className={`flex min-h-[60px] items-center justify-between gap-2.5 rounded-xl border-2 px-3.5 py-2.5 transition-all sm:min-h-[66px] sm:gap-3 sm:px-4 ${
+                    className={`flex flex-1 min-w-0 items-center justify-between gap-3 rounded-2xl border-2 px-3.5 py-2.5 transition-colors sm:px-5 sm:py-3 ${
                       isExpanded
-                        ? 'border-[#D9F928] bg-gradient-to-r from-[#1E242E] via-[#151A22] to-[#1F2718]'
-                        : 'border-white/75 bg-gradient-to-r from-[#1A1F28] via-[#13171F] to-[#1E2430] group-hover:border-[#D9F928]/85'
+                        ? 'border-[#D9F928]/80 bg-[#141A21]'
+                        : 'border-[#DCE2EA]/80 bg-[#0D1219] group-hover:border-white group-hover:bg-[#131922]'
                     }`}
                   >
-                    <div className="flex items-center gap-2.5 min-w-0 sm:gap-3.5">
-                      <span className="w-7 shrink-0 font-display text-[22px] font-black leading-none text-[#D9F928] sm:w-9 sm:text-[28px]">
+                    <div className="flex items-center gap-3 min-w-0 sm:gap-4">
+                      {/* Rank */}
+                      <span className="w-7 shrink-0 font-display text-lg font-black text-[#D9F928] sm:w-8 sm:text-xl">
                         {rankNum !== null ? `${rankNum}.` : ''}
                       </span>
 
+                      {/* Name + Flag + Club */}
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
-                          <span className="truncate font-display text-[15px] font-extrabold tracking-[0.02em] text-white uppercase leading-tight sm:text-lg">
+                          <span className="truncate font-display text-[15px] font-extrabold tracking-[0.02em] text-[#F2F4F7] uppercase leading-tight sm:text-lg">
                             {row.playerName}
                           </span>
                           <CountryFlagIcon code={player?.nationality ?? 'BR'} size="xs" />
                         </div>
-                        <div className="mt-0.5 truncate font-mono-num text-xs text-[#9AA4B2]">
-                          {roundSummary ? (
-                            <span className="text-[#D9F928]/90">{roundSummary}</span>
-                          ) : (
-                            <span>{row.teamFullName}</span>
+                        <div className="mt-0.5 truncate text-xs text-[#8B95A5] sm:text-[13px]">
+                          <span>{row.teamFullName}</span>
+                          {roundSummary && (
+                            <span className="font-mono-num text-[#B6C0CE]"> · {roundSummary}</span>
                           )}
                         </div>
                       </div>
                     </div>
 
-                    <div className="flex shrink-0 items-center">
+                    {/* Club Crest */}
+                    <div className="shrink-0">
                       <ClubShieldBadge
                         shortName={row.teamName}
                         clubName={row.teamFullName}
@@ -188,85 +190,73 @@ export const ArtilhariaBoard: React.FC<ArtilhariaBoardProps> = ({
                     </div>
                   </div>
 
-                  {/* Volt-Yellow Chunky Score Box */}
-                  <div className="flex items-center justify-center rounded-xl bg-[#D9F928] font-display text-[28px] font-black tracking-tight tabular-nums leading-none text-[#0B0D10] shadow-[0_4px_16px_rgba(217,249,40,0.22)] transition-transform group-hover:scale-[1.03] sm:text-[34px]">
+                  {/* Bold Volt Score Block */}
+                  <div className="flex w-[62px] shrink-0 items-center justify-center rounded-2xl bg-[#D9F928] font-mono-num text-[26px] font-black leading-none text-[#090B0E] sm:w-[72px] sm:text-[30px]">
                     {value}
                   </div>
                 </button>
 
-                {/* Clean Per-Round / Per-Match History Drawer (no manual form clutter) */}
+                {/* Expandable Match Log Drawer */}
                 {isExpanded && (
                   <div
                     data-testid={`artilharia-detail-${row.playerId}`}
-                    className="rounded-xl border border-[#D9F928]/35 bg-[#0E1218] p-3.5"
+                    className="rounded-2xl border border-white/[0.08] bg-[#0B0F15] px-4 py-3 sm:px-5"
                   >
-                    <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] pb-2">
-                      <div className="flex items-center gap-2 min-w-0">
-                        <ClubShieldBadge
-                          shortName={row.teamName}
-                          clubName={row.teamFullName}
-                          color={row.teamColor}
-                          size="xs"
-                        />
-                        <span className="truncate font-display text-xs font-bold text-white uppercase sm:text-sm">
-                          {row.playerName} · {row.teamFullName}
-                        </span>
-                      </div>
+                    <div className="mb-2 flex items-center justify-between gap-2">
+                      <span className="text-xs font-medium text-[#8B95A5]">
+                        Histórico de {row.playerName}
+                      </span>
                       <button
                         type="button"
                         onClick={() => setSelectedPlayerId(null)}
                         aria-label="Fechar"
-                        className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border border-white/[0.08] bg-[#161B23] text-[#9AA4B2] hover:text-white"
+                        className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg text-[#7F8A9A] transition-colors hover:bg-white/[0.06] hover:text-white"
                       >
                         <CloseCrossIcon className="h-3.5 w-3.5" />
                       </button>
                     </div>
 
-                    <div className="mt-2.5">
-                      {row.matchLogs.length === 0 ? (
-                        <div className="py-2 text-center text-xs text-[#7A8494]">
-                          Sem registros
-                        </div>
-                      ) : (
-                        <div className="flex flex-col gap-1.5">
-                          {row.matchLogs.map((log) => (
-                            <div
-                              key={log.id}
-                              className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/[0.06] bg-[#151A22] px-3 py-2 text-xs"
-                            >
-                              <div className="flex items-center gap-2 min-w-0">
-                                <span className="shrink-0 rounded bg-[#D9F928]/15 px-2 py-0.5 font-mono-num text-[10px] font-bold text-[#D9F928]">
-                                  R{log.round}
-                                </span>
-                                <span className="truncate text-[#E4ECE7]">{log.matchLabel}</span>
-                              </div>
-
-                              <div className="flex items-center gap-2 shrink-0">
-                                {log.goals > 0 && (
-                                  <span className="font-mono-num font-semibold text-[#1CE86B]">
-                                    {log.goals} {log.goals === 1 ? 'gol' : 'gols'}
-                                  </span>
-                                )}
-                                {log.assists > 0 && (
-                                  <span className="font-mono-num font-semibold text-[#93C5FD]">
-                                    {log.assists} ass
-                                  </span>
-                                )}
-                                {log.source === 'fixture' && log.fixtureId && (
-                                  <button
-                                    type="button"
-                                    onClick={() => onOpenFixtureEditor(log.fixtureId!)}
-                                    className="cursor-pointer rounded-md border border-white/[0.1] bg-[#0D1015] px-2 py-0.5 text-[10px] font-medium text-[#C6CFD9] hover:border-[#1CE86B]/50 hover:text-[#1CE86B]"
-                                  >
-                                    Editar jogo
-                                  </button>
-                                )}
-                              </div>
+                    {row.matchLogs.length === 0 ? (
+                      <div className="py-2 text-xs text-[#647082]">Sem registros</div>
+                    ) : (
+                      <div className="divide-y divide-white/[0.05]">
+                        {row.matchLogs.map((log) => (
+                          <div
+                            key={log.id}
+                            className="flex flex-wrap items-center justify-between gap-2 py-2 text-xs"
+                          >
+                            <div className="flex items-center gap-2 min-w-0">
+                              <span className="shrink-0 font-mono-num font-semibold text-[#D9F928]">
+                                R{log.round}
+                              </span>
+                              <span className="truncate text-[#DCE2EA]">{log.matchLabel}</span>
                             </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
+
+                            <div className="flex items-center gap-2.5 shrink-0">
+                              {log.goals > 0 && (
+                                <span className="font-mono-num font-semibold text-[#D9F928]">
+                                  {log.goals} {log.goals === 1 ? 'gol' : 'gols'}
+                                </span>
+                              )}
+                              {log.assists > 0 && (
+                                <span className="font-mono-num font-medium text-[#CBD5E1]">
+                                  {log.assists} ass
+                                </span>
+                              )}
+                              {log.source === 'fixture' && log.fixtureId && (
+                                <button
+                                  type="button"
+                                  onClick={() => onOpenFixtureEditor(log.fixtureId!)}
+                                  className="cursor-pointer rounded-md border border-white/[0.12] px-2.5 py-1 text-[11px] font-semibold text-[#E2E8F0] transition-colors hover:border-white/30 hover:text-white"
+                                >
+                                  Editar
+                                </button>
+                              )}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 )}
               </div>

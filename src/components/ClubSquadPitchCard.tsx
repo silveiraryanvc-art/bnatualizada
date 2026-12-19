@@ -107,8 +107,8 @@ const MiniFcPlayerCard: React.FC<{
         <FifaPlayerCard player={player} team={team} compact />
       </div>
 
-      {/* Clean Position Tag Underneath Card (Matching Reference ATA / ZAG / MEI) */}
-      <span className="mt-2 rounded-full border border-[#1CE86B]/35 bg-[#0A1411]/95 px-3.5 py-0.5 font-mono-num text-[11px] font-extrabold tracking-[0.12em] text-[#4ADE80] shadow-md transition-colors group-hover:border-[#1CE86B] group-hover:bg-[#0D2719] group-hover:text-white">
+      {/* Clean Position Tag Underneath Card */}
+      <span className="mt-2 font-mono-num text-[11px] font-semibold tracking-[0.12em] text-[#9AA4B2] transition-colors group-hover:text-white">
         {posShort}
       </span>
     </button>
@@ -143,25 +143,25 @@ const EmptyFcSlotCard: React.FC<{
       <svg viewBox="0 0 220 314" className="block h-auto w-full">
         <path
           d="M110 10 C138 10 162 20 186 27 Q200 31 200 47 L200 229 C200 258 164 281 110 301 C56 281 20 258 20 229 L20 47 Q20 31 34 27 C58 20 82 10 110 10 Z"
-          fill={isUrgent ? 'rgba(248,113,113,0.12)' : 'rgba(28,232,107,0.07)'}
-          stroke={isUrgent ? 'rgba(248,113,113,0.65)' : 'rgba(28,232,107,0.45)'}
-          strokeWidth="3.5"
-          strokeDasharray="10 8"
+          fill={isUrgent ? 'rgba(248,113,113,0.08)' : 'rgba(255,255,255,0.025)'}
+          stroke={isUrgent ? 'rgba(248,113,113,0.48)' : 'rgba(255,255,255,0.22)'}
+          strokeWidth="3"
+          strokeDasharray="9 8"
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-2 text-center">
         <span
-          className={`flex h-10 w-10 items-center justify-center rounded-full border transition-colors ${
+          className={`flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${
             isUrgent
-              ? 'border-[#F87171]/60 bg-[#35171D] text-[#FCA5A5] group-hover:bg-[#F87171] group-hover:text-[#180A0C]'
-              : 'border-[#1CE86B]/55 bg-[#0A2719] text-[#1CE86B] group-hover:bg-[#1CE86B] group-hover:text-[#06130B]'
+              ? 'border-[#F87171]/45 bg-[#2A1418] text-[#FCA5A5] group-hover:bg-[#F87171] group-hover:text-[#180A0C]'
+              : 'border-white/[0.18] bg-white/[0.06] text-[#D8E0EA] group-hover:border-white group-hover:bg-white group-hover:text-[#0A0C0F]'
           }`}
         >
-          <PlusCleanIcon className="h-5 w-5" />
+          <PlusCleanIcon className="h-4 w-4" />
         </span>
         <span
-          className={`font-display text-xs font-bold tracking-[0.06em] uppercase ${
-            isUrgent ? 'text-[#FCA5A5]' : 'text-[#86EFAC]'
+          className={`text-[11px] font-medium tracking-[0.04em] ${
+            isUrgent ? 'text-[#FCA5A5]' : 'text-[#A6B1C0]'
           }`}
         >
           Adicionar
@@ -169,13 +169,7 @@ const EmptyFcSlotCard: React.FC<{
       </div>
     </div>
 
-    <span
-      className={`mt-1.5 rounded-full border px-3 py-0.5 font-mono-num text-[10px] font-bold tracking-[0.08em] uppercase ${
-        isUrgent
-          ? 'border-[#F87171]/45 bg-[#2A1116] text-[#FCA5A5]'
-          : 'border-white/15 bg-[#0B1410] text-[#8F99A8]'
-      }`}
-    >
+    <span className="mt-2 font-mono-num text-[10px] font-medium tracking-[0.08em] text-[#6E7887] uppercase">
       Vaga
     </span>
   </button>
@@ -213,14 +207,14 @@ export const ClubSquadPitchCard: React.FC<ClubSquadPitchCardProps> = ({
   return (
     <div
       data-testid={`draft-team-card-${team.id}`}
-      className={`flex flex-col overflow-hidden rounded-2xl border transition-all ${
+      className={`flex flex-col overflow-hidden rounded-2xl border transition-colors ${
         needsPlayer
-          ? 'border-[#F87171]/55 bg-[#170F12]'
-          : 'border-white/[0.1] bg-[#11151C]'
+          ? 'border-[#F87171]/35 bg-[#140F12]'
+          : 'border-white/[0.07] bg-[#101318]'
       }`}
     >
-      {/* Top Club Crest + Prominent GER Overall Shield Header */}
-      <div className="flex items-center justify-between gap-3 border-b border-white/[0.07] bg-[#0D1117] px-4 py-3.5 sm:px-5">
+      {/* Top Club Crest + GER Overall Shield Header */}
+      <div className="flex items-center justify-between gap-3 border-b border-white/[0.06] bg-[#0D1014] px-4 py-3.5 sm:px-5">
         <div className="flex items-center gap-3 min-w-0">
           <ClubShieldBadge
             shortName={team.shortName}
@@ -229,19 +223,19 @@ export const ClubSquadPitchCard: React.FC<ClubSquadPitchCardProps> = ({
             size="md"
           />
 
-          <span aria-hidden="true" className="h-9 w-px shrink-0 bg-white/[0.12]" />
+          <span aria-hidden="true" className="h-8 w-px shrink-0 bg-white/[0.08]" />
 
           <ClubGerShieldBadge rating={avgOvr} isEmpty={needsPlayer} />
 
           <div className="min-w-0 pl-0.5">
             <span
-              className="block truncate font-display text-[17px] font-extrabold leading-tight tracking-tight uppercase sm:text-lg"
+              className="block truncate font-display text-[17px] font-bold leading-tight tracking-tight uppercase sm:text-lg"
               style={{ color: readableColor }}
             >
               {team.name}
             </span>
-            <span className="mt-0.5 block font-mono-num text-xs font-medium text-[#8F99A8]">
-              {players.length}/{teamSize} {players.length === 1 ? 'jogador' : 'jogadores'}
+            <span className="mt-0.5 block font-mono-num text-xs text-[#7F8A9A]">
+              {players.length}/{teamSize}
             </span>
           </div>
         </div>
@@ -251,37 +245,37 @@ export const ClubSquadPitchCard: React.FC<ClubSquadPitchCardProps> = ({
             type="button"
             aria-label={`Remover ${team.name}`}
             onClick={onRemoveClub}
-            className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-[#F87171]/30 bg-[#231216] text-[#FCA5A5] transition-colors hover:border-[#F87171]/60 hover:bg-[#35171D]"
+            className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl text-[#6E7887] transition-colors hover:bg-white/[0.06] hover:text-[#F87171]"
           >
             <CloseCrossIcon className="h-4 w-4" />
           </button>
         )}
       </div>
 
-      {/* Pitch Stage with Full-Detail Realistic Player Cards */}
-      <div className="relative overflow-hidden bg-gradient-to-b from-[#08100C] via-[#102619] to-[#173623] px-3 pb-4 pt-5 sm:px-5 sm:pb-5 sm:pt-6">
+      {/* Quiet Nocturnal Turf Stage */}
+      <div className="relative overflow-hidden bg-gradient-to-b from-[#0C120F] via-[#0F1B15] to-[#13231A] px-3 pb-4 pt-5 sm:px-5 sm:pb-5 sm:pt-6">
         <svg
           aria-hidden="true"
           viewBox="0 0 360 170"
           preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-0 h-full w-full opacity-55"
+          className="pointer-events-none absolute inset-0 h-full w-full opacity-28"
         >
-          <rect x="0" y="34" width="360" height="32" fill="rgba(255,255,255,0.025)" />
-          <rect x="0" y="98" width="360" height="34" fill="rgba(255,255,255,0.025)" />
-          <line x1="0" y1="30" x2="360" y2="30" stroke="rgba(28,232,107,0.18)" strokeWidth="1" />
+          <rect x="0" y="34" width="360" height="32" fill="rgba(255,255,255,0.03)" />
+          <rect x="0" y="98" width="360" height="34" fill="rgba(255,255,255,0.03)" />
+          <line x1="0" y1="30" x2="360" y2="30" stroke="rgba(255,255,255,0.14)" strokeWidth="1" />
           <polygon
             points="100,30 260,30 290,94 70,94"
             fill="none"
-            stroke="rgba(255,255,255,0.12)"
-            strokeWidth="1.2"
+            stroke="rgba(255,255,255,0.14)"
+            strokeWidth="1"
           />
           <path
             d="M142 94 A42 22 0 0 0 218 94"
             fill="none"
-            stroke="rgba(255,255,255,0.12)"
-            strokeWidth="1.2"
+            stroke="rgba(255,255,255,0.14)"
+            strokeWidth="1"
           />
-          <line x1="0" y1="168" x2="360" y2="168" stroke="rgba(28,232,107,0.16)" strokeWidth="1" />
+          <line x1="0" y1="168" x2="360" y2="168" stroke="rgba(255,255,255,0.1)" strokeWidth="1" />
         </svg>
 
         <div
@@ -314,10 +308,6 @@ export const ClubSquadPitchCard: React.FC<ClubSquadPitchCardProps> = ({
               />
             );
           })}
-        </div>
-
-        <div className="relative z-10 mt-4 text-center font-mono-num text-[11px] font-medium tracking-[0.04em] text-[#A2CEB1] uppercase">
-          Toque na cartinha para trocar, remover ou adicionar
         </div>
       </div>
     </div>

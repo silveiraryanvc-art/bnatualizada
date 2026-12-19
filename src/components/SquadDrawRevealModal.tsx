@@ -87,17 +87,17 @@ export const SquadDrawRevealModal: React.FC<SquadDrawRevealModalProps> = ({
       className="fixed inset-0 z-50 flex flex-col items-center justify-between overflow-hidden bg-[#06080B]/95 px-4 py-6 backdrop-blur-md sm:py-8"
       style={{
         backgroundImage: showClub
-          ? `radial-gradient(circle at 50% 56%, ${currentTeam.color}3D 0%, rgba(6,8,11,0.96) 62%)`
-          : 'radial-gradient(circle at 50% 45%, rgba(28,232,107,0.12) 0%, rgba(6,8,11,0.97) 60%)',
+          ? `radial-gradient(circle at 50% 56%, ${currentTeam.color}2E 0%, rgba(10,12,15,0.97) 64%)`
+          : 'radial-gradient(circle at 50% 45%, rgba(255,255,255,0.04) 0%, rgba(10,12,15,0.98) 60%)',
       }}
       onClick={handleStepForward}
     >
       {/* Top Progress Strip + Skip */}
       <div className="flex w-full max-w-xl items-center justify-between gap-4">
         <div className="flex flex-1 flex-col gap-1.5">
-          <div className="flex items-center justify-between font-mono-num text-[11px] font-bold tracking-[0.12em] text-[#9AA4B2] uppercase">
+          <div className="flex items-center justify-between font-mono-num text-[11px] font-semibold tracking-[0.12em] text-[#8B95A5] uppercase">
             <span>Sorteio de Elenco</span>
-            <span className="text-[#1CE86B]">
+            <span className="text-[#F2F4F7]">
               {teamIdx + 1} / {total}
             </span>
           </div>
@@ -107,10 +107,10 @@ export const SquadDrawRevealModal: React.FC<SquadDrawRevealModalProps> = ({
                 key={t.id}
                 className={`h-1 flex-1 rounded-full transition-colors duration-200 ${
                   idx < teamIdx
-                    ? 'bg-[#1CE86B]'
+                    ? 'bg-[#22C55E]'
                     : idx === teamIdx
-                      ? 'bg-white'
-                      : 'bg-white/15'
+                      ? 'bg-[#F2F4F7]'
+                      : 'bg-white/12'
                 }`}
               />
             ))}
@@ -137,7 +137,7 @@ export const SquadDrawRevealModal: React.FC<SquadDrawRevealModalProps> = ({
       >
         {/* Phase 1: Players burst onto stage first */}
         <div className="flex w-full flex-col items-center gap-3">
-          <span className="font-mono-num text-[11px] font-bold tracking-[0.18em] text-[#1CE86B] uppercase">
+          <span className="font-mono-num text-[11px] font-semibold tracking-[0.16em] text-[#8B95A5] uppercase">
             {players.length === 1 ? 'Jogador Sorteado' : 'Jogadores Sorteados'}
           </span>
 
@@ -151,13 +151,13 @@ export const SquadDrawRevealModal: React.FC<SquadDrawRevealModalProps> = ({
                 <div
                   key={p.id}
                   style={{ animationDelay: `${idx * 55}ms` }}
-                  className="animate-draw-player flex items-center gap-2.5 rounded-2xl border border-white/15 bg-[#121720]/95 px-4 py-2.5 shadow-[0_12px_32px_rgba(0,0,0,0.65)] sm:px-5 sm:py-3"
+                  className="animate-draw-player flex items-center gap-2.5 rounded-2xl border border-white/[0.1] bg-[#101318]/95 px-4 py-2.5 shadow-[0_12px_32px_rgba(0,0,0,0.65)] sm:px-5 sm:py-3"
                 >
                   <CountryFlagIcon code={p.nationality} size="sm" />
-                  <span className="font-display text-xl font-extrabold tracking-tight text-white uppercase sm:text-3xl">
+                  <span className="font-display text-xl font-extrabold tracking-tight text-[#F2F4F7] uppercase sm:text-3xl">
                     {p.name}
                   </span>
-                  <span className="font-mono-num rounded-lg bg-[#1CE86B]/18 px-2 py-0.5 text-xs font-bold text-[#1CE86B] sm:text-sm">
+                  <span className="font-mono-num rounded-lg bg-white/[0.08] px-2 py-0.5 text-xs font-bold text-[#CBD5E1] sm:text-sm">
                     {ovr}
                   </span>
                 </div>

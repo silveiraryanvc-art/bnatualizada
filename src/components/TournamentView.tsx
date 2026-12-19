@@ -33,7 +33,8 @@ import type {
   TournamentState,
   TournamentTeam,
 } from '../game/types';
-import arenaHeroBanner from '../assets/images/arena_bn_hero_banner_1797612322624.jpg';
+import modeKnockoutTrophy from '../assets/images/mode_knockout_trophy_1797698555856.jpg';
+import modeLeaguePitch from '../assets/images/mode_league_pitch_1797698553597.jpg';
 import { ArtilhariaBoard } from './ArtilhariaBoard';
 import { AttendancePanel } from './AttendancePanel';
 import { BracketDrawModal } from './BracketDrawModal';
@@ -155,8 +156,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   } | null>(null);
   // Dramatic rapid "Sortear Elenco" reveal overlay
   const [drawRevealTeams, setDrawRevealTeams] = useState<TournamentTeam[] | null>(null);
+  const [hasDrawnSquads, setHasDrawnSquads] = useState(false);
 
   const lastSyncedModeRef = useRef<MatchMode>(mode);
+  const teamsSectionRef = useRef<HTMLDivElement | null>(null);
 
   /* ----------------------------- Active Hub State ---------------------------- */
   const [activeTab, setActiveTab] = useState<HubTab>('primary');
@@ -393,10 +396,12 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   };
 
   const handleReshufflePlayers = () => {
+    if (presentRoster.length < 2) return;
     const nextSeed = seedCounter + 13;
     setSeedCounter(nextSeed);
     const drawn = rebuildDraftTeams(selectedClubIds, mode, nextSeed, userClubId);
     if (drawn.length > 0) {
+      setHasDrawnSquads(true);
       setDrawRevealTeams(drawn);
     }
   };
@@ -619,7 +624,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
           >
             <span className="max-w-full truncate font-medium">{scorer.name}</span>
             <span
-              className="inline-flex shrink-0 flex-wrap items-center gap-0.5 text-[#1CE86B]"
+              className="inline-flex shrink-0 flex-wrap items-center gap-0.5 text-[#22C55E]"
               aria-label={`${scorer.count} ${scorer.count === 1 ? 'gol' : 'gols'}`}
             >
               {Array.from({ length: scorer.count }).map((_, ballIdx) => (
@@ -645,109 +650,142 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
         aria-label="Configurar Torneio"
         className="mx-auto flex w-full max-w-5xl flex-col gap-5 sm:gap-6"
       >
-        {/* Cinematic Floodlit Arena Hero Banner */}
-        <div
-          data-testid="setup-hero-banner"
-          className="relative overflow-hidden rounded-3xl border border-white/[0.1] bg-[#080C14] shadow-[0_18px_50px_rgba(0,0,0,0.45)]"
-        >
-          <img
-            src={arenaHeroBanner}
-            alt="Campo de futebol Society iluminado à noite na Arena BN"
-            className="absolute inset-0 h-full w-full object-cover object-[center_72%]"
-          />
-          {/* Deep Left & Bottom Broadcast Gradient Scrim for AAA Text Contrast */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#060A11]/92 via-[#060A11]/62 to-[#060A11]/12"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#060A11]/85 via-transparent to-transparent"
-          />
-
-          <div className="relative z-10 flex min-h-[190px] flex-col justify-between gap-5 p-5 sm:min-h-[228px] sm:flex-row sm:items-end sm:p-8">
-            <div className="flex max-w-xl flex-col gap-2">
-              <div className="inline-flex w-fit items-center gap-2 font-mono-num text-xs font-bold tracking-[0.14em] text-[#1CE86B] uppercase">
-                <TrophyBracketIcon className="h-4 w-4" />
-                <span>Arena BN · Dia de Pelada</span>
-              </div>
-              <h1 className="font-display text-[30px] font-black leading-[1.02] tracking-tight text-white uppercase drop-shadow-[0_2px_16px_rgba(0,0,0,0.65)] sm:text-[42px]">
-                Monte o Torneio
-              </h1>
-              <p className="font-mono-num text-[13px] font-medium text-[#D6DFE9] sm:text-sm">
-                {presentRoster.length} confirmados · {selectedClubIds.length} clubes ·{' '}
-                {mode.toUpperCase()}
-              </p>
-            </div>
-
-            <button
-              type="button"
-              data-testid="start-tournament-btn"
-              disabled={!canStartTournament}
-              onClick={handleStartTournament}
-              className={`flex min-h-[50px] w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-2xl px-6 font-display text-[15px] font-extrabold tracking-[0.04em] uppercase whitespace-nowrap transition-transform active:scale-[0.98] sm:w-auto sm:px-7 ${
-                canStartTournament
-                  ? 'btn-emerald shadow-[0_10px_28px_rgba(28,232,107,0.38)]'
-                  : 'cursor-not-allowed bg-[#1A2029]/90 text-[#6B7A72]'
-              }`}
-            >
-              <PlayCleanIcon className="h-4 w-4" />
-              Iniciar Campeonato
-            </button>
-          </div>
-        </div>
-
-        {/* Clean 2-Column Configuration Bar: Modo & Formato (Teams auto-computed from ON players) */}
-        <div className="grid grid-cols-1 gap-4 rounded-2xl border border-white/[0.08] bg-[#13171F] p-4 sm:grid-cols-2 sm:gap-5 sm:p-5">
+        {/* Configuration Panel: Large Cinematic Mode Cards + Formato */}
+        <div className="flex flex-col gap-4 rounded-2xl border border-white/[0.07] bg-[#101318] p-4 sm:gap-5 sm:p-5">
           {/* Sistema: Tabela (+ Final) vs Chaveamento (Mata-Mata) */}
-          <div className="flex flex-col gap-2">
-            <span className="font-display text-xs font-bold tracking-[0.08em] text-[#9AA4B2] uppercase">
+          <div className="flex flex-col gap-2.5">
+            <span className="text-[11px] font-semibold tracking-[0.08em] text-[#8B95A5] uppercase">
               Modo
             </span>
-            <div className="inline-flex h-12 items-center gap-1 rounded-xl border border-white/[0.07] bg-[#0D1015] p-1">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
+              {/* Card 1: Tabela */}
               <button
                 type="button"
                 data-testid="setup-format-league"
+                aria-pressed={setupFormat === 'league'}
                 onClick={() => setSetupFormat('league')}
-                className={`h-full flex-1 cursor-pointer rounded-lg px-3.5 text-[13px] font-semibold transition-colors whitespace-nowrap sm:text-sm ${
+                className={`group relative flex min-h-[148px] w-full cursor-pointer flex-col justify-end overflow-hidden rounded-2xl border p-5 text-left transition-all active:scale-[0.985] sm:min-h-[180px] sm:p-6 ${
                   setupFormat === 'league'
-                    ? 'border border-[#1CE86B]/60 bg-[#0A2518] text-[#1CE86B]'
-                    : 'text-[#9AA4B2] hover:text-white'
+                    ? 'border-[#F2F4F7]/65 ring-1 ring-[#F2F4F7]/30'
+                    : 'border-white/[0.08] hover:border-white/25'
                 }`}
               >
-                Tabela
+                <img
+                  src={modeLeaguePitch}
+                  alt=""
+                  aria-hidden="true"
+                  className={`absolute inset-0 h-full w-full object-cover object-[center_62%] transition-all duration-500 group-hover:scale-[1.04] ${
+                    setupFormat === 'league'
+                      ? 'opacity-90'
+                      : 'opacity-45 grayscale-[25%] group-hover:opacity-70'
+                  }`}
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#07090D]/95 via-[#07090D]/45 to-[#07090D]/15"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-r from-[#07090D]/80 via-transparent to-transparent"
+                />
+
+                {setupFormat === 'league' && (
+                  <span className="absolute right-3.5 top-3.5 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-[#22C55E] text-[#0A0C0F] shadow-[0_2px_10px_rgba(34,197,94,0.4)]">
+                    <CheckMarkIcon className="h-3.5 w-3.5" />
+                  </span>
+                )}
+
+                <div className="relative z-10 flex flex-col gap-1">
+                  <span
+                    className={`font-mono-num text-[11px] font-semibold tracking-[0.12em] uppercase ${
+                      setupFormat === 'league' ? 'text-[#4ADE80]' : 'text-[#8B95A5]'
+                    }`}
+                  >
+                    Pontos Corridos
+                  </span>
+                  <span
+                    className={`font-display text-2xl font-black tracking-tight uppercase leading-none sm:text-[28px] ${
+                      setupFormat === 'league' ? 'text-[#F2F4F7]' : 'text-[#B8C0CC]'
+                    }`}
+                  >
+                    Tabela
+                  </span>
+                </div>
               </button>
+
+              {/* Card 2: Chaveamento */}
               <button
                 type="button"
                 data-testid="setup-format-knockout"
+                aria-pressed={setupFormat === 'knockout'}
                 onClick={() => setSetupFormat('knockout')}
-                className={`h-full flex-1 cursor-pointer rounded-lg px-3.5 text-[13px] font-semibold transition-colors whitespace-nowrap sm:text-sm ${
+                className={`group relative flex min-h-[148px] w-full cursor-pointer flex-col justify-end overflow-hidden rounded-2xl border p-5 text-left transition-all active:scale-[0.985] sm:min-h-[180px] sm:p-6 ${
                   setupFormat === 'knockout'
-                    ? 'border border-[#1CE86B]/60 bg-[#0A2518] text-[#1CE86B]'
-                    : 'text-[#9AA4B2] hover:text-white'
+                    ? 'border-[#F2F4F7]/65 ring-1 ring-[#F2F4F7]/30'
+                    : 'border-white/[0.08] hover:border-white/25'
                 }`}
               >
-                Chaveamento
+                <img
+                  src={modeKnockoutTrophy}
+                  alt=""
+                  aria-hidden="true"
+                  className={`absolute inset-0 h-full w-full object-cover object-[center_42%] transition-all duration-500 group-hover:scale-[1.04] ${
+                    setupFormat === 'knockout'
+                      ? 'opacity-95'
+                      : 'opacity-45 grayscale-[25%] group-hover:opacity-70'
+                  }`}
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#07090D]/95 via-[#07090D]/40 to-[#07090D]/10"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-r from-[#07090D]/85 via-[#07090D]/25 to-transparent"
+                />
+
+                {setupFormat === 'knockout' && (
+                  <span className="absolute right-3.5 top-3.5 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-[#22C55E] text-[#0A0C0F] shadow-[0_2px_10px_rgba(34,197,94,0.4)]">
+                    <CheckMarkIcon className="h-3.5 w-3.5" />
+                  </span>
+                )}
+
+                <div className="relative z-10 flex flex-col gap-1">
+                  <span
+                    className={`font-mono-num text-[11px] font-semibold tracking-[0.12em] uppercase ${
+                      setupFormat === 'knockout' ? 'text-[#E2C878]' : 'text-[#8B95A5]'
+                    }`}
+                  >
+                    Mata-Mata
+                  </span>
+                  <span
+                    className={`font-display text-2xl font-black tracking-tight uppercase leading-none sm:text-[28px] ${
+                      setupFormat === 'knockout' ? 'text-[#F2F4F7]' : 'text-[#B8C0CC]'
+                    }`}
+                  >
+                    Chaveamento
+                  </span>
+                </div>
               </button>
             </div>
           </div>
 
           {/* Formato: 1v1 | 2v2 | 3v3 */}
-          <div className="flex flex-col gap-2">
-            <span className="font-display text-xs font-bold tracking-[0.08em] text-[#9AA4B2] uppercase">
+          <div className="flex flex-col gap-2 border-t border-white/[0.06] pt-4 sm:flex-row sm:items-center sm:justify-between">
+            <span className="text-[11px] font-semibold tracking-[0.08em] text-[#8B95A5] uppercase">
               Formato
             </span>
-            <div className="inline-flex h-12 items-center gap-1 rounded-xl border border-white/[0.07] bg-[#0D1015] p-1">
+            <div className="inline-flex h-11 w-full items-center gap-1 rounded-xl border border-white/[0.06] bg-[#0D1014] p-1 sm:w-72">
               {(['1v1', '2v2', '3v3'] as MatchMode[]).map((m) => (
                 <button
                   key={m}
                   type="button"
                   data-testid={`setup-mode-${m}`}
                   onClick={() => handleModeSwitch(m)}
-                  className={`h-full flex-1 cursor-pointer rounded-lg px-3 font-mono-num text-[13px] font-bold transition-colors whitespace-nowrap sm:text-sm ${
+                  className={`h-full flex-1 cursor-pointer rounded-lg px-3 font-mono-num text-[13px] font-semibold transition-colors whitespace-nowrap ${
                     mode === m
-                      ? 'border border-[#1CE86B]/60 bg-[#0A2518] text-[#1CE86B]'
-                      : 'text-[#9AA4B2] hover:text-white'
+                      ? 'bg-white/[0.11] text-[#F2F4F7]'
+                      : 'text-[#6E7887] hover:text-[#CBD5E1]'
                   }`}
                 >
                   {m}
@@ -756,25 +794,25 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
             </div>
           </div>
 
-          {/* Interactive Knockout Starting Phase Selector (Final / Semifinal / Quartas / Oitavas) */}
+          {/* Knockout Starting Phase Selector */}
           {setupFormat === 'knockout' && (
             <div
               data-testid="knockout-phase-selector"
-              className="flex flex-col gap-3 border-t border-white/[0.07] pt-4 sm:col-span-2"
+              className="flex flex-col gap-3 border-t border-white/[0.06] pt-4"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-display text-xs font-bold tracking-[0.08em] text-[#F5B31A] uppercase">
-                  Começar a partir de
+                <span className="text-[11px] font-semibold tracking-[0.08em] text-[#8B95A5] uppercase">
+                  Fase inicial
                 </span>
                 <span
                   data-testid="knockout-stages-preview"
-                  className="font-mono-num text-xs text-[#9AA4B2]"
+                  className="font-mono-num text-xs text-[#6E7887]"
                 >
                   {knockoutStagesPreview.join(' → ')}
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {knockoutStartPhaseOptions.map((phase) => {
                   const isActive =
                     selectedClubIds.length >= phase.minClubs &&
@@ -786,15 +824,15 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       data-testid={`knockout-phase-${phase.id}`}
                       disabled={!phase.enabled}
                       onClick={() => handleAdjustTeamCount(phase.targetClubs)}
-                      className={`flex min-h-[46px] cursor-pointer items-center justify-between gap-2 rounded-xl border px-3.5 text-[13px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-35 ${
+                      className={`flex min-h-[44px] cursor-pointer items-center justify-between gap-2 rounded-xl border px-3.5 text-[13px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-30 ${
                         isActive
-                          ? 'border-[#F5B31A] bg-[#261D0B] text-[#FDE68A]'
-                          : 'border-white/[0.08] bg-[#0D1015] text-[#C6CFD9] hover:border-[#F5B31A]/45 hover:text-white'
+                          ? 'border-white/25 bg-white/[0.1] text-[#F2F4F7]'
+                          : 'border-white/[0.06] bg-[#0D1014] text-[#8B95A5] hover:border-white/15 hover:text-[#F2F4F7]'
                       }`}
                     >
                       <span>{phase.label}</span>
-                      <span className="font-mono-num text-[11px] opacity-85">
-                        {phase.targetClubs} {phase.targetClubs === 1 ? 'time' : 'times'}
+                      <span className="font-mono-num text-[11px] text-[#6E7887]">
+                        {phase.targetClubs}
                       </span>
                     </button>
                   );
@@ -804,11 +842,13 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
           )}
         </div>
 
-        {/* Lista de Presença (Cartinhas + ON/OFF + Chegou um amigo novo?) */}
+        {/* Lista de Presença */}
         <AttendancePanel
           roster={roster}
           presentIds={presentIdSet}
           autoTeamCount={autoTeamCount}
+          canDrawSquads={presentRoster.length >= 2}
+          onDrawSquads={handleReshufflePlayers}
           onTogglePlayer={handleToggleAttendance}
           onSetAll={handleSetAllAttendance}
           onQuickAddFriend={handleQuickAddFriend}
@@ -817,19 +857,19 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
         {/* Direct Interactive Club Selector — Brasil & Europa */}
         <div
           data-testid="club-selector-panel"
-          className="flex flex-col gap-4 rounded-2xl border border-white/[0.08] bg-[#13171F] p-4 sm:p-6"
+          className="flex flex-col gap-4 rounded-2xl border border-white/[0.07] bg-[#101318] p-4 sm:p-5"
         >
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-2.5">
-              <h2 className="font-display text-lg font-extrabold tracking-[0.03em] text-[#F4F6F9] uppercase sm:text-xl">
-                Brasil & Europa
+            <div className="flex items-baseline gap-2.5">
+              <h2 className="font-display text-base font-bold tracking-[0.02em] text-[#F2F4F7] uppercase sm:text-lg">
+                Clubes
               </h2>
-              <span className="rounded-full border border-[#1CE86B]/35 bg-[#0A2518] px-3 py-1 font-mono-num text-xs font-bold text-[#1CE86B]">
-                {selectedClubIds.length} {selectedClubIds.length === 1 ? 'clube' : 'clubes'}
+              <span className="font-mono-num text-xs text-[#6E7887]">
+                {selectedClubIds.length} selecionados
               </span>
             </div>
 
-            <div className="street-scroll flex items-center gap-2 overflow-x-auto pb-0.5">
+            <div className="street-scroll flex items-center gap-1.5 overflow-x-auto pb-0.5">
               {(
                 [
                   ['Todos', `Todos (${LEGENDARY_CLUBS.length})`],
@@ -842,10 +882,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   type="button"
                   data-testid={`catalog-filter-${key.toLowerCase()}`}
                   onClick={() => setLeagueFilter(key)}
-                  className={`inline-flex min-h-[40px] shrink-0 cursor-pointer items-center gap-1.5 rounded-xl px-3.5 text-[13px] font-semibold transition-colors whitespace-nowrap ${
+                  className={`inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border px-3 text-[12px] font-semibold transition-colors whitespace-nowrap ${
                     leagueFilter === key
-                      ? 'border border-[#1CE86B]/50 bg-[#0A2518] text-[#1CE86B]'
-                      : 'border border-white/[0.08] bg-[#0D1015] text-[#9AA4B2] hover:text-white'
+                      ? 'border-white/15 bg-white/[0.1] text-[#F2F4F7]'
+                      : 'border-white/[0.06] bg-[#0D1014] text-[#8B95A5] hover:text-[#F2F4F7]'
                   }`}
                 >
                   {key === 'Brasil' && <CountryFlagIcon code="BR" size="xs" />}
@@ -858,15 +898,15 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 type="button"
                 data-testid="randomize-clubs-btn"
                 onClick={handleRandomizeClubs}
-                className="btn-carbon inline-flex min-h-[40px] shrink-0 cursor-pointer items-center gap-1.5 rounded-xl px-3.5 text-[13px] font-semibold whitespace-nowrap"
+                className="btn-carbon inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-[12px] font-semibold whitespace-nowrap"
               >
-                <ShuffleCleanIcon className="h-4 w-4 text-[#1CE86B]" />
+                <ShuffleCleanIcon className="h-3.5 w-3.5 text-[#9AA4B2]" />
                 Sortear
               </button>
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-7">
+          <div className="grid grid-cols-3 gap-2 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-7">
             {visibleCatalogClubs.map((club) => {
               const isSelected = selectedClubIds.includes(club.id);
               const readableColor = getReadableClubColor(club.primaryColor, club.secondaryColor);
@@ -877,15 +917,15 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   data-testid={`catalog-club-${club.id}`}
                   aria-pressed={isSelected}
                   onClick={() => handleToggleClubSelection(club.id)}
-                  className={`relative flex min-h-[88px] cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border p-2.5 text-center transition-all active:scale-[0.97] ${
+                  className={`relative flex min-h-[84px] cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border p-2.5 text-center transition-colors active:scale-[0.98] ${
                     isSelected
-                      ? 'border-[#1CE86B] bg-[#0A2518] shadow-[0_0_16px_rgba(28,232,107,0.14)]'
-                      : 'border-white/[0.08] bg-[#0D1015] hover:border-white/25 hover:bg-[#161B23]'
+                      ? 'border-white/28 bg-[#171C24]'
+                      : 'border-white/[0.05] bg-[#0D1014] opacity-75 hover:border-white/15 hover:opacity-100'
                   }`}
                 >
                   {isSelected && (
-                    <span className="absolute right-1.5 top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#1CE86B] text-[#06130B]">
-                      <CheckMarkIcon className="h-3 w-3" />
+                    <span className="absolute right-1.5 top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#22C55E] text-[#0A0C0F]">
+                      <CheckMarkIcon className="h-2.5 w-2.5" />
                     </span>
                   )}
                   <ClubShieldBadge
@@ -895,8 +935,8 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     size="sm"
                   />
                   <span
-                    className="w-full truncate font-display text-xs font-bold leading-tight"
-                    style={{ color: isSelected ? readableColor : '#CFD7E2' }}
+                    className="w-full truncate font-display text-[11px] font-bold leading-tight sm:text-xs"
+                    style={{ color: isSelected ? readableColor : '#9AA4B2' }}
                   >
                     {club.name}
                   </span>
@@ -906,81 +946,78 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
           </div>
         </div>
 
-        {/* Selected Clubs & Distinct-Color Squad Management */}
-        <div className="flex items-center justify-between gap-3 pt-1">
-          <h2 className="font-display text-lg font-extrabold tracking-[0.03em] text-[#F4F6F9] uppercase sm:text-xl">
-            Times & Jogadores
-          </h2>
-
+        {/* Primary CTA directly above Times */}
+        <div ref={teamsSectionRef} className="flex flex-col gap-4 pt-1">
           <button
             type="button"
-            data-testid="reshuffle-teams-btn"
-            onClick={handleReshufflePlayers}
-            className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl border border-[#1CE86B]/50 bg-[#0A2518] px-4 text-[13px] font-bold text-[#1CE86B] transition-colors hover:bg-[#1CE86B] hover:text-[#06130B] whitespace-nowrap"
-          >
-            <ShuffleCleanIcon className="h-4 w-4" />
-            Sortear Elenco
-          </button>
-        </div>
-
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {draftTeams.map((team) => (
-            <ClubSquadPitchCard
-              key={team.id}
-              team={team}
-              teamSize={teamSize}
-              rosterMap={rosterMap}
-              canRemoveClub={selectedClubIds.length > 2 && Boolean(team.clubId)}
-              onClickPlayerCard={(pid) =>
-                setSquadModalState({ teamId: team.id, replacePlayerId: pid })
-              }
-              onClickAddSlot={() => setSquadModalState({ teamId: team.id })}
-              onRemoveClub={
-                team.clubId ? () => handleToggleClubSelection(team.clubId!) : undefined
-              }
-            />
-          ))}
-        </div>
-
-        {/* Clear Inline Validation Notice if Too Few Players Are ON or Any Club Has 0 Players */}
-        {presentRoster.length < 2 ? (
-          <div
-            data-testid="attendance-min-warning"
-            className="rounded-xl border border-[#F5B400]/45 bg-[#251E0A] px-4 py-3 text-xs font-medium text-[#FDE68A]"
-          >
-            Ligue pelo menos <strong className="text-white">2 jogadores em ON</strong> na lista de
-            presença acima para montar os times.
-          </div>
-        ) : (
-          emptyDraftTeams.length > 0 && (
-            <div
-              data-testid="empty-clubs-warning"
-              className="rounded-xl border border-[#F87171]/40 bg-[#261216] px-4 py-3 text-xs font-medium text-[#FCA5A5]"
-            >
-              Adicione pelo menos 1 jogador em:{' '}
-              <strong className="text-white">
-                {emptyDraftTeams.map((t) => t.name).join(', ')}
-              </strong>
-            </div>
-          )
-        )}
-
-        {/* Mobile Primary CTA */}
-        <div className="pt-1 sm:hidden">
-          <button
-            type="button"
-            data-testid="start-tournament-btn-mobile"
+            data-testid="start-tournament-btn"
             disabled={!canStartTournament}
             onClick={handleStartTournament}
-            className={`flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-6 font-display text-sm font-bold tracking-[0.04em] uppercase ${
+            className={`flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-6 font-display text-[14px] font-extrabold tracking-[0.04em] uppercase whitespace-nowrap transition-colors active:scale-[0.985] ${
               canStartTournament
-                ? 'btn-emerald'
-                : 'cursor-not-allowed bg-[#1A2029] text-[#5B6961]'
+                ? 'bg-[#F2F4F7] text-[#0A0C0F] hover:bg-white'
+                : 'cursor-not-allowed bg-white/[0.06] text-[#647082]'
             }`}
           >
             <PlayCleanIcon className="h-4 w-4" />
             Iniciar Campeonato
           </button>
+
+          {/* Inline Validation Notice */}
+          {presentRoster.length < 2 ? (
+            <div
+              data-testid="attendance-min-warning"
+              className="rounded-xl border border-white/[0.08] bg-[#151921] px-4 py-3 text-xs font-medium text-[#CBD5E1]"
+            >
+              Ative pelo menos <strong className="text-white">2 jogadores</strong> na presença para
+              iniciar.
+            </div>
+          ) : (
+            emptyDraftTeams.length > 0 && (
+              <div
+                data-testid="empty-clubs-warning"
+                className="rounded-xl border border-white/[0.08] bg-[#151921] px-4 py-3 text-xs font-medium text-[#CBD5E1]"
+              >
+                Adicione pelo menos 1 jogador em:{' '}
+                <strong className="text-white">
+                  {emptyDraftTeams.map((t) => t.name).join(', ')}
+                </strong>
+              </div>
+            )
+          )}
+
+          {/* Selected Clubs & Squad Management — shown only after draw */}
+          {hasDrawnSquads && presentRoster.length >= 2 && (
+            <div
+              data-testid="drawn-teams-section"
+              className="flex flex-col gap-3.5"
+            >
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="font-display text-base font-bold tracking-[0.02em] text-[#F2F4F7] uppercase sm:text-lg">
+                  Times
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
+                {draftTeams.map((team) => (
+                  <ClubSquadPitchCard
+                    key={team.id}
+                    team={team}
+                    teamSize={teamSize}
+                    rosterMap={rosterMap}
+                    canRemoveClub={selectedClubIds.length > 2 && Boolean(team.clubId)}
+                    onClickPlayerCard={(pid) =>
+                      setSquadModalState({ teamId: team.id, replacePlayerId: pid })
+                    }
+                    onClickAddSlot={() => setSquadModalState({ teamId: team.id })}
+                    onRemoveClub={
+                      team.clubId ? () => handleToggleClubSelection(team.clubId!) : undefined
+                    }
+                  />
+                ))}
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Dedicated Club Squad Manager Modal / Bottom Sheet (Only Confirmed ON Players) */}
@@ -1007,7 +1044,12 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
           <SquadDrawRevealModal
             teams={drawRevealTeams}
             rosterMap={rosterMap}
-            onFinish={() => setDrawRevealTeams(null)}
+            onFinish={() => {
+              setDrawRevealTeams(null);
+              requestAnimationFrame(() => {
+                teamsSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              });
+            }}
           />
         )}
       </section>
@@ -1077,20 +1119,20 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
     return (
       <div
         data-testid="grand-final-card"
-        className="flex flex-col gap-4 rounded-2xl border border-[#D9F928]/45 bg-gradient-to-b from-[#171C13] to-[#12161E] p-4 sm:p-6"
+        className="flex flex-col gap-4 rounded-2xl border border-[#D4AF37]/30 bg-gradient-to-b from-[#15130D] to-[#101318] p-4 sm:p-6"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <TrophyBracketIcon className="h-4 w-4 shrink-0 text-[#D9F928]" />
-            <span className="font-display text-[15px] font-extrabold tracking-[0.05em] text-[#D9F928] uppercase sm:text-base">
-              Rodada da Final · 1º × 2º
+            <TrophyBracketIcon className="h-4 w-4 shrink-0 text-[#D4AF37]" />
+            <span className="font-display text-[14px] font-bold tracking-[0.06em] text-[#E7C96A] uppercase sm:text-[15px]">
+              Final · 1º × 2º
             </span>
           </div>
           <button
             type="button"
             data-testid="open-grand-final-btn"
             onClick={() => setEditingFixtureId(fx.id)}
-            className="btn-emerald min-h-[42px] cursor-pointer rounded-xl px-4 text-[13px] font-extrabold uppercase whitespace-nowrap"
+            className="min-h-[40px] cursor-pointer rounded-xl bg-[#F2F4F7] px-4 text-[12px] font-bold tracking-[0.03em] text-[#0A0C0F] uppercase transition-colors hover:bg-white whitespace-nowrap"
           >
             {fx.played ? 'Editar' : 'Lançar Placar'}
           </button>
@@ -1101,18 +1143,18 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
           onClick={() => setEditingFixtureId(fx.id)}
           className="grid w-full cursor-pointer grid-cols-[1fr_auto_1fr] items-start gap-3 py-1 text-center sm:gap-5"
         >
-          <div className="flex flex-col items-center gap-2 min-w-0">
+          <div className="flex flex-col items-center gap-1.5 min-w-0">
             <ClubShieldBadge
               shortName={home.shortName}
               clubName={home.name}
               color={home.color}
               size="md"
             />
-            <span className="rounded-full bg-[#FACC15]/15 px-2.5 py-0.5 font-mono-num text-[11px] font-extrabold tracking-[0.06em] text-[#FACC15] uppercase">
-              1º Lugar
+            <span className="font-mono-num text-[11px] font-semibold tracking-[0.06em] text-[#D4AF37] uppercase">
+              1º
             </span>
             <span
-              className="max-w-full truncate font-display text-[15px] font-extrabold uppercase sm:text-lg"
+              className="max-w-full truncate font-display text-[15px] font-bold uppercase sm:text-lg"
               style={{ color: homeColor }}
             >
               {home.name}
@@ -1122,35 +1164,35 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
           {fx.played ? (
             <div className="mt-2 flex flex-col items-center gap-1">
-              <div className="flex items-center gap-2 rounded-xl border border-[#D9F928]/40 bg-[#0D1015] px-4 py-2 font-mono-num text-xl font-extrabold text-[#F4F6F9] sm:text-2xl">
+              <div className="flex items-center gap-2 rounded-xl border border-white/[0.1] bg-[#0D1014] px-4 py-2 font-mono-num text-xl font-bold text-[#F2F4F7] sm:text-2xl">
                 <span>{fx.homeGoals}</span>
-                <span className="text-xs text-[#6B7685]">×</span>
+                <span className="text-xs text-[#647082]">×</span>
                 <span>{fx.awayGoals}</span>
               </div>
               {fx.penaltyWinnerTeamId && (
-                <span className="font-mono-num text-[11px] font-bold text-[#FDE047] uppercase">
+                <span className="font-mono-num text-[11px] font-semibold text-[#D4AF37] uppercase">
                   Pênaltis: {teamMap.get(fx.penaltyWinnerTeamId)?.shortName}
                 </span>
               )}
             </div>
           ) : (
-            <div className="mt-2 flex h-12 w-12 items-center justify-center rounded-full border border-[#D9F928]/40 bg-[#1B2012] font-mono-num text-xs font-extrabold text-[#D9F928]">
+            <div className="mt-2 flex h-11 w-11 items-center justify-center rounded-full border border-[#D4AF37]/30 bg-[#18150D] font-mono-num text-[11px] font-bold text-[#E7C96A]">
               VS
             </div>
           )}
 
-          <div className="flex flex-col items-center gap-2 min-w-0">
+          <div className="flex flex-col items-center gap-1.5 min-w-0">
             <ClubShieldBadge
               shortName={away.shortName}
               clubName={away.name}
               color={away.color}
               size="md"
             />
-            <span className="rounded-full bg-[#1CE86B]/15 px-2.5 py-0.5 font-mono-num text-[11px] font-extrabold tracking-[0.06em] text-[#1CE86B] uppercase">
-              2º Lugar
+            <span className="font-mono-num text-[11px] font-semibold tracking-[0.06em] text-[#9AA4B2] uppercase">
+              2º
             </span>
             <span
-              className="max-w-full truncate font-display text-[15px] font-extrabold uppercase sm:text-lg"
+              className="max-w-full truncate font-display text-[15px] font-bold uppercase sm:text-lg"
               style={{ color: awayColor }}
             >
               {away.name}
@@ -1168,96 +1210,89 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
       aria-label="Campeonato Ativo"
       className="mx-auto flex w-full max-w-5xl flex-col gap-5 sm:gap-6"
     >
-      {/* Sticky Tournament Bar (Header + Tabs follow user smoothly while scrolling) */}
+      {/* Sticky Tournament Bar */}
       <div
         data-testid="tournament-sticky-bar"
-        className="sticky -top-5 z-20 -mx-4 -mt-5 flex flex-col gap-2.5 border-b border-white/[0.08] bg-[#0B0D10]/95 px-4 pt-3.5 pb-3 backdrop-blur-md sm:-top-7 sm:-mx-6 sm:-mt-7 sm:gap-3 sm:px-6 sm:pt-4 sm:pb-3.5"
+        className="sticky -top-5 z-20 -mx-4 -mt-5 flex flex-col gap-2 border-b border-white/[0.06] bg-[#0A0C0F]/92 px-4 py-2.5 backdrop-blur-md sm:-top-7 sm:-mx-6 sm:-mt-7 sm:px-6 sm:py-3"
       >
-        {/* Row 1: Compact Hub Header */}
-        <div className="flex items-center justify-between gap-2.5">
-          <div className="flex items-center gap-2.5 min-w-0 sm:gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1CE86B]/14 text-[#1CE86B] sm:h-10 sm:w-10">
-              <TrophyBracketIcon className="h-4 w-4 sm:h-5 sm:w-5" />
-            </div>
-            <h1 className="truncate font-display text-[19px] font-extrabold tracking-tight text-[#F4F6F9] uppercase leading-none sm:text-2xl">
-              {tournament.name}
-            </h1>
+        <div className="flex items-center gap-2">
+          {/* Tab Switcher */}
+          <div
+            role="tablist"
+            aria-label="Seções do campeonato"
+            className={`grid flex-1 min-w-0 gap-1 rounded-xl border border-white/[0.06] bg-[#101318] p-1 ${
+              hasSeasonSummary ? 'grid-cols-4' : 'grid-cols-3'
+            }`}
+          >
+            {hubTabs.map((tab) => {
+              const isActive = effectiveTab === tab.key;
+              const activeClasses = tab.isSummary
+                ? 'bg-white/[0.1] font-bold text-[#E7C96A]'
+                : 'bg-white/[0.1] font-bold text-[#F2F4F7]';
+              const inactiveClasses = tab.isSummary
+                ? 'text-[#D4AF37]/75 hover:text-[#E7C96A]'
+                : 'text-[#8B95A5] hover:text-[#F2F4F7]';
+
+              return (
+                <button
+                  key={tab.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  data-testid={tab.testId}
+                  onClick={() => handleSelectHubTab(tab.key)}
+                  className={`flex min-h-[40px] min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-1.5 text-center text-[12px] font-semibold transition-colors sm:min-h-[42px] sm:px-3 sm:text-[13px] ${
+                    isActive ? activeClasses : inactiveClasses
+                  }`}
+                >
+                  {tab.isSummary && (
+                    <TrophyBracketIcon className="hidden h-3.5 w-3.5 shrink-0 sm:inline-block" />
+                  )}
+                  <span className="truncate sm:hidden">{tab.mobileLabel}</span>
+                  <span className="hidden truncate sm:inline">{tab.desktopLabel}</span>
+                </button>
+              );
+            })}
           </div>
 
-          <div className="flex items-center gap-1.5 shrink-0 sm:gap-2">
-            {confirmReset ? (
-              <>
-                <button
-                  type="button"
-                  data-testid="confirm-new-tournament-btn"
-                  onClick={() => {
-                    setConfirmReset(false);
-                    onUpdateTournament(null);
-                  }}
-                  className="min-h-[40px] cursor-pointer rounded-xl border border-[#F87171]/45 bg-[#2A1215] px-3.5 text-xs font-bold text-[#FCA5A5] hover:bg-[#3A171C] whitespace-nowrap sm:min-h-[42px] sm:px-4 sm:text-[13px]"
-                >
-                  Confirmar
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setConfirmReset(false)}
-                  className="btn-carbon min-h-[40px] cursor-pointer rounded-xl px-3 text-xs font-medium whitespace-nowrap sm:min-h-[42px] sm:px-3.5 sm:text-[13px]"
-                >
-                  Cancelar
-                </button>
-              </>
-            ) : (
-              <button
-                type="button"
-                data-testid="new-tournament-btn"
-                onClick={() => setConfirmReset(true)}
-                className="btn-carbon inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-xl px-3.5 text-[13px] font-semibold whitespace-nowrap sm:min-h-[42px] sm:gap-2 sm:px-4"
-              >
-                <ResetArcIcon className="h-4 w-4 text-[#1CE86B]" />
-                Novo
-              </button>
-            )}
+          {/* Novo Button (inline) */}
+          {!confirmReset && (
+            <button
+              type="button"
+              data-testid="new-tournament-btn"
+              aria-label="Novo campeonato"
+              onClick={() => setConfirmReset(true)}
+              className="btn-carbon inline-flex h-[48px] shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl px-3 text-[12px] font-semibold whitespace-nowrap sm:h-[50px] sm:px-4 sm:text-[13px]"
+            >
+              <ResetArcIcon className="h-4 w-4 text-[#8B95A5]" />
+              <span className="hidden sm:inline">Novo</span>
+            </button>
+          )}
+        </div>
+
+        {confirmReset && (
+          <div className="flex items-center justify-end gap-2">
+            <button
+              type="button"
+              data-testid="confirm-new-tournament-btn"
+              onClick={() => {
+                setConfirmReset(false);
+                setHasDrawnSquads(false);
+                onUpdateTournament(null);
+              }}
+              className="min-h-[38px] cursor-pointer rounded-xl bg-[#F2F4F7] px-3.5 text-xs font-bold text-[#0A0C0F] hover:bg-white whitespace-nowrap sm:min-h-[40px] sm:px-4"
+            >
+              Confirmar
+            </button>
+            <button
+              type="button"
+              onClick={() => setConfirmReset(false)}
+              className="btn-carbon min-h-[38px] cursor-pointer rounded-xl px-3 text-xs font-medium whitespace-nowrap sm:min-h-[40px] sm:px-3.5"
+            >
+              Cancelar
+            </button>
           </div>
-        </div>
-
-        {/* Row 2: Tab Switcher (3 tabs in progress, 4 tabs with Resumo when finished) */}
-        <div
-          role="tablist"
-          aria-label="Seções do campeonato"
-          className={`grid gap-1 rounded-2xl border border-white/[0.08] bg-[#101318] p-1 ${
-            hasSeasonSummary ? 'grid-cols-4' : 'grid-cols-3'
-          }`}
-        >
-          {hubTabs.map((tab) => {
-            const isActive = effectiveTab === tab.key;
-            const activeClasses = tab.isSummary
-              ? 'border border-[#FACC15]/55 bg-[#221D0B] font-bold text-[#FACC15]'
-              : 'border border-[#1CE86B]/50 bg-[#0A2518] font-bold text-[#1CE86B]';
-            const inactiveClasses = tab.isSummary
-              ? 'text-[#FDE68A]/85 hover:text-[#FACC15]'
-              : 'text-[#9AA4B2] hover:text-white';
-
-            return (
-              <button
-                key={tab.key}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                data-testid={tab.testId}
-                onClick={() => handleSelectHubTab(tab.key)}
-                className={`flex min-h-[42px] min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl px-1.5 text-center text-[12px] font-semibold transition-colors sm:min-h-[44px] sm:px-3 sm:text-sm ${
-                  isActive ? activeClasses : inactiveClasses
-                }`}
-              >
-                {tab.isSummary && (
-                  <TrophyBracketIcon className="hidden h-3.5 w-3.5 shrink-0 sm:inline-block" />
-                )}
-                <span className="truncate sm:hidden">{tab.mobileLabel}</span>
-                <span className="hidden truncate sm:inline">{tab.desktopLabel}</span>
-              </button>
-            );
-          })}
-        </div>
+        )}
       </div>
 
       {/* =================================================================== */}
@@ -1269,7 +1304,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
           tournamentName={tournament.name}
           teams={tournament.teams}
           rosterMap={rosterMap}
-          onStartNewSeason={() => onUpdateTournament(null)}
+          onStartNewSeason={() => {
+            setHasDrawnSquads(false);
+            onUpdateTournament(null);
+          }}
           onNavigateTab={(nextTab) => handleSelectHubTab(nextTab)}
         />
       )}
@@ -1298,7 +1336,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
           {championTeam && (
             <div
               data-testid="tournament-champion-banner"
-              className="flex flex-wrap items-center justify-between gap-3.5 rounded-2xl border border-[#D9F928]/45 bg-gradient-to-r from-[#1A2013] via-[#13171F] to-[#1A2013] p-4 sm:p-5"
+              className="flex flex-wrap items-center justify-between gap-3.5 rounded-2xl border border-[#D4AF37]/30 bg-gradient-to-r from-[#17150E] via-[#101318] to-[#17150E] p-4 sm:p-5"
             >
               <div className="flex items-center gap-3.5 min-w-0">
                 <ClubShieldBadge
@@ -1308,11 +1346,11 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   size="lg"
                 />
                 <div className="min-w-0">
-                  <div className="flex items-center gap-1.5 font-mono-num text-[11px] font-bold tracking-[0.12em] text-[#D9F928] uppercase">
-                    <TrophyBracketIcon className="h-4 w-4" />
+                  <div className="flex items-center gap-1.5 font-mono-num text-[11px] font-semibold tracking-[0.12em] text-[#D4AF37] uppercase">
+                    <TrophyBracketIcon className="h-3.5 w-3.5" />
                     Campeão
                   </div>
-                  <div className="mt-0.5 truncate font-display text-2xl font-black text-white uppercase sm:text-3xl">
+                  <div className="mt-0.5 truncate font-display text-2xl font-black text-[#F2F4F7] uppercase sm:text-3xl">
                     {championTeam.name}
                   </div>
                 </div>
@@ -1323,9 +1361,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   type="button"
                   data-testid="champion-banner-summary-btn"
                   onClick={() => handleSelectHubTab('summary')}
-                  className="inline-flex min-h-[42px] shrink-0 cursor-pointer items-center gap-2 rounded-xl border border-[#FACC15]/50 bg-[#221D0B] px-4 font-display text-xs font-extrabold tracking-[0.04em] text-[#FACC15] uppercase transition-colors hover:bg-[#FACC15] hover:text-[#090B0E]"
+                  className="inline-flex min-h-[40px] shrink-0 cursor-pointer items-center gap-2 rounded-xl bg-[#F2F4F7] px-4 text-xs font-bold tracking-[0.03em] text-[#0A0C0F] uppercase transition-colors hover:bg-white"
                 >
-                  <TrophyBracketIcon className="h-4 w-4" />
+                  <TrophyBracketIcon className="h-3.5 w-3.5" />
                   Ver Resumo
                 </button>
               )}
@@ -1334,15 +1372,15 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
           {/* Round Filter Pills + Early Final Trigger */}
           <div className="flex flex-wrap items-center justify-between gap-2.5">
-            <div className="street-scroll flex flex-1 items-center gap-2 overflow-x-auto pb-1">
+            <div className="street-scroll flex flex-1 items-center gap-1.5 overflow-x-auto pb-1">
               <button
                 type="button"
                 data-testid="standings-filter-overall"
                 onClick={() => setSelectedRoundFilter('overall')}
-                className={`min-h-[42px] shrink-0 cursor-pointer rounded-full px-5 text-[13px] font-bold transition-colors whitespace-nowrap ${
+                className={`min-h-[38px] shrink-0 cursor-pointer rounded-full px-4 text-[12px] font-bold transition-colors whitespace-nowrap sm:text-[13px] ${
                   selectedRoundFilter === 'overall'
-                    ? 'bg-[#1CE86B] text-[#06130B] shadow-[0_0_16px_rgba(28,232,107,0.28)]'
-                    : 'border border-white/[0.08] bg-[#13171F] text-[#9AA4B2] hover:text-white'
+                    ? 'bg-[#F2F4F7] text-[#0A0C0F]'
+                    : 'border border-white/[0.06] bg-[#101318] text-[#8B95A5] hover:text-[#F2F4F7]'
                 }`}
               >
                 Geral
@@ -1358,16 +1396,16 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     data-testid={`standings-filter-r${roundNum}`}
                     disabled={!hasPlayed}
                     onClick={() => setSelectedRoundFilter(roundNum)}
-                    className={`inline-flex min-h-[42px] shrink-0 items-center gap-1.5 rounded-full px-4 text-[13px] font-semibold transition-colors whitespace-nowrap ${
+                    className={`inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[12px] font-semibold transition-colors whitespace-nowrap sm:text-[13px] ${
                       isSelected
-                        ? 'bg-[#1CE86B] font-bold text-[#06130B]'
+                        ? 'bg-[#F2F4F7] font-bold text-[#0A0C0F]'
                         : hasPlayed
-                          ? 'cursor-pointer border border-white/[0.1] bg-[#13171F] text-[#CFD7E2] hover:border-white/25 hover:text-white'
-                          : 'cursor-not-allowed border border-white/[0.06] bg-[#101318] text-[#5B6673]'
+                          ? 'cursor-pointer border border-white/[0.07] bg-[#101318] text-[#CBD5E1] hover:border-white/20 hover:text-white'
+                          : 'cursor-not-allowed border border-white/[0.05] bg-[#0D1014] text-[#4E5866]'
                     }`}
                   >
                     <span>Rodada {roundNum}</span>
-                    {!hasPlayed && <LockMiniIcon className="h-3.5 w-3.5 opacity-60" />}
+                    {!hasPlayed && <LockMiniIcon className="h-3 w-3 opacity-55" />}
                   </button>
                 );
               })}
@@ -1378,29 +1416,29 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 type="button"
                 data-testid="trigger-grand-final-btn"
                 onClick={() => onUpdateTournament(createOrRefreshLeagueFinal(tournament))}
-                className="btn-carbon inline-flex min-h-[42px] shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border-[#D9F928]/35 px-4 text-[13px] font-bold text-[#D9F928] whitespace-nowrap"
+                className="btn-carbon inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border-[#D4AF37]/30 px-3.5 text-[12px] font-semibold text-[#E7C96A] whitespace-nowrap"
               >
-                <TrophyBracketIcon className="h-4 w-4" />
+                <TrophyBracketIcon className="h-3.5 w-3.5 text-[#D4AF37]" />
                 Final (1º × 2º)
               </button>
             )}
           </div>
 
           {/* Pure Standings Table */}
-          <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#13171F]">
+          <div className="overflow-hidden rounded-2xl border border-white/[0.07] bg-[#101318]">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[330px] border-collapse text-left">
                 <thead>
-                  <tr className="border-b border-white/[0.06] text-[11px] font-bold tracking-[0.06em] text-[#8F99A8] uppercase">
-                    <th className="w-10 py-3.5 pl-3 text-center sm:w-12 sm:pl-4">#</th>
-                    <th className="py-3.5 pr-2">Clube</th>
-                    <th className="w-9 py-3.5 text-center font-extrabold text-[#F4F6F9] sm:w-12">P</th>
-                    <th className="w-8 py-3.5 text-center sm:w-10">J</th>
-                    <th className="w-8 py-3.5 text-center sm:w-10">V</th>
-                    <th className="w-8 py-3.5 text-center sm:w-10">E</th>
-                    <th className="w-8 py-3.5 text-center sm:w-10">D</th>
-                    <th className="w-10 py-3.5 pr-3 text-center sm:w-12 sm:pr-4">SG</th>
-                    <th className="hidden py-3.5 pr-4 text-right sm:table-cell">
+                  <tr className="border-b border-white/[0.06] text-[10.5px] font-semibold tracking-[0.08em] text-[#6E7887] uppercase">
+                    <th className="w-10 py-3 pl-3 text-center sm:w-12 sm:pl-4">#</th>
+                    <th className="py-3 pr-2">Clube</th>
+                    <th className="w-9 py-3 text-center font-bold text-[#F2F4F7] sm:w-12">P</th>
+                    <th className="w-8 py-3 text-center sm:w-10">J</th>
+                    <th className="w-8 py-3 text-center sm:w-10">V</th>
+                    <th className="w-8 py-3 text-center sm:w-10">E</th>
+                    <th className="w-8 py-3 text-center sm:w-10">D</th>
+                    <th className="w-10 py-3 pr-3 text-center sm:w-12 sm:pr-4">SG</th>
+                    <th className="hidden py-3 pr-4 text-right sm:table-cell">
                       {selectedRoundFilter === 'overall' ? 'Últimos' : `R${selectedRoundFilter}`}
                     </th>
                   </tr>
@@ -1421,25 +1459,25 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                         key={row.teamId}
                         className={`transition-colors ${
                           isFirst
-                            ? 'bg-[#0C1E15]/80'
-                            : 'hover:bg-white/[0.02]'
+                            ? 'bg-white/[0.025]'
+                            : 'hover:bg-white/[0.015]'
                         }`}
                       >
-                        <td className="py-3.5 pl-3 text-center sm:py-4 sm:pl-4">
+                        <td className="py-3.5 pl-3 text-center sm:pl-4">
                           <span
-                            className={`inline-flex h-7 w-7 items-center justify-center rounded-full font-mono-num text-xs font-extrabold ${
+                            className={`inline-flex h-6 w-6 items-center justify-center rounded-full font-mono-num text-xs font-bold ${
                               isFirst
-                                ? 'bg-[#FACC15] text-[#090B0E]'
+                                ? 'bg-[#D4AF37]/18 text-[#E7C96A]'
                                 : isSecond
-                                  ? 'border border-[#1CE86B]/60 bg-[#0A2518] text-[#1CE86B]'
-                                  : 'text-[#8F99A8]'
+                                  ? 'text-[#CBD5E1]'
+                                  : 'text-[#647082]'
                             }`}
                           >
                             {index + 1}
                           </span>
                         </td>
 
-                        <td className="py-3.5 pr-2 sm:py-4">
+                        <td className="py-3.5 pr-2">
                           <div className="flex items-center gap-2 min-w-0 sm:gap-2.5">
                             <ClubShieldBadge
                               shortName={row.shortName}
@@ -1449,7 +1487,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                             />
                             <div className="min-w-0">
                               <div
-                                className="truncate font-display text-[13px] font-bold leading-tight sm:text-[15px]"
+                                className="truncate font-display text-[13px] font-semibold leading-tight sm:text-[14px]"
                                 style={{ color: readableColor }}
                               >
                                 {row.teamName}
@@ -1458,28 +1496,28 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                           </div>
                         </td>
 
-                        <td className="py-3.5 text-center font-mono-num text-[15px] font-extrabold text-[#F4F6F9] sm:py-4 sm:text-base">
+                        <td className="py-3.5 text-center font-mono-num text-[14px] font-bold text-[#F2F4F7] sm:text-[15px]">
                           {row.points}
                         </td>
-                        <td className="py-3.5 text-center font-mono-num text-[13px] text-[#A8B3C2] sm:py-4 sm:text-sm">
+                        <td className="py-3.5 text-center font-mono-num text-[13px] text-[#8B95A5]">
                           {row.played}
                         </td>
-                        <td className="py-3.5 text-center font-mono-num text-[13px] text-[#A8B3C2] sm:py-4 sm:text-sm">
+                        <td className="py-3.5 text-center font-mono-num text-[13px] text-[#8B95A5]">
                           {row.wins}
                         </td>
-                        <td className="py-3.5 text-center font-mono-num text-[13px] text-[#A8B3C2] sm:py-4 sm:text-sm">
+                        <td className="py-3.5 text-center font-mono-num text-[13px] text-[#8B95A5]">
                           {row.draws}
                         </td>
-                        <td className="py-3.5 text-center font-mono-num text-[13px] text-[#A8B3C2] sm:py-4 sm:text-sm">
+                        <td className="py-3.5 text-center font-mono-num text-[13px] text-[#8B95A5]">
                           {row.losses}
                         </td>
                         <td
-                          className={`py-3.5 pr-3 text-center font-mono-num text-[13px] font-bold sm:py-4 sm:pr-4 sm:text-sm ${
+                          className={`py-3.5 pr-3 text-center font-mono-num text-[13px] font-semibold sm:pr-4 ${
                             row.goalDiff > 0
-                              ? 'text-[#1CE86B]'
+                              ? 'text-[#4ADE80]'
                               : row.goalDiff < 0
-                                ? 'text-[#F87171]'
-                                : 'text-[#A8B3C2]'
+                                ? 'text-[#9AA4B2]'
+                                : 'text-[#647082]'
                           }`}
                         >
                           {row.goalDiff > 0 ? `+${row.goalDiff}` : row.goalDiff}
@@ -1489,17 +1527,17 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                           {selectedRoundFilter === 'overall' ? (
                             <div className="inline-flex items-center gap-1">
                               {row.form.length === 0 ? (
-                                <span className="font-mono-num text-[11px] text-[#5E6875]">—</span>
+                                <span className="font-mono-num text-[11px] text-[#4E5866]">—</span>
                               ) : (
                                 row.form.map((res, idx) => (
                                   <span
                                     key={idx}
-                                    className={`inline-flex h-5 w-5 items-center justify-center rounded font-mono-num text-[10px] font-bold ${
+                                    className={`inline-flex h-5 w-5 items-center justify-center rounded font-mono-num text-[10px] font-semibold ${
                                       res === 'V'
-                                        ? 'bg-[#0A2518] text-[#1CE86B]'
+                                        ? 'bg-[#22C55E]/15 text-[#4ADE80]'
                                         : res === 'E'
-                                          ? 'bg-[#262B36] text-[#C6CFD9]'
-                                          : 'bg-[#2A1418] text-[#F87171]'
+                                          ? 'bg-white/[0.06] text-[#9AA4B2]'
+                                          : 'bg-white/[0.03] text-[#647082]'
                                     }`}
                                   >
                                     {res}
@@ -1508,12 +1546,12 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                               )}
                             </div>
                           ) : roundOutcome && roundOutcome.played ? (
-                            <span className="font-mono-num text-xs text-[#C6CFD9]">
+                            <span className="font-mono-num text-xs text-[#9AA4B2]">
                               {roundOutcome.goalsFor}×{roundOutcome.goalsAgainst} vs{' '}
                               {roundOutcome.opponentShortName}
                             </span>
                           ) : (
-                            <span className="font-mono-num text-[11px] text-[#5E6875]">—</span>
+                            <span className="font-mono-num text-[11px] text-[#4E5866]">—</span>
                           )}
                         </td>
                       </tr>
@@ -1535,13 +1573,13 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
       {effectiveTab === 'fixtures' && (
         <div data-testid="fixtures-list" className="flex flex-col gap-5">
 
-          {/* Clean Compact Round Stepper (− [ N Rodadas ] +) for League mode — NO filler copy */}
+          {/* Clean Compact Round Stepper */}
           {!isKnockout && (
-            <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/[0.07] bg-[#13171F] px-4 py-3">
-              <span className="font-display text-sm font-bold text-[#F4F6F9] uppercase">
+            <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/[0.07] bg-[#101318] px-4 py-3">
+              <span className="font-display text-sm font-bold text-[#F2F4F7] uppercase">
                 Rodadas
               </span>
-              <div className="inline-flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#0D1015] p-1">
+              <div className="inline-flex items-center gap-2 rounded-xl border border-white/[0.06] bg-[#0D1014] p-1">
                 <button
                   type="button"
                   data-testid="remove-round-stepper-btn"
@@ -1552,13 +1590,13 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                       removeRoundFromTournament(tournament, tournament.totalRounds),
                     )
                   }
-                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/[0.08] bg-[#161B23] font-mono-num text-base text-[#E4ECE7] hover:border-white/25 disabled:cursor-not-allowed disabled:opacity-35"
+                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/[0.07] bg-[#151921] font-mono-num text-base text-[#CBD5E1] transition-colors hover:border-white/20 hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
                 >
                   −
                 </button>
                 <span
                   data-testid="rounds-count-value"
-                  className="min-w-[82px] text-center font-mono-num text-xs font-bold text-[#1CE86B]"
+                  className="min-w-[82px] text-center font-mono-num text-xs font-semibold text-[#F2F4F7]"
                 >
                   {allRoundsList.length} {allRoundsList.length === 1 ? 'Rodada' : 'Rodadas'}
                 </span>
@@ -1567,7 +1605,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                   data-testid="add-round-btn"
                   aria-label="Aumentar rodadas"
                   onClick={() => onUpdateTournament(addRoundToTournament(tournament))}
-                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-[#1CE86B]/40 bg-[#0A2518] font-mono-num text-base font-bold text-[#1CE86B] hover:bg-[#1CE86B] hover:text-[#06130B]"
+                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/[0.07] bg-[#151921] font-mono-num text-base text-[#F2F4F7] transition-colors hover:border-white/20 hover:bg-white/[0.08]"
                 >
                   +
                 </button>
@@ -1583,32 +1621,30 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
             const isCurrent = !allPlayed && roundNum === tournament.currentRound;
             const statusLabel =
               roundFixtures.length === 0
-                ? 'VAZIA'
+                ? 'Vazia'
                 : allPlayed
-                  ? 'ENCERRADA'
+                  ? 'Encerrada'
                   : isCurrent
-                    ? 'PRÓXIMA'
-                    : 'EM BREVE';
+                    ? 'Próxima'
+                    : 'Em breve';
 
             return (
               <div
                 key={roundNum}
                 data-testid={`round-section-${roundNum}`}
-                className="flex flex-col gap-3 rounded-2xl border border-white/[0.06] bg-[#101318]/75 p-3.5 sm:p-4"
+                className="flex flex-col gap-3 rounded-2xl border border-white/[0.06] bg-[#101318] p-3.5 sm:p-4"
               >
                 {/* Round Header */}
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2.5">
-                    <h2 className="font-display text-base font-bold tracking-tight text-[#F4F6F9] uppercase sm:text-lg">
+                  <div className="flex items-baseline gap-2.5">
+                    <h2 className="font-display text-[15px] font-bold tracking-tight text-[#F2F4F7] uppercase sm:text-base">
                       {label}
                     </h2>
                     <span
-                      className={`rounded-md border px-2 py-0.5 font-mono-num text-[10px] font-semibold tracking-[0.08em] uppercase ${
+                      className={`font-mono-num text-[11px] font-medium ${
                         isCurrent
-                          ? 'border-[#1CE86B]/40 bg-[#0A2518] text-[#1CE86B]'
-                          : allPlayed
-                            ? 'border-white/[0.1] bg-[#161B23] text-[#9AA4B2]'
-                            : 'border-white/[0.06] bg-[#0D1015] text-[#6B7685]'
+                          ? 'text-[#4ADE80]'
+                          : 'text-[#647082]'
                       }`}
                     >
                       {statusLabel}
@@ -1621,9 +1657,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                         type="button"
                         data-testid={`add-match-round-${roundNum}`}
                         onClick={() => openAddMatchForm(roundNum)}
-                        className="btn-carbon inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-xl px-3 text-xs font-semibold whitespace-nowrap"
+                        className="btn-carbon inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-xs font-semibold whitespace-nowrap"
                       >
-                        <PlusCleanIcon className="h-3.5 w-3.5 text-[#1CE86B]" />
+                        <PlusCleanIcon className="h-3.5 w-3.5 text-[#8B95A5]" />
                         Jogo
                       </button>
 
@@ -1635,7 +1671,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                           onClick={() =>
                             onUpdateTournament(removeRoundFromTournament(tournament, roundNum))
                           }
-                          className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-white/[0.08] bg-[#161B23] text-[#8F99A8] hover:border-[#F87171]/45 hover:text-[#FCA5A5]"
+                          className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-transparent text-[#647082] transition-colors hover:bg-white/[0.06] hover:text-[#CBD5E1]"
                         >
                           <CloseCrossIcon className="h-4 w-4" />
                         </button>
@@ -1648,36 +1684,36 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 {!isKnockout && addingToRound === roundNum && (
                   <div
                     data-testid={`add-match-form-${roundNum}`}
-                    className="flex flex-wrap items-end gap-3 rounded-xl border border-[#1CE86B]/30 bg-[#0D1015] p-3.5"
+                    className="flex flex-wrap items-end gap-3 rounded-xl border border-white/[0.08] bg-[#0D1014] p-3.5"
                   >
                     <label className="flex flex-1 min-w-[120px] flex-col gap-1.5">
-                      <span className="text-[11px] font-semibold text-[#9AA4B2] uppercase">Mandante</span>
+                      <span className="text-[11px] font-semibold text-[#8B95A5] uppercase">Mandante</span>
                       <select
                         data-testid="new-match-home-select"
                         value={newHomeTeamId}
                         onChange={(e) => setNewHomeTeamId(e.target.value)}
-                        className="h-11 cursor-pointer rounded-xl border border-white/[0.1] bg-[#161B23] px-3 text-sm text-white focus:border-[#1CE86B]/60 focus:outline-none"
+                        className="h-10 cursor-pointer rounded-xl border border-white/[0.08] bg-[#151921] px-3 text-sm text-[#F2F4F7] focus:border-white/25 focus:outline-none"
                       >
                         {tournament.teams.map((t) => (
-                          <option key={t.id} value={t.id} className="bg-[#0D1015]">
+                          <option key={t.id} value={t.id} className="bg-[#0D1014]">
                             {t.name}
                           </option>
                         ))}
                       </select>
                     </label>
 
-                    <span className="pb-2.5 font-mono-num text-sm text-[#6B7685]">×</span>
+                    <span className="pb-2 font-mono-num text-sm text-[#647082]">×</span>
 
                     <label className="flex flex-1 min-w-[120px] flex-col gap-1.5">
-                      <span className="text-[11px] font-semibold text-[#9AA4B2] uppercase">Visitante</span>
+                      <span className="text-[11px] font-semibold text-[#8B95A5] uppercase">Visitante</span>
                       <select
                         data-testid="new-match-away-select"
                         value={newAwayTeamId}
                         onChange={(e) => setNewAwayTeamId(e.target.value)}
-                        className="h-11 cursor-pointer rounded-xl border border-white/[0.1] bg-[#161B23] px-3 text-sm text-white focus:border-[#1CE86B]/60 focus:outline-none"
+                        className="h-10 cursor-pointer rounded-xl border border-white/[0.08] bg-[#151921] px-3 text-sm text-[#F2F4F7] focus:border-white/25 focus:outline-none"
                       >
                         {tournament.teams.map((t) => (
-                          <option key={t.id} value={t.id} className="bg-[#0D1015]">
+                          <option key={t.id} value={t.id} className="bg-[#0D1014]">
                             {t.name}
                           </option>
                         ))}
@@ -1690,15 +1726,15 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                         data-testid="confirm-add-match-btn"
                         disabled={!newHomeTeamId || !newAwayTeamId || newHomeTeamId === newAwayTeamId}
                         onClick={() => handleConfirmAddMatch(roundNum)}
-                        className="btn-emerald inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-xl px-4 text-xs font-extrabold uppercase disabled:cursor-not-allowed disabled:opacity-40"
+                        className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-xl bg-[#F2F4F7] px-4 text-xs font-bold text-[#0A0C0F] uppercase hover:bg-white disabled:cursor-not-allowed disabled:opacity-35"
                       >
-                        <CheckMarkIcon className="h-4 w-4" />
+                        <CheckMarkIcon className="h-3.5 w-3.5" />
                         Criar
                       </button>
                       <button
                         type="button"
                         onClick={() => setAddingToRound(null)}
-                        className="btn-carbon h-11 cursor-pointer rounded-xl px-3.5 text-xs font-semibold"
+                        className="btn-carbon h-10 cursor-pointer rounded-xl px-3.5 text-xs font-semibold"
                       >
                         Cancelar
                       </button>
@@ -1708,21 +1744,21 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
                 {/* Fixtures Grid */}
                 {roundFixtures.length === 0 ? (
-                  <div className="rounded-xl border border-dashed border-white/[0.08] px-4 py-5 text-center text-sm text-[#8F99A8]">
+                  <div className="rounded-xl border border-dashed border-white/[0.07] px-4 py-5 text-center text-sm text-[#6E7887]">
                     Sem jogos
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                     {roundFixtures.map((fixture) => {
                       const home = fixture.homeTeamId ? teamMap.get(fixture.homeTeamId) : null;
                       const away = fixture.awayTeamId ? teamMap.get(fixture.awayTeamId) : null;
                       const isReady = Boolean(home && away);
                       const homeColor = home
                         ? getReadableClubColor(home.color, home.trimColor)
-                        : '#6B7685';
+                        : '#647082';
                       const awayColor = away
                         ? getReadableClubColor(away.color, away.trimColor)
-                        : '#6B7685';
+                        : '#647082';
                       const homeScorers = home ? getTeamScorers(fixture, home.id) : [];
                       const awayScorers = away ? getTeamScorers(fixture, away.id) : [];
 
@@ -1730,14 +1766,14 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                         <div
                           key={fixture.id}
                           data-testid={`fixture-card-${fixture.id}`}
-                          className="group flex flex-col justify-between gap-3.5 rounded-2xl border border-white/[0.08] bg-[#13171F] p-4 transition-colors hover:border-white/[0.22] sm:p-5"
+                          className="group flex flex-col justify-between gap-3 rounded-2xl border border-white/[0.06] bg-[#0D1014] p-4 transition-colors hover:border-white/[0.14] sm:p-5"
                         >
                           <button
                             type="button"
                             disabled={!isReady}
                             onClick={() => isReady && setEditingFixtureId(fixture.id)}
                             className={`grid w-full grid-cols-[1fr_auto_1fr] items-start gap-2.5 text-center sm:gap-3.5 ${
-                              isReady ? 'cursor-pointer' : 'cursor-default opacity-65'
+                              isReady ? 'cursor-pointer' : 'cursor-default opacity-60'
                             }`}
                           >
                             <div className="flex flex-col items-center gap-2 text-center min-w-0">
@@ -1749,12 +1785,12 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                                   size="md"
                                 />
                               ) : (
-                                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-dashed border-white/15 text-xs text-[#6B7685]">
+                                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-dashed border-white/15 text-xs text-[#647082]">
                                   ?
                                 </div>
                               )}
                               <span
-                                className="max-w-full truncate font-display text-[13px] font-bold sm:text-[15px]"
+                                className="max-w-full truncate font-display text-[13px] font-semibold sm:text-[14px]"
                                 style={{ color: homeColor }}
                               >
                                 {home?.name ?? 'A definir'}
@@ -1764,19 +1800,19 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
                             {fixture.played ? (
                               <div className="mt-1 flex flex-col items-center gap-1">
-                                <div className="flex items-center gap-1.5 rounded-xl border border-white/[0.1] bg-[#0D1015] px-3.5 py-2 font-mono-num text-lg font-extrabold text-[#F4F6F9] sm:px-4 sm:text-xl">
+                                <div className="flex items-center gap-1.5 rounded-xl border border-white/[0.08] bg-[#151921] px-3.5 py-2 font-mono-num text-lg font-bold text-[#F2F4F7] sm:px-4 sm:text-xl">
                                   <span>{fixture.homeGoals}</span>
-                                  <span className="text-xs text-[#6B7685]">×</span>
+                                  <span className="text-xs text-[#647082]">×</span>
                                   <span>{fixture.awayGoals}</span>
                                 </div>
                                 {fixture.penaltyWinnerTeamId && (
-                                  <span className="font-mono-num text-[10px] font-bold text-[#FDE047]">
+                                  <span className="font-mono-num text-[10px] font-semibold text-[#D4AF37]">
                                     (P) {teamMap.get(fixture.penaltyWinnerTeamId)?.shortName}
                                   </span>
                                 )}
                               </div>
                             ) : (
-                              <div className="mt-1 flex h-10 w-10 items-center justify-center rounded-full border border-[#1CE86B]/35 bg-[#0A2518] font-mono-num text-[11px] font-extrabold text-[#1CE86B] sm:h-11 sm:w-11">
+                              <div className="mt-1 flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.1] bg-[#151921] font-mono-num text-[11px] font-semibold text-[#8B95A5] sm:h-11 sm:w-11">
                                 VS
                               </div>
                             )}
@@ -1790,12 +1826,12 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                                   size="md"
                                 />
                               ) : (
-                                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-dashed border-white/15 text-xs text-[#6B7685]">
+                                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-dashed border-white/15 text-xs text-[#647082]">
                                   ?
                                 </div>
                               )}
                               <span
-                                className="max-w-full truncate font-display text-[13px] font-bold sm:text-[15px]"
+                                className="max-w-full truncate font-display text-[13px] font-semibold sm:text-[14px]"
                                 style={{ color: awayColor }}
                               >
                                 {away?.name ?? 'A definir'}
@@ -1805,11 +1841,11 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                           </button>
 
                           {isReady && (
-                            <div className="flex items-center justify-end border-t border-white/[0.06] pt-2.5">
+                            <div className="flex items-center justify-end border-t border-white/[0.05] pt-2.5">
                               <button
                                 type="button"
                                 onClick={() => setEditingFixtureId(fixture.id)}
-                                className="inline-flex min-h-[38px] cursor-pointer items-center rounded-xl border border-[#1CE86B]/30 bg-[#0A2216] px-3.5 text-xs font-bold text-[#1CE86B] transition-colors hover:bg-[#1CE86B] hover:text-[#06130B]"
+                                className="inline-flex min-h-[36px] cursor-pointer items-center rounded-lg border border-white/[0.09] bg-white/[0.04] px-3.5 text-xs font-semibold text-[#CBD5E1] transition-colors hover:border-transparent hover:bg-[#F2F4F7] hover:text-[#0A0C0F]"
                               >
                                 {fixture.played ? 'Editar Placar' : 'Lançar Placar'}
                               </button>

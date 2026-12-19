@@ -6,7 +6,7 @@ import {
   unlockWhistleAudio,
 } from '../game/whistleAudio';
 
-type TimerMode = 'free' | '5m' | '10m';
+type TimerMode = 'free' | '5m' | '7m' | '8m' | '10m';
 type TimerStatus = 'idle' | 'running' | 'paused' | 'finished';
 
 const MODE_OPTIONS: ReadonlyArray<{
@@ -16,8 +16,10 @@ const MODE_OPTIONS: ReadonlyArray<{
   testId: string;
 }> = [
   { id: 'free', label: 'Livre', durationSeconds: 0, testId: 'timer-mode-free' },
-  { id: '5m', label: '5 minutos', durationSeconds: 5 * 60, testId: 'timer-preset-5' },
-  { id: '10m', label: '10 minutos', durationSeconds: 10 * 60, testId: 'timer-preset-10' },
+  { id: '5m', label: '5 min', durationSeconds: 5 * 60, testId: 'timer-preset-5' },
+  { id: '7m', label: '7 min', durationSeconds: 7 * 60, testId: 'timer-preset-7' },
+  { id: '8m', label: '8 min', durationSeconds: 8 * 60, testId: 'timer-preset-8' },
+  { id: '10m', label: '10 min', durationSeconds: 10 * 60, testId: 'timer-preset-10' },
 ];
 
 interface WakeLockSentinelLike {
@@ -45,6 +47,8 @@ const WhistleIcon: React.FC<{ className?: string }> = ({ className = 'h-4 w-4' }
 
 function getBaseSecondsForMode(mode: TimerMode): number {
   if (mode === '5m') return 5 * 60;
+  if (mode === '7m') return 7 * 60;
+  if (mode === '8m') return 8 * 60;
   if (mode === '10m') return 10 * 60;
   return 0;
 }
@@ -208,11 +212,12 @@ export const MatchTimerBar: React.FC = () => {
   };
 
   const handleManualWhistle = () => {
-    unlockWhistleAudio();
-    playRefereeWhistle(0.54);
+    // Call playRefereeWhistle directly inside the tap gesture so mobile Safari/Chrome
+    // never drops the user-activation token before the loud WAV plays.
+    playRefereeWhistle(0.56);
     setWhistleFlash(true);
     if (whistleFlashTimerRef.current) window.clearTimeout(whistleFlashTimerRef.current);
-    whistleFlashTimerRef.current = window.setTimeout(() => setWhistleFlash(false), 550);
+    whistleFlashTimerRef.current = window.setTimeout(() => setWhistleFlash(false), 620);
   };
 
   const isLowTime =
@@ -233,48 +238,48 @@ export const MatchTimerBar: React.FC = () => {
       data-testid="match-timer-bar"
       className={`relative mt-4 rounded-2xl border px-4 py-5 text-center transition-colors sm:px-6 sm:py-6 ${
         isFinished
-          ? 'border-[#F87171]/55 bg-[#190F14]'
+          ? 'border-[#F87171]/35 bg-[#150F12]'
           : status === 'running'
-            ? 'border-[#F5B400]/40 bg-[#0A0F1A]'
-            : 'border-white/[0.1] bg-[#080C17]'
+            ? 'border-[#22C55E]/28 bg-[#0D1014]'
+            : 'border-white/[0.07] bg-[#0D1014]'
       }`}
     >
-      {/* Discreet Referee Whistle button tucked in top-right */}
+      {/* Referee Whistle button tucked in top-right (large tap target on mobile) */}
       <button
         type="button"
         data-testid="referee-whistle-btn"
         aria-label="Tocar apito do árbitro"
         title="Apito do árbitro"
         onClick={handleManualWhistle}
-        className={`absolute right-3.5 top-3.5 inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-[11px] font-bold tracking-[0.04em] uppercase transition-all active:scale-95 sm:right-4 sm:top-4 ${
+        className={`absolute right-3 top-3 inline-flex min-h-[40px] min-w-[40px] cursor-pointer touch-manipulation items-center justify-center gap-1.5 rounded-xl border px-3 text-[11px] font-semibold transition-all active:scale-95 sm:right-4 sm:top-4 ${
           whistleFlash
-            ? 'border-[#FDE047] bg-[#F5B400] text-[#141004] shadow-[0_0_18px_rgba(245,180,0,0.5)]'
-            : 'border-[#F5B400]/35 bg-[#1B170A] text-[#FDE047] hover:border-[#F5B400]/75 hover:bg-[#2A230D]'
+            ? 'border-white bg-[#F2F4F7] text-[#0A0C0F] shadow-[0_0_22px_rgba(255,255,255,0.45)]'
+            : 'border-white/[0.1] bg-white/[0.06] text-[#CBD5E1] hover:bg-white/[0.12] hover:text-white'
         }`}
       >
-        <WhistleIcon className="h-3.5 w-3.5" />
+        <WhistleIcon className="h-4 w-4 shrink-0" />
         <span className="hidden sm:inline">Apito</span>
       </button>
 
-      {/* Centered Title */}
-      <div className="px-10 font-display text-lg font-extrabold tracking-[0.04em] text-white uppercase sm:px-0 sm:text-[22px]">
-        Cronômetro do Jogo
+      {/* Quiet Label */}
+      <div className="px-10 font-mono-num text-[11px] font-medium tracking-[0.12em] text-[#7F8A9A] uppercase sm:px-0">
+        Cronômetro
       </div>
 
       {/* Giant Centered Clock */}
-      <div className="mt-2.5 flex justify-center">
+      <div className="mt-2 flex justify-center">
         <span
           data-testid="match-timer-display"
           data-status={status}
           data-mode={mode}
-          className={`font-display tabular-nums text-[56px] font-black leading-none tracking-tight sm:text-[68px] ${
+          className={`font-display tabular-nums text-[56px] font-extrabold leading-none tracking-tight sm:text-[66px] ${
             isFinished
-              ? 'text-[#FCA5A5]'
+              ? 'text-[#F87171]'
               : isLowTime
-                ? 'text-[#FDE047]'
+                ? 'text-[#D4AF37]'
                 : status === 'running'
-                  ? 'text-[#1CE86B]'
-                  : 'text-white'
+                  ? 'text-[#4ADE80]'
+                  : 'text-[#F2F4F7]'
           }`}
         >
           {formatMatchClock(displaySeconds)}
@@ -284,21 +289,21 @@ export const MatchTimerBar: React.FC = () => {
       {/* Centered Status Subtitle */}
       <div
         data-testid="timer-status-text"
-        className={`mt-2 text-sm font-semibold sm:text-[15px] ${
+        className={`mt-2 text-xs font-medium sm:text-[13px] ${
           isFinished
             ? 'text-[#FCA5A5]'
             : status === 'running'
               ? 'text-[#86EFAC]'
               : status === 'paused'
-                ? 'text-[#FDE047]'
-                : 'text-[#CBD5E1]'
+                ? 'text-[#D4AF37]'
+                : 'text-[#7F8A9A]'
         }`}
       >
         {statusText}
       </div>
 
-      {/* Mode / Duration Pills: Livre | 5 minutos | 10 minutos */}
-      <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+      {/* Segmented Duration Switcher */}
+      <div className="mt-5 inline-flex max-w-full flex-wrap items-center justify-center gap-0.5 rounded-xl border border-white/[0.07] bg-white/[0.03] p-1 sm:flex-nowrap">
         {MODE_OPTIONS.map((opt) => {
           const active = mode === opt.id;
           return (
@@ -308,10 +313,10 @@ export const MatchTimerBar: React.FC = () => {
               data-testid={opt.testId}
               disabled={status === 'running'}
               onClick={() => handleSelectMode(opt.id)}
-              className={`min-h-[44px] cursor-pointer rounded-full border px-4 text-[13px] font-bold transition-all active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-45 sm:px-6 sm:text-sm ${
+              className={`min-h-[38px] cursor-pointer whitespace-nowrap rounded-lg px-2.5 text-[11px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40 sm:px-3.5 sm:text-xs ${
                 active
-                  ? 'border-[#F5B400] bg-[#F5B400] text-[#110D03] shadow-[0_6px_20px_rgba(245,180,0,0.28)]'
-                  : 'border-white/35 bg-[#151B28] text-white hover:border-white/60 hover:bg-[#1C2434]'
+                  ? 'bg-white/[0.12] font-semibold text-white'
+                  : 'text-[#8B95A5] hover:text-white'
               }`}
             >
               {opt.label}
@@ -320,14 +325,14 @@ export const MatchTimerBar: React.FC = () => {
         })}
       </div>
 
-      {/* Primary Action Row: Iniciar (or Pausar/Retomar) | Zerar */}
-      <div className="mx-auto mt-4 grid max-w-md grid-cols-2 gap-3 sm:mt-5 sm:gap-3.5">
+      {/* Primary Action Row: Iniciar / Pausar | Zerar */}
+      <div className="mx-auto mt-4 grid max-w-sm grid-cols-2 gap-2.5 sm:mt-5">
         {status === 'running' ? (
           <button
             type="button"
             data-testid="timer-pause-btn"
             onClick={handlePause}
-            className="min-h-[50px] cursor-pointer rounded-full border border-[#F5B400] bg-[#282009] px-5 text-base font-extrabold text-[#FDE047] transition-all hover:bg-[#352A0B] active:scale-[0.98] sm:min-h-[54px]"
+            className="min-h-[48px] cursor-pointer rounded-xl border border-white/[0.14] bg-white/[0.07] px-5 text-sm font-semibold text-white transition-all hover:bg-white/[0.12] active:scale-[0.985]"
           >
             Pausar
           </button>
@@ -336,7 +341,7 @@ export const MatchTimerBar: React.FC = () => {
             type="button"
             data-testid="timer-start-btn"
             onClick={handleStartOrResume}
-            className="min-h-[50px] cursor-pointer rounded-full border border-[#F5B400] bg-[#F5B400] px-5 text-base font-extrabold text-[#110D03] shadow-[0_8px_24px_rgba(245,180,0,0.28)] transition-all hover:bg-[#FFBE14] active:scale-[0.98] sm:min-h-[54px]"
+            className="min-h-[48px] cursor-pointer rounded-xl bg-[#F2F4F7] px-5 text-sm font-semibold text-[#0A0C0F] transition-all hover:bg-white active:scale-[0.985]"
           >
             {status === 'paused' ? 'Retomar' : 'Iniciar'}
           </button>
@@ -346,7 +351,7 @@ export const MatchTimerBar: React.FC = () => {
           type="button"
           data-testid="timer-reset-btn"
           onClick={handleReset}
-          className="min-h-[50px] cursor-pointer rounded-full border border-white/45 bg-transparent px-5 text-base font-extrabold text-white transition-all hover:border-white/75 hover:bg-white/[0.06] active:scale-[0.98] sm:min-h-[54px]"
+          className="min-h-[48px] cursor-pointer rounded-xl border border-white/[0.09] bg-transparent px-5 text-sm font-medium text-[#CBD5E1] transition-all hover:border-white/[0.2] hover:bg-white/[0.04] hover:text-white active:scale-[0.985]"
         >
           Zerar
         </button>

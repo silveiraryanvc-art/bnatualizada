@@ -414,6 +414,149 @@ export const AssistPassIcon: React.FC<IconProps> = ({ className = 'h-3.5 w-3.5',
   </svg>
 );
 
+/** Bola de futebol clássica branca e preta colorida (para Gols) */
+export const SoccerBallColorIcon: React.FC<IconProps> = ({ className = 'h-4 w-4', style }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    aria-hidden="true"
+    className={`shrink-0 ${className}`}
+    style={style}
+  >
+    <defs>
+      <radialGradient id="bn-soccer-ball-grad" cx="35%" cy="30%" r="72%">
+        <stop offset="0%" stopColor="#FFFFFF" />
+        <stop offset="68%" stopColor="#E6ECF2" />
+        <stop offset="100%" stopColor="#B8C4D0" />
+      </radialGradient>
+      <clipPath id="bn-soccer-ball-clip">
+        <circle cx="12" cy="12" r="9.6" />
+      </clipPath>
+    </defs>
+
+    {/* Base white spherical ball */}
+    <circle
+      cx="12"
+      cy="12"
+      r="9.8"
+      fill="url(#bn-soccer-ball-grad)"
+      stroke="#1A2230"
+      strokeWidth="1.2"
+    />
+
+    <g clipPath="url(#bn-soccer-ball-clip)">
+      {/* Seam lines */}
+      <g stroke="#243042" strokeWidth="1.15" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 8.2V3.8" />
+        <path d="M15.6 10.8 19.7 9.1" />
+        <path d="M14.2 15.1 17 18.8" />
+        <path d="M9.8 15.1 7 18.8" />
+        <path d="M8.4 10.8 4.3 9.1" />
+      </g>
+
+      {/* Center classic dark pentagon */}
+      <polygon points="12,8.1 15.7,10.8 14.3,15.2 9.7,15.2 8.3,10.8" fill="#18202C" />
+
+      {/* Outer edge pentagons */}
+      <polygon points="12,1.6 14.9,3.8 12,4.9 9.1,3.8" fill="#18202C" />
+      <polygon points="21.5,7.9 21.8,11.6 19.4,12.1 18.8,8.7" fill="#18202C" />
+      <polygon points="2.5,7.9 5.2,8.7 4.6,12.1 2.2,11.6" fill="#18202C" />
+      <polygon points="16.3,18.2 19.9,19.1 17.5,22.2 14.8,20.4" fill="#18202C" />
+      <polygon points="7.7,18.2 9.2,20.4 6.5,22.2 4.1,19.1" fill="#18202C" />
+
+      {/* Soft glossy rim highlight */}
+      <ellipse
+        cx="8.6"
+        cy="6.8"
+        rx="3.4"
+        ry="1.7"
+        transform="rotate(-32 8.6 6.8)"
+        fill="#FFFFFF"
+        fillOpacity="0.62"
+      />
+    </g>
+
+    {/* Crisp outer ring */}
+    <circle cx="12" cy="12" r="9.8" stroke="#1E293B" strokeWidth="1.05" />
+  </svg>
+);
+
+/** Chuteira de futebol colorida (para Assistências) */
+export const SoccerCleatColorIcon: React.FC<IconProps> = ({ className = 'h-4 w-4', style }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    aria-hidden="true"
+    className={`shrink-0 ${className}`}
+    style={style}
+  >
+    <defs>
+      <linearGradient id="bn-cleat-upper" x1="2" y1="6" x2="21" y2="17" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#38BDF8" />
+        <stop offset="55%" stopColor="#0EA5E9" />
+        <stop offset="100%" stopColor="#0284C7" />
+      </linearGradient>
+    </defs>
+
+    {/* Subtle studs (cravos) */}
+    <g fill="#E2E8F0" stroke="#0F172A" strokeWidth="0.7" strokeLinejoin="round">
+      <rect x="4" y="17.1" width="2.1" height="2.6" rx="0.5" />
+      <rect x="7.8" y="17.1" width="2.0" height="2.4" rx="0.5" />
+      <rect x="13.9" y="17.1" width="2.0" height="2.4" rx="0.5" />
+      <rect x="17.7" y="17.1" width="2.1" height="2.6" rx="0.5" />
+    </g>
+
+    {/* Boot upper silhouette */}
+    <path
+      d="M3.2 8.4c0-.7.55-1.2 1.25-1.15.95.07 2.2.35 3.3.35 1.15 0 1.95-.7 2.65-1.35.38-.35.98-.32 1.32.08l2.75 3.3c1.05 1.15 2.65 1.68 4.45 2.02 1.65.31 2.78 1.22 2.88 2.62.08 1.18-.62 2.03-1.85 2.03H4.65c-1.08 0-1.85-.82-1.8-1.9l.35-6Z"
+      fill="url(#bn-cleat-upper)"
+      stroke="#0C4A6E"
+      strokeWidth="1.05"
+      strokeLinejoin="round"
+    />
+
+    {/* Dark collar lining */}
+    <path
+      d="M4.3 7.5c.92.1 2.15.42 3.35.42 1.2 0 2.05-.65 2.72-1.25"
+      stroke="#0B253A"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+    />
+
+    {/* Crisp white dynamic side stripes */}
+    <path
+      d="M6.4 13.7 10.6 9.8"
+      stroke="#FFFFFF"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeOpacity="0.96"
+    />
+    <path
+      d="M8.8 14.3 12.6 10.8"
+      stroke="#FFFFFF"
+      strokeWidth="1.2"
+      strokeLinecap="round"
+      strokeOpacity="0.82"
+    />
+
+    {/* Laces */}
+    <g stroke="#F8FAFC" strokeWidth="1.1" strokeLinecap="round">
+      <path d="M12.2 8.2 13.5 7.4" />
+      <path d="M13.5 9.6 14.8 8.8" />
+    </g>
+
+    {/* Clean white soleplate */}
+    <path
+      d="M3.1 15.6h17.4c.55 0 .95.36.95.88 0 .5-.4.87-.95.87H3.6c-.62 0-1.05-.37-1.05-.87 0-.52.25-.88.55-.88Z"
+      fill="#F8FAFC"
+      stroke="#0F172A"
+      strokeWidth="0.95"
+    />
+    {/* Accent gold tip stripe on sole */}
+    <path d="M16.2 16.45h3.2" stroke="#D9F928" strokeWidth="1.05" strokeLinecap="round" />
+  </svg>
+);
+
 /** Ícone minimalista de Formação Tática */
 export const FormationTacticsIcon: React.FC<IconProps> = ({ className = 'h-4 w-4' }) => (
   <svg {...baseProps} className={className}>

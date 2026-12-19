@@ -133,18 +133,18 @@ export const NewPlayerModal: React.FC<NewPlayerModalProps> = ({
     >
       <form
         onSubmit={handleSubmit}
-        className="animate-sheet-up flex max-h-[90dvh] w-full max-w-md flex-col overflow-hidden rounded-t-3xl border border-white/[0.1] bg-[#10141B] shadow-[0_24px_80px_rgba(0,0,0,0.85)] sm:rounded-2xl"
+        className="animate-sheet-up flex max-h-[90dvh] w-full max-w-md flex-col overflow-hidden rounded-t-3xl border border-white/[0.08] bg-[#101318] shadow-[0_24px_80px_rgba(0,0,0,0.82)] sm:rounded-2xl"
       >
         {/* Mobile Grab Handle */}
         <div className="flex justify-center pt-2.5 sm:hidden">
-          <span className="h-1 w-10 rounded-full bg-white/20" />
+          <span className="h-1 w-9 rounded-full bg-white/15" />
         </div>
 
         {/* Header */}
-        <div className="flex items-center justify-between gap-3 border-b border-white/[0.08] px-4 py-3.5 sm:px-5">
+        <div className="flex items-center justify-between gap-3 border-b border-white/[0.06] px-4 py-3.5 sm:px-5">
           <div className="flex items-center gap-2.5 min-w-0">
             <span
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl font-mono-num text-sm font-black"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg font-mono-num text-xs font-extrabold"
               style={{
                 backgroundColor: previewTheme.badgeBg,
                 color: previewTheme.badgeText,
@@ -152,7 +152,7 @@ export const NewPlayerModal: React.FC<NewPlayerModalProps> = ({
             >
               {previewOvr}
             </span>
-            <h2 className="font-display text-lg font-bold tracking-tight text-white uppercase">
+            <h2 className="font-display text-lg font-bold tracking-tight text-white">
               Novo Jogador
             </h2>
           </div>
@@ -161,7 +161,7 @@ export const NewPlayerModal: React.FC<NewPlayerModalProps> = ({
             type="button"
             aria-label="Fechar novo jogador"
             onClick={onClose}
-            className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-white/[0.1] bg-[#161B23] text-[#C6CFD9] hover:text-white"
+            className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl text-[#8B95A5] transition-colors hover:bg-white/[0.06] hover:text-white"
           >
             <CloseCrossIcon className="h-4 w-4" />
           </button>
@@ -170,9 +170,9 @@ export const NewPlayerModal: React.FC<NewPlayerModalProps> = ({
         {/* Form Body */}
         <div className="street-scroll flex-1 space-y-4 overflow-y-auto px-4 py-4 sm:px-5">
           {/* Name & Number */}
-          <div className="grid grid-cols-[1fr_92px] gap-3">
+          <div className="grid grid-cols-[1fr_88px] gap-3">
             <label className="flex flex-col gap-1.5">
-              <span className="text-xs font-medium text-[#9AA4B2]">Nome</span>
+              <span className="text-xs font-medium text-[#8B95A5]">Nome</span>
               <input
                 type="text"
                 data-testid="new-player-name-input"
@@ -184,16 +184,16 @@ export const NewPlayerModal: React.FC<NewPlayerModalProps> = ({
                   setName(e.target.value);
                   if (errorMsg) setErrorMsg(null);
                 }}
-                className={`h-12 rounded-xl border bg-[#0B0E14] px-3.5 text-base font-medium text-white placeholder:text-[#5A6472] focus:outline-none ${
+                className={`h-11 rounded-xl border bg-[#0B0E12] px-3.5 text-sm font-medium text-white placeholder:text-[#5A6474] focus:outline-none ${
                   errorMsg
                     ? 'border-[#F87171]'
-                    : 'border-white/[0.12] focus:border-[#1CE86B]'
+                    : 'border-white/[0.09] focus:border-white/[0.3]'
                 }`}
               />
             </label>
 
             <label className="flex flex-col gap-1.5">
-              <span className="text-xs font-medium text-[#9AA4B2]">Camisa</span>
+              <span className="text-xs font-medium text-[#8B95A5]">Camisa</span>
               <input
                 type="number"
                 data-testid="new-player-number-input"
@@ -202,7 +202,7 @@ export const NewPlayerModal: React.FC<NewPlayerModalProps> = ({
                 max={99}
                 value={number}
                 onChange={(e) => setNumber(e.target.value)}
-                className="font-mono-num h-12 rounded-xl border border-white/[0.12] bg-[#0B0E14] px-3 text-center text-base font-bold text-white focus:border-[#1CE86B] focus:outline-none"
+                className="font-mono-num h-11 rounded-xl border border-white/[0.09] bg-[#0B0E12] px-3 text-center text-sm font-bold text-white focus:border-white/[0.3] focus:outline-none"
               />
             </label>
           </div>
@@ -210,7 +210,7 @@ export const NewPlayerModal: React.FC<NewPlayerModalProps> = ({
           {errorMsg && (
             <p
               data-testid="new-player-error"
-              className="rounded-lg border border-[#F87171]/35 bg-[#2A1317] px-3 py-2 text-xs font-medium text-[#FCA5A5]"
+              className="rounded-lg border border-[#F87171]/30 bg-[#251317] px-3 py-2 text-xs text-[#FCA5A5]"
             >
               {errorMsg}
             </p>
@@ -218,7 +218,7 @@ export const NewPlayerModal: React.FC<NewPlayerModalProps> = ({
 
           {/* Position */}
           <div className="flex flex-col gap-1.5">
-            <span className="text-xs font-medium text-[#9AA4B2]">Posição</span>
+            <span className="text-xs font-medium text-[#8B95A5]">Posição</span>
             <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-5">
               {POSITIONS.map((pos) => {
                 const active = position === pos;
@@ -230,11 +230,11 @@ export const NewPlayerModal: React.FC<NewPlayerModalProps> = ({
                     onClick={() => setPosition(pos)}
                     className={`flex min-h-[42px] cursor-pointer flex-col items-center justify-center rounded-xl border px-2 text-xs transition-colors ${
                       active
-                        ? 'border-[#1CE86B] bg-[#1CE86B] font-bold text-[#06130B]'
-                        : 'border-white/[0.08] bg-[#151A22] text-[#C6CFD9] hover:border-white/25'
+                        ? 'border-white bg-[#F2F4F7] font-semibold text-[#0A0C0F]'
+                        : 'border-white/[0.07] bg-white/[0.03] text-[#9AA4B2] hover:bg-white/[0.07] hover:text-white'
                     }`}
                   >
-                    <span className="font-mono-num text-[10px] opacity-80">
+                    <span className="font-mono-num text-[10px] opacity-75">
                       {getPositionShort(pos)}
                     </span>
                     <span className="text-[11px] leading-tight">{pos}</span>
@@ -244,9 +244,9 @@ export const NewPlayerModal: React.FC<NewPlayerModalProps> = ({
             </div>
           </div>
 
-          {/* Initial Level Preset (1 tap!) */}
+          {/* Initial Level Preset */}
           <div className="flex flex-col gap-1.5">
-            <span className="text-xs font-medium text-[#9AA4B2]">Nível Inicial (Overall)</span>
+            <span className="text-xs font-medium text-[#8B95A5]">Nível</span>
             <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
               {TIER_PRESETS.map((preset) => {
                 const active = presetId === preset.id;
@@ -258,12 +258,12 @@ export const NewPlayerModal: React.FC<NewPlayerModalProps> = ({
                     onClick={() => handleSelectPreset(preset)}
                     className={`flex min-h-[44px] cursor-pointer flex-col items-center justify-center rounded-xl border px-2 py-1.5 transition-colors ${
                       active
-                        ? 'border-[#1CE86B] bg-[#0A2518] text-[#1CE86B]'
-                        : 'border-white/[0.08] bg-[#151A22] text-[#C6CFD9] hover:border-white/25'
+                        ? 'border-white/[0.35] bg-white/[0.1] text-white'
+                        : 'border-white/[0.07] bg-white/[0.03] text-[#9AA4B2] hover:bg-white/[0.07] hover:text-white'
                     }`}
                   >
-                    <span className="text-xs font-bold">{preset.label}</span>
-                    <span className="font-mono-num text-[10px] opacity-80">OVR {preset.ovrHint}</span>
+                    <span className="text-xs font-semibold">{preset.label}</span>
+                    <span className="font-mono-num text-[10px] opacity-70">{preset.ovrHint}</span>
                   </button>
                 );
               })}
@@ -271,10 +271,10 @@ export const NewPlayerModal: React.FC<NewPlayerModalProps> = ({
           </div>
 
           {/* Nationality, Skin Tone & Hair Style */}
-          <div className="grid grid-cols-1 gap-2.5 rounded-xl border border-white/[0.07] bg-[#141922] p-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2.5 rounded-xl border border-white/[0.06] bg-[#0D1014] p-3 sm:grid-cols-2">
             <label className="flex flex-col gap-1">
-              <span className="text-[11px] font-medium text-[#8F99A8]">País</span>
-              <div className="flex items-center gap-2 rounded-lg border border-white/[0.1] bg-[#0B0E14] px-2">
+              <span className="text-[11px] font-medium text-[#7F8A9A]">País</span>
+              <div className="flex items-center gap-2 rounded-lg border border-white/[0.08] bg-[#141820] px-2">
                 <CountryFlagIcon code={nationality} size="sm" />
                 <select
                   aria-label="País do novo jogador"
@@ -283,7 +283,7 @@ export const NewPlayerModal: React.FC<NewPlayerModalProps> = ({
                   className="h-9 w-full cursor-pointer bg-transparent text-xs text-white focus:outline-none"
                 >
                   {COUNTRY_CODES.map((code) => (
-                    <option key={code} value={code} className="bg-[#0B0E14]">
+                    <option key={code} value={code} className="bg-[#0B0E12]">
                       {COUNTRY_META[code].name}
                     </option>
                   ))}
@@ -292,15 +292,15 @@ export const NewPlayerModal: React.FC<NewPlayerModalProps> = ({
             </label>
 
             <label className="flex flex-col gap-1">
-              <span className="text-[11px] font-medium text-[#8F99A8]">Corte / Estilo</span>
+              <span className="text-[11px] font-medium text-[#7F8A9A]">Estilo</span>
               <select
                 aria-label="Corte do novo jogador"
                 value={hairStyle}
                 onChange={(e) => setHairStyle(e.target.value as HairStyle)}
-                className="h-9 cursor-pointer rounded-lg border border-white/[0.1] bg-[#0B0E14] px-2.5 text-xs text-white focus:border-[#1CE86B] focus:outline-none"
+                className="h-9 cursor-pointer rounded-lg border border-white/[0.08] bg-[#141820] px-2.5 text-xs text-white focus:border-white/[0.3] focus:outline-none"
               >
                 {HAIR_STYLE_OPTIONS.map((opt) => (
-                  <option key={opt.id} value={opt.id} className="bg-[#0B0E14]">
+                  <option key={opt.id} value={opt.id} className="bg-[#0B0E12]">
                     {opt.label}
                   </option>
                 ))}
@@ -308,7 +308,7 @@ export const NewPlayerModal: React.FC<NewPlayerModalProps> = ({
             </label>
 
             <div className="flex flex-col gap-1.5 sm:col-span-2">
-              <span className="text-[11px] font-medium text-[#8F99A8]">Tom de Pele</span>
+              <span className="text-[11px] font-medium text-[#7F8A9A]">Tom de Pele</span>
               <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
                 {SKIN_TONE_PRESETS.map((tone) => {
                   const active = skinColor === tone.hex;
@@ -317,14 +317,14 @@ export const NewPlayerModal: React.FC<NewPlayerModalProps> = ({
                       key={tone.id}
                       type="button"
                       onClick={() => setSkinColor(tone.hex)}
-                      className={`flex min-h-[36px] cursor-pointer items-center gap-2 rounded-lg border px-2 text-[11px] font-semibold transition-colors ${
+                      className={`flex min-h-[36px] cursor-pointer items-center gap-2 rounded-lg border px-2 text-[11px] font-medium transition-colors ${
                         active
-                          ? 'border-[#1CE86B] bg-[#0A2518] text-white'
-                          : 'border-white/[0.08] bg-[#0B0E14] text-[#9AA4B2] hover:border-white/25'
+                          ? 'border-white/[0.35] bg-white/[0.1] text-white'
+                          : 'border-white/[0.07] bg-[#141820] text-[#8B95A5] hover:border-white/[0.18]'
                       }`}
                     >
                       <span
-                        className="h-4 w-4 shrink-0 rounded-full border border-white/20"
+                        className="h-3.5 w-3.5 shrink-0 rounded-full border border-white/20"
                         style={{ backgroundColor: tone.hex }}
                       />
                       <span className="truncate">{tone.label.split(' ')[0]}</span>
@@ -337,18 +337,18 @@ export const NewPlayerModal: React.FC<NewPlayerModalProps> = ({
         </div>
 
         {/* Sticky Primary Action */}
-        <div className="flex items-center gap-2 border-t border-white/[0.08] bg-[#0D1015] px-4 py-3 sm:px-5">
+        <div className="flex items-center gap-2 border-t border-white/[0.06] bg-[#0D1014] px-4 py-3 sm:px-5">
           <button
             type="button"
             onClick={onClose}
-            className="btn-carbon min-h-[46px] cursor-pointer rounded-xl px-4 text-xs font-semibold"
+            className="btn-carbon min-h-[46px] cursor-pointer rounded-xl px-4 text-xs font-medium"
           >
             Cancelar
           </button>
           <button
             type="submit"
             data-testid="confirm-create-player-btn"
-            className="btn-emerald flex min-h-[46px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl font-display text-sm font-bold tracking-[0.04em] uppercase"
+            className="flex min-h-[46px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#F2F4F7] text-sm font-semibold text-[#0A0C0F] transition-colors hover:bg-white"
           >
             <CheckMarkIcon className="h-4 w-4" />
             Adicionar Jogador
