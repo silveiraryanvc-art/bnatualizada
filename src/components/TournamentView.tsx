@@ -640,6 +640,111 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
     );
   };
 
+  const computeTeamFifaRatings = (
+    team: TournamentTeam | null | undefined,
+  ): { ata: number; mei: number; def: number; stars: number } | null => {
+    if (!team || team.playerIds.length === 0) return null;
+    const players = team.playerIds
+      .map((pid) => rosterMap.get(pid))
+      .filter((p): p is PlayerProfile => Boolean(p));
+    if (players.length === 0) return null;
+
+    let ataSum = 0;
+    let meiSum = 0;
+    let defSum = 0;
+    for (const p of players) {
+      const { vel, chu, pas, dri, def, fis } = p.stats;
+      ataSum += chu * 0.45 + vel * 0.25 + dri * 0.3;
+      meiSum += pas * 0.45 + dri * 0.35 + vel * 0.1 + fis * 0.1;
+      defSum += def * 0.55 + fis * 0.35 + vel * 0.1;
+    }
+
+    const ata = Math.round(ataSum / players.length);
+    const mei = Math.round(meiSum / players.length);
+    const def = Math.round(defSum / players.length);
+    const avg = (ata + mei + def) / 3;
+
+    let stars = 1;
+    if (avg >= 84) stars = 5;
+    else if (avg >= 81) stars = 4.5;
+    else if (avg >= 77) stars = 4;
+    else if (avg >= 73) stars = 3.5;
+    else if (avg >= 69) stars = 3;
+    else if (avg >= 65) stars = 2.5;
+    else if (avg >= 60) stars = 2;
+    else if (avg >= 55) stars = 1.5;
+
+    return { ata, mei, def, stars };
+  };
+
+  const renderTeamFifaRatings = (team: TournamentTeam | null | undefined, testId: string) => {
+    const ratings = computeTeamFifaRatings(team);
+    if (!ratings) return null;
+
+    const starPath =
+      'M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z';
+
+    return (
+      <div
+        data-testid={testId}
+        className="mt-2 flex flex-col items-center gap-1.5"
+        aria-label={`${team?.name ?? 'Time'}: ${ratings.stars} estrelas, ATA ${ratings.ata}, MEI ${ratings.mei}, DEF ${ratings.def}`}
+      >
+        {/* 5-star FIFA rating row (gold full, half gold/silver, silver empty) */}
+        <div className="flex items-center justify-center gap-0.5 sm:gap-1" aria-hidden="true">
+          {[1, 2, 3, 4, 5].map((index) => {
+            const fillRatio =
+              ratings.stars >= index ? 1 : ratings.stars >= index - 0.5 ? 0.5 : 0;
+            return (
+              <span key={index} className="relative inline-block h-3 w-3 sm:h-3.5 sm:w-3.5">
+                <svg
+                  viewBox="0 0 24 24"
+                  className="block h-full w-full text-[#7C8594]"
+                  fill="currentColor"
+                >
+                  <path d={starPath} />
+                </svg>
+                {fillRatio > 0 && (
+                  <span
+                    className={`absolute inset-y-0 left-0 overflow-hidden ${
+                      fillRatio === 1 ? 'w-full' : 'w-1/2'
+                    }`}
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      className="block h-3 w-3 text-[#FACC15] sm:h-3.5 sm:w-3.5"
+                      fill="currentColor"
+                    >
+                      <path d={starPath} />
+                    </svg>
+                  </span>
+                )}
+              </span>
+            );
+          })}
+        </div>
+
+        {/* ATA / MEI / DEF numeric breakdown matching reference */}
+        <div className="flex items-center justify-center gap-2 whitespace-nowrap sm:gap-2.5">
+          {[
+            { label: 'ATA', value: ratings.ata },
+            { label: 'MEI', value: ratings.mei },
+            { label: 'DEF', value: ratings.def },
+          ].map((stat) => (
+            <div key={stat.label} className="flex flex-col items-center leading-none">
+              <span className="font-mono-num text-[8.5px] font-semibold tracking-[0.04em] text-[#9AA4B2] sm:text-[9.5px]">
+                {stat.label}
+              </span>
+              <span className="mt-0.5 font-display text-[13px] font-bold text-[#F2F4F7] tabular-nums sm:text-[15px]">
+                {stat.value}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  };
+
   /* ========================================================================= */
   /* RENDER 1: TOURNAMENT SETUP (Tabela / Chaveamento + Brasil & Europa Clubs) */
   /* ========================================================================= */
@@ -1766,86 +1871,98 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                         <div
                           key={fixture.id}
                           data-testid={`fixture-card-${fixture.id}`}
-                          className="group flex flex-col justify-between gap-3 rounded-2xl border border-white/[0.06] bg-[#0D1014] p-4 transition-colors hover:border-white/[0.14] sm:p-5"
+                          className="group flex flex-col justify-between gap-4 rounded-2xl border border-white/[0.07] bg-[#080B12] px-4 py-5 transition-colors hover:border-white/[0.18] sm:px-6 sm:py-6"
                         >
                           <button
                             type="button"
                             disabled={!isReady}
                             onClick={() => isReady && setEditingFixtureId(fixture.id)}
-                            className={`grid w-full grid-cols-[1fr_auto_1fr] items-start gap-2.5 text-center sm:gap-3.5 ${
+                            className={`flex w-full flex-col items-center gap-3 text-center ${
                               isReady ? 'cursor-pointer' : 'cursor-default opacity-60'
                             }`}
                           >
-                            <div className="flex flex-col items-center gap-2 text-center min-w-0">
-                              {home ? (
-                                <ClubShieldBadge
-                                  shortName={home.shortName}
-                                  clubName={home.name}
-                                  color={home.color}
-                                  size="md"
-                                />
+                            {/* Top Broadcast Row: [Home Crest]  0 - 4  [Away Crest] */}
+                            <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4">
+                              <div className="flex flex-col items-center justify-center min-w-0">
+                                {home ? (
+                                  <ClubShieldBadge
+                                    shortName={home.shortName}
+                                    clubName={home.name}
+                                    color={home.color}
+                                    size="lg"
+                                  />
+                                ) : (
+                                  <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-dashed border-white/15 text-xs text-[#647082]">
+                                    ?
+                                  </div>
+                                )}
+                                {renderTeamFifaRatings(home, `home-ratings-${fixture.id}`)}
+                              </div>
+
+                              {fixture.played ? (
+                                <div className="flex flex-col items-center gap-1 self-start pt-3 sm:pt-3.5">
+                                  <div className="font-display text-3xl font-black tracking-tight text-[#22D3EE] tabular-nums leading-none whitespace-nowrap sm:text-[42px]">
+                                    {fixture.homeGoals} - {fixture.awayGoals}
+                                  </div>
+                                  {fixture.penaltyWinnerTeamId && (
+                                    <span className="font-mono-num text-[10px] font-semibold text-[#FDE047]">
+                                      (P) {teamMap.get(fixture.penaltyWinnerTeamId)?.shortName}
+                                    </span>
+                                  )}
+                                </div>
                               ) : (
-                                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-dashed border-white/15 text-xs text-[#647082]">
-                                  ?
+                                <div className="self-start pt-4 font-display text-xl font-extrabold tracking-[0.06em] text-[#5B6678] sm:pt-5 sm:text-2xl">
+                                  VS
                                 </div>
                               )}
-                              <span
-                                className="max-w-full truncate font-display text-[13px] font-semibold sm:text-[14px]"
-                                style={{ color: homeColor }}
-                              >
+
+                              <div className="flex flex-col items-center justify-center min-w-0">
+                                {away ? (
+                                  <ClubShieldBadge
+                                    shortName={away.shortName}
+                                    clubName={away.name}
+                                    color={away.color}
+                                    size="lg"
+                                  />
+                                ) : (
+                                  <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-dashed border-white/15 text-xs text-[#647082]">
+                                    ?
+                                  </div>
+                                )}
+                                {renderTeamFifaRatings(away, `away-ratings-${fixture.id}`)}
+                              </div>
+                            </div>
+
+                            {/* Centered Matchup Line: HOME x AWAY */}
+                            <div className="flex max-w-full flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 font-display text-[13px] font-extrabold tracking-[0.05em] uppercase sm:text-[15px]">
+                              <span className="truncate" style={{ color: homeColor }}>
                                 {home?.name ?? 'A definir'}
                               </span>
-                              {renderTeamScorers(homeScorers, `home-scorers-${fixture.id}`)}
-                            </div>
-
-                            {fixture.played ? (
-                              <div className="mt-1 flex flex-col items-center gap-1">
-                                <div className="flex items-center gap-1.5 rounded-xl border border-white/[0.08] bg-[#151921] px-3.5 py-2 font-mono-num text-lg font-bold text-[#F2F4F7] sm:px-4 sm:text-xl">
-                                  <span>{fixture.homeGoals}</span>
-                                  <span className="text-xs text-[#647082]">×</span>
-                                  <span>{fixture.awayGoals}</span>
-                                </div>
-                                {fixture.penaltyWinnerTeamId && (
-                                  <span className="font-mono-num text-[10px] font-semibold text-[#D4AF37]">
-                                    (P) {teamMap.get(fixture.penaltyWinnerTeamId)?.shortName}
-                                  </span>
-                                )}
-                              </div>
-                            ) : (
-                              <div className="mt-1 flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.1] bg-[#151921] font-mono-num text-[11px] font-semibold text-[#8B95A5] sm:h-11 sm:w-11">
-                                VS
-                              </div>
-                            )}
-
-                            <div className="flex flex-col items-center gap-2 text-center min-w-0">
-                              {away ? (
-                                <ClubShieldBadge
-                                  shortName={away.shortName}
-                                  clubName={away.name}
-                                  color={away.color}
-                                  size="md"
-                                />
-                              ) : (
-                                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-dashed border-white/15 text-xs text-[#647082]">
-                                  ?
-                                </div>
-                              )}
-                              <span
-                                className="max-w-full truncate font-display text-[13px] font-semibold sm:text-[14px]"
-                                style={{ color: awayColor }}
-                              >
+                              <span className="font-medium lowercase text-[#6E7887]">x</span>
+                              <span className="truncate" style={{ color: awayColor }}>
                                 {away?.name ?? 'A definir'}
                               </span>
-                              {renderTeamScorers(awayScorers, `away-scorers-${fixture.id}`)}
                             </div>
+
+                            {/* Scorers Breakdown (when goals were recorded) */}
+                            {(homeScorers.length > 0 || awayScorers.length > 0) && (
+                              <div className="mt-0.5 grid w-full grid-cols-2 gap-3 border-t border-white/[0.05] pt-2.5">
+                                <div className="min-w-0">
+                                  {renderTeamScorers(homeScorers, `home-scorers-${fixture.id}`)}
+                                </div>
+                                <div className="min-w-0">
+                                  {renderTeamScorers(awayScorers, `away-scorers-${fixture.id}`)}
+                                </div>
+                              </div>
+                            )}
                           </button>
 
                           {isReady && (
-                            <div className="flex items-center justify-end border-t border-white/[0.05] pt-2.5">
+                            <div className="flex items-center justify-center border-t border-white/[0.05] pt-3">
                               <button
                                 type="button"
                                 onClick={() => setEditingFixtureId(fixture.id)}
-                                className="inline-flex min-h-[36px] cursor-pointer items-center rounded-lg border border-white/[0.09] bg-white/[0.04] px-3.5 text-xs font-semibold text-[#CBD5E1] transition-colors hover:border-transparent hover:bg-[#F2F4F7] hover:text-[#0A0C0F]"
+                                className="inline-flex min-h-[38px] cursor-pointer items-center rounded-xl border border-white/[0.1] bg-white/[0.04] px-4 text-xs font-semibold text-[#CBD5E1] transition-colors hover:border-transparent hover:bg-[#F2F4F7] hover:text-[#0A0C0F]"
                               >
                                 {fixture.played ? 'Editar Placar' : 'Lançar Placar'}
                               </button>
